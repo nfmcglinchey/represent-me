@@ -1,6 +1,6 @@
 const base=self.registration.scope;
 const prefix='represent-me:'+base+':';
-const current=prefix+'367ecccbf20c1a3b';
+const current=prefix+'f13513cc4b6f19b1';
 const files=["app.js","ballot.js","data.js","desk.js","dome.svg","edition.json","fec.js","finance.js","icon-180.png","icon-192.png","icon-512.png","index.html","learn.js","manifest.webmanifest","modern.js","money.js","national.js","records.js","represent.js","review.js","rollupdate.js","roster.js","shell.css","shell.js","transfer.js","us.css"];
 const addresses=files.map(name=>new URL(name,base).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
