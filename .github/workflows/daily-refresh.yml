@@ -1,0 +1,64 @@
+name: Verified daily refresh and publish
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-refresh.yml'
+      - 'tools/**'
+      - 'docs/**'
+      - 'web-tests/**'
+      - 'repack.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: represent-me-pages
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify existing bundle
+        run: |
+          node web-tests/verify.cjs
+          node web-tests/transfer.cjs
+      - name: Refresh and validate official sources
+        run: |
+          python3 tools/refresh-official.py
+          python3 tools/refresh-finance.py
+          node repack.cjs
+          node web-tests/verify.cjs
+          node web-tests/transfer.cjs
+          python3 tools/test-refresh.py
+      - name: Commit verified data only
+        run: |
+          git diff --check
+          git add docs/edition.json docs/fec.js docs/sw.js
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh verified official records'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish verified bundle
+        id: deployment
+        uses: actions/deploy-pages@v4

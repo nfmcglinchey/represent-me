@@ -1,0 +1,3761 @@
+[
+ {
+  "member": "Moore, Barry",
+  "seat": "AL-01",
+  "id": "S6AL00476",
+  "fecName": "MOORE, FELIX BARRY",
+  "committee": "C00954974"
+ },
+ {
+  "member": "Figures, Shomari",
+  "seat": "AL-02",
+  "id": "H4AL02170",
+  "fecName": "FIGURES, SHOMARI C.",
+  "committee": "C00856237"
+ },
+ {
+  "member": "Rogers, Mike",
+  "seat": "AL-03",
+  "id": "H2AL03032",
+  "fecName": "ROGERS, MICHAEL",
+  "committee": "C00367862"
+ },
+ {
+  "member": "Aderholt, Robert",
+  "seat": "AL-04",
+  "id": "H6AL04098",
+  "fecName": "ADERHOLT, ROBERT B. REP.",
+  "committee": "C00313247"
+ },
+ {
+  "member": "Strong, Dale",
+  "seat": "AL-05",
+  "id": "H2AL05102",
+  "fecName": "STRONG, DALE WHITNEY",
+  "committee": "C00774281"
+ },
+ {
+  "member": "Palmer, Gary",
+  "seat": "AL-06",
+  "id": "H4AL06098",
+  "fecName": "PALMER, GARY",
+  "committee": "C00551374"
+ },
+ {
+  "member": "Sewell, Terri",
+  "seat": "AL-07",
+  "id": "H0AL07086",
+  "fecName": "SEWELL, TERRI A.",
+  "committee": "C00458976"
+ },
+ {
+  "member": "Begich, Nicholas",
+  "seat": "AK-00",
+  "id": "H2AK01083",
+  "fecName": "BEGICH, NICHOLAS III",
+  "committee": "C00792341"
+ },
+ {
+  "member": "Radewagen, Aumua Amata",
+  "seat": "AS-00",
+  "id": "H4AS00036",
+  "fecName": "AMATA, AUMUA",
+  "committee": "C00393041"
+ },
+ {
+  "member": "Schweikert, David",
+  "seat": "AZ-01",
+  "id": "H4AZ06045",
+  "fecName": "SCHWEIKERT, DAVID S.",
+  "committee": "C00540617"
+ },
+ {
+  "member": "Crane, Elijah",
+  "seat": "AZ-02",
+  "id": "H2AZ01354",
+  "fecName": "CRANE, ELI",
+  "committee": "C00784934"
+ },
+ {
+  "member": "Ansari, Yassamin",
+  "seat": "AZ-03",
+  "id": "H4AZ03109",
+  "fecName": "ANSARI, YASSAMIN",
+  "committee": "C00836767"
+ },
+ {
+  "member": "Stanton, Greg",
+  "seat": "AZ-04",
+  "id": "H8AZ09040",
+  "fecName": "STANTON, GREG",
+  "committee": "C00657304"
+ },
+ {
+  "member": "Biggs, Andy",
+  "seat": "AZ-05",
+  "id": "H6AZ05083",
+  "fecName": "BIGGS, ANDY",
+  "committee": "C00610451"
+ },
+ {
+  "member": "Ciscomani, Juan",
+  "seat": "AZ-06",
+  "id": "H2AZ02360",
+  "fecName": "CISCOMANI, JUAN",
+  "committee": "C00786194"
+ },
+ {
+  "member": "Grijalva, Adelita",
+  "seat": "AZ-07",
+  "id": "H6AZ07121",
+  "fecName": "GRIJALVA, ADELITA",
+  "committee": "C00901116"
+ },
+ {
+  "member": "Hamadeh, Abraham",
+  "seat": "AZ-08",
+  "id": "H4AZ08108",
+  "fecName": "HAMADEH, ABRAHAM",
+  "committee": "C00853986"
+ },
+ {
+  "member": "Gosar, Paul",
+  "seat": "AZ-09",
+  "id": "H0AZ01259",
+  "fecName": "GOSAR, PAUL DR.",
+  "committee": "C00461806"
+ },
+ {
+  "member": "Crawford, Eric",
+  "seat": "AR-01",
+  "id": "H0AR01083",
+  "fecName": "CRAWFORD, ERIC ALAN RICK",
+  "committee": "C00462374"
+ },
+ {
+  "member": "Hill, J.",
+  "seat": "AR-02",
+  "id": "H4AR02141",
+  "fecName": "HILL, JAMES FRENCH",
+  "committee": "C00551275"
+ },
+ {
+  "member": "Womack, Steve",
+  "seat": "AR-03",
+  "id": "H0AR03055",
+  "fecName": "WOMACK, STEPHEN A THE HON",
+  "committee": "C00477745"
+ },
+ {
+  "member": "Westerman, Bruce",
+  "seat": "AR-04",
+  "id": "H4AR04048",
+  "fecName": "WESTERMAN, BRUCE",
+  "committee": "C00548180"
+ },
+ {
+  "member": "Gallagher, James",
+  "seat": "CA-01",
+  "id": "H6CA01285",
+  "fecName": "GALLAGHER, JAMES",
+  "committee": "C00942458"
+ },
+ {
+  "member": "Huffman, Jared",
+  "seat": "CA-02",
+  "id": "H2CA06259",
+  "fecName": "HUFFMAN, JARED",
+  "committee": "C00536680"
+ },
+ {
+  "member": "Kiley, Kevin",
+  "seat": "CA-03",
+  "id": "H2CA03157",
+  "fecName": "KILEY, KEVIN",
+  "committee": "C00801985"
+ },
+ {
+  "member": "Thompson, Mike",
+  "seat": "CA-04",
+  "id": "H8CA01109",
+  "fecName": "THOMPSON, MIKE MR.",
+  "committee": "C00326363"
+ },
+ {
+  "member": "McClintock, Tom",
+  "seat": "CA-05",
+  "id": "H8CA04152",
+  "fecName": "MCCLINTOCK, THOMAS",
+  "committee": "C00446815"
+ },
+ {
+  "member": "Bera, Ami",
+  "seat": "CA-06",
+  "id": "H0CA03078",
+  "fecName": "BERA, AMERISH",
+  "committee": "C00461061"
+ },
+ {
+  "member": "Matsui, Doris",
+  "seat": "CA-07",
+  "id": "H6CA05195",
+  "fecName": "MATSUI, DORIS",
+  "committee": "C00409219"
+ },
+ {
+  "member": "Garamendi, John",
+  "seat": "CA-08",
+  "id": "H0CA10149",
+  "fecName": "GARAMENDI, JOHN",
+  "committee": "C00462697"
+ },
+ {
+  "member": "Harder, Josh",
+  "seat": "CA-09",
+  "id": "H8CA10126",
+  "fecName": "HARDER, JOSH",
+  "committee": "C00639146"
+ },
+ {
+  "member": "DeSaulnier, Mark",
+  "seat": "CA-10",
+  "id": "H0CA10073",
+  "fecName": "DESAULNIER, MARK",
+  "committee": "C00554709"
+ },
+ {
+  "member": "Pelosi, Nancy",
+  "seat": "CA-11",
+  "id": "H8CA05035",
+  "fecName": "PELOSI, NANCY",
+  "committee": "C00213512"
+ },
+ {
+  "member": "Simon, Lateefah",
+  "seat": "CA-12",
+  "id": "H4CA12154",
+  "fecName": "SIMON, LATEEFAH",
+  "committee": "C00834291"
+ },
+ {
+  "member": "Gray, Adam",
+  "seat": "CA-13",
+  "id": "H2CA13115",
+  "fecName": "GRAY, ADAM C.",
+  "committee": "C00801431"
+ },
+ {
+  "member": "Wahab, Aisha",
+  "seat": "CA-14",
+  "id": "H0CA15213",
+  "fecName": "WAHAB, AISHA",
+  "committee": "C00933036"
+ },
+ {
+  "member": "Mullin, Kevin",
+  "seat": "CA-15",
+  "id": "H2CA14162",
+  "fecName": "MULLIN, KEVIN",
+  "committee": "C00795005"
+ },
+ {
+  "member": "Liccardo, Sam",
+  "seat": "CA-16",
+  "id": "H4CA16197",
+  "fecName": "LICCARDO, SAM T.",
+  "committee": "C00858688"
+ },
+ {
+  "member": "Khanna, Ro",
+  "seat": "CA-17",
+  "id": "H4CA12055",
+  "fecName": "KHANNA, ROHIT",
+  "committee": "C00503185"
+ },
+ {
+  "member": "Lofgren, Zoe",
+  "seat": "CA-18",
+  "id": "H4CA16049",
+  "fecName": "LOFGREN, ZOE",
+  "committee": "C00289603"
+ },
+ {
+  "member": "Panetta, Jimmy",
+  "seat": "CA-19",
+  "id": "H6CA20152",
+  "fecName": "PANETTA, JIMMY",
+  "committee": "C00592154"
+ },
+ {
+  "member": "Fong, Vince",
+  "seat": "CA-20",
+  "id": "H4CA20181",
+  "fecName": "FONG, VINCE",
+  "committee": "C00859892"
+ },
+ {
+  "member": "Costa, Jim",
+  "seat": "CA-21",
+  "id": "H4CA20082",
+  "fecName": "COSTA, JIM",
+  "committee": "C00391029"
+ },
+ {
+  "member": "Valadao, David",
+  "seat": "CA-22",
+  "id": "H2CA20094",
+  "fecName": "VALADAO, DAVID",
+  "committee": "C00499392"
+ },
+ {
+  "member": "Obernolte, Jay",
+  "seat": "CA-23",
+  "id": "H0CA08135",
+  "fecName": "OBERNOLTE, JAY",
+  "committee": "C00720078"
+ },
+ {
+  "member": "Carbajal, Salud",
+  "seat": "CA-24",
+  "id": "H6CA24303",
+  "fecName": "CARBAJAL, SALUD O.",
+  "committee": "C00576041"
+ },
+ {
+  "member": "Ruiz, Raul",
+  "seat": "CA-25",
+  "id": "H2CA36439",
+  "fecName": "RUIZ, RAUL DR.",
+  "committee": "C00502575"
+ },
+ {
+  "member": "Brownley, Julia",
+  "seat": "CA-26",
+  "id": "H2CA00120",
+  "fecName": "BROWNLEY, JULIA",
+  "committee": "C00513077"
+ },
+ {
+  "member": "Whitesides, George",
+  "seat": "CA-27",
+  "id": "H4CA27111",
+  "fecName": "WHITESIDES, GEORGE",
+  "committee": "C00834028"
+ },
+ {
+  "member": "Chu, Judy",
+  "seat": "CA-28",
+  "id": "H0CA32101",
+  "fecName": "CHU, JUDY",
+  "committee": "C00458125"
+ },
+ {
+  "member": "Rivas, Luz",
+  "seat": "CA-29",
+  "id": "H4CA29141",
+  "fecName": "RIVAS, LUZ",
+  "committee": "C00857417"
+ },
+ {
+  "member": "Friedman, Laura",
+  "seat": "CA-30",
+  "id": "H4CA30149",
+  "fecName": "FRIEDMAN, LAURA",
+  "committee": "C00831321"
+ },
+ {
+  "member": "Cisneros, Gilbert",
+  "seat": "CA-31",
+  "id": "H8CA39174",
+  "fecName": "CISNEROS, GILBERT",
+  "committee": "C00850420"
+ },
+ {
+  "member": "Sherman, Brad",
+  "seat": "CA-32",
+  "id": "H6CA24113",
+  "fecName": "SHERMAN, BRAD",
+  "committee": "C00308742"
+ },
+ {
+  "member": "Aguilar, Pete",
+  "seat": "CA-33",
+  "id": "H2CA31125",
+  "fecName": "AGUILAR, PETE",
+  "committee": "C00510461"
+ },
+ {
+  "member": "Torres, Norma",
+  "seat": "CA-35",
+  "id": "H4CA35031",
+  "fecName": "TORRES, NORMA",
+  "committee": "C00557652"
+ },
+ {
+  "member": "Lieu, Ted",
+  "seat": "CA-36",
+  "id": "H4CA33119",
+  "fecName": "LIEU, TED",
+  "committee": "C00556506"
+ },
+ {
+  "member": "Kamlager-Dove, Sydney",
+  "seat": "CA-37",
+  "id": "H2CA37304",
+  "fecName": "KAMLAGER-DOVE, SYDNEY",
+  "committee": "C00795823"
+ },
+ {
+  "member": "Sanchez, Linda",
+  "seat": "CA-38",
+  "id": "H2CA39078",
+  "fecName": "SANCHEZ, LINDA",
+  "committee": "C00384057"
+ },
+ {
+  "member": "Takano, Mark",
+  "seat": "CA-39",
+  "id": "H2CA43245",
+  "fecName": "TAKANO, MARK",
+  "committee": "C00498667"
+ },
+ {
+  "member": "Kim, Young",
+  "seat": "CA-40",
+  "id": "H8CA39240",
+  "fecName": "KIM, YOUNG",
+  "committee": "C00665638"
+ },
+ {
+  "member": "Calvert, Ken",
+  "seat": "CA-41",
+  "id": "H2CA37023",
+  "fecName": "CALVERT, KEN",
+  "committee": "C00257337"
+ },
+ {
+  "member": "Garcia, Robert",
+  "seat": "CA-42",
+  "id": "H2CA47188",
+  "fecName": "GARCIA, ROBERT",
+  "committee": "C00797795"
+ },
+ {
+  "member": "Waters, Maxine",
+  "seat": "CA-43",
+  "id": "H4CA23011",
+  "fecName": "WATERS, MAXINE MS",
+  "committee": "C00167585"
+ },
+ {
+  "member": "Barragan, Nanette",
+  "seat": "CA-44",
+  "id": "H6CA44103",
+  "fecName": "BARRAGAN, NANETTE",
+  "committee": "C00577353"
+ },
+ {
+  "member": "Tran, Derek",
+  "seat": "CA-45",
+  "id": "H4CA45170",
+  "fecName": "TRAN, DEREK",
+  "committee": "C00851790"
+ },
+ {
+  "member": "Correa, J.",
+  "seat": "CA-46",
+  "id": "H6CA46116",
+  "fecName": "CORREA, LOU",
+  "committee": "C00578302"
+ },
+ {
+  "member": "Min, Dave",
+  "seat": "CA-47",
+  "id": "H4CA47085",
+  "fecName": "MIN, DAVE",
+  "committee": "C00831537"
+ },
+ {
+  "member": "Issa, Darrell",
+  "seat": "CA-48",
+  "id": "H0CA48024",
+  "fecName": "ISSA, DARRELL",
+  "committee": "C00721332"
+ },
+ {
+  "member": "Levin, Mike",
+  "seat": "CA-49",
+  "id": "H8CA49058",
+  "fecName": "LEVIN, MIKE",
+  "committee": "C00634253"
+ },
+ {
+  "member": "Peters, Scott",
+  "seat": "CA-50",
+  "id": "H2CA52089",
+  "fecName": "PETERS, SCOTT",
+  "committee": "C00503110"
+ },
+ {
+  "member": "Jacobs, Sara",
+  "seat": "CA-51",
+  "id": "H8CA49074",
+  "fecName": "JACOBS, SARA",
+  "committee": "C00719559"
+ },
+ {
+  "member": "Vargas, Juan",
+  "seat": "CA-52",
+  "id": "H2CA50026",
+  "fecName": "VARGAS, JUAN C.",
+  "committee": "C00497321"
+ },
+ {
+  "member": "DeGette, Diana",
+  "seat": "CO-01",
+  "id": "H6CO01141",
+  "fecName": "DEGETTE, DIANA L",
+  "committee": "C00311639"
+ },
+ {
+  "member": "Neguse, Joe",
+  "seat": "CO-02",
+  "id": "H8CO02160",
+  "fecName": "NEGUSE, JOSEPH",
+  "committee": "C00648253"
+ },
+ {
+  "member": "Hurd, Jeff",
+  "seat": "CO-03",
+  "id": "H4CO03357",
+  "fecName": "HURD, JEFFREY",
+  "committee": "C00848333"
+ },
+ {
+  "member": "Crank, Jeff",
+  "seat": "CO-05",
+  "id": "H6CO05142",
+  "fecName": "CRANK, JEFF",
+  "committee": "C00865592"
+ },
+ {
+  "member": "Crow, Jason",
+  "seat": "CO-06",
+  "id": "H8CO06229",
+  "fecName": "CROW, JASON",
+  "committee": "C00637363"
+ },
+ {
+  "member": "Pettersen, Brittany",
+  "seat": "CO-07",
+  "id": "H8CO07045",
+  "fecName": "PETTERSEN, BRITTANY LOUISE",
+  "committee": "C00637215"
+ },
+ {
+  "member": "Evans, Gabe",
+  "seat": "CO-08",
+  "id": "H4CO08034",
+  "fecName": "EVANS, TIMOTHY GABRIEL JOSEPH",
+  "committee": "C00849844"
+ },
+ {
+  "member": "Larson, John",
+  "seat": "CT-01",
+  "id": "H8CT01046",
+  "fecName": "LARSON, JOHN B",
+  "committee": "C00330142"
+ },
+ {
+  "member": "Courtney, Joe",
+  "seat": "CT-02",
+  "id": "H2CT02112",
+  "fecName": "COURTNEY, JOSEPH",
+  "committee": "C00410233"
+ },
+ {
+  "member": "DeLauro, Rosa",
+  "seat": "CT-03",
+  "id": "H0CT03072",
+  "fecName": "DELAURO, ROSA L",
+  "committee": "C00238865"
+ },
+ {
+  "member": "Himes, James",
+  "seat": "CT-04",
+  "id": "H8CT04172",
+  "fecName": "HIMES, JIM",
+  "committee": "C00434191"
+ },
+ {
+  "member": "Hayes, Jahana",
+  "seat": "CT-05",
+  "id": "H8CT05245",
+  "fecName": "HAYES, JAHANA",
+  "committee": "C00677898"
+ },
+ {
+  "member": "McBride, Sarah",
+  "seat": "DE-00",
+  "id": "H4DE00045",
+  "fecName": "MCBRIDE, SARAH ELIZABETH",
+  "committee": "C00843763"
+ },
+ {
+  "member": "Norton, Eleanor",
+  "seat": "DC-00",
+  "id": "H0DC00058",
+  "fecName": "NORTON, ELEANOR HOLMES",
+  "committee": "C00244335"
+ },
+ {
+  "member": "Patronis, Jimmy",
+  "seat": "FL-01",
+  "id": "H6FL01390",
+  "fecName": "PATRONIS, JIMMY JR.",
+  "committee": "C00893594"
+ },
+ {
+  "member": "Dunn, Neal",
+  "seat": "FL-02",
+  "id": "H6FL02208",
+  "fecName": "DUNN, NEAL PATRICK MD, FACS",
+  "committee": "C00582304"
+ },
+ {
+  "member": "Cammack, Kat",
+  "seat": "FL-03",
+  "id": "H0FL03175",
+  "fecName": "CAMMACK, KAT",
+  "committee": "C00730895"
+ },
+ {
+  "member": "Bean, Aaron",
+  "seat": "FL-04",
+  "id": "H2FL04211",
+  "fecName": "BEAN, AARON P.",
+  "committee": "C00816983"
+ },
+ {
+  "member": "Rutherford, John",
+  "seat": "FL-05",
+  "id": "H6FL04105",
+  "fecName": "RUTHERFORD, JOHN",
+  "committee": "C00615294"
+ },
+ {
+  "member": "Fine, Randy",
+  "seat": "FL-06",
+  "id": "H6FL06258",
+  "fecName": "FINE, RANDY",
+  "committee": "C00893271"
+ },
+ {
+  "member": "Mills, Cory",
+  "seat": "FL-07",
+  "id": "H2FL07156",
+  "fecName": "MILLS, CORY",
+  "committee": "C00774943"
+ },
+ {
+  "member": "Haridopolos, Mike",
+  "seat": "FL-08",
+  "id": "H4FL08168",
+  "fecName": "HARIDOPOLOS, MIKE",
+  "committee": "C00877324"
+ },
+ {
+  "member": "Soto, Darren",
+  "seat": "FL-09",
+  "id": "H6FL09179",
+  "fecName": "SOTO, DARREN",
+  "committee": "C00581074"
+ },
+ {
+  "member": "Frost, Maxwell",
+  "seat": "FL-10",
+  "id": "H2FL10259",
+  "fecName": "FROST, MAXWELL ALEJANDRO",
+  "committee": "C00786822"
+ },
+ {
+  "member": "Webster, Daniel",
+  "seat": "FL-11",
+  "id": "H0FL08208",
+  "fecName": "WEBSTER, DANIEL",
+  "committee": "C00481911"
+ },
+ {
+  "member": "Bilirakis, Gus",
+  "seat": "FL-12",
+  "id": "H6FL09070",
+  "fecName": "BILIRAKIS, GUS M",
+  "committee": "C00408534"
+ },
+ {
+  "member": "Luna, Anna Paulina",
+  "seat": "FL-13",
+  "id": "H0FL13158",
+  "fecName": "PAULINA LUNA, ANNA",
+  "committee": "C00718239"
+ },
+ {
+  "member": "Castor, Kathy",
+  "seat": "FL-14",
+  "id": "H6FL11126",
+  "fecName": "CASTOR, KATHY",
+  "committee": "C00410761"
+ },
+ {
+  "member": "Lee, Laurel",
+  "seat": "FL-15",
+  "id": "H2FL15241",
+  "fecName": "LEE, LAUREL",
+  "committee": "C00815373"
+ },
+ {
+  "member": "Buchanan, Vern",
+  "seat": "FL-16",
+  "id": "H6FL13148",
+  "fecName": "BUCHANAN, VERNON",
+  "committee": "C00412759"
+ },
+ {
+  "member": "Steube, W.",
+  "seat": "FL-17",
+  "id": "H8FL17053",
+  "fecName": "STEUBE, GREG",
+  "committee": "C00671891"
+ },
+ {
+  "member": "Franklin, Scott",
+  "seat": "FL-18",
+  "id": "H0FL15104",
+  "fecName": "FRANKLIN, SCOTT MR.",
+  "committee": "C00742247"
+ },
+ {
+  "member": "Donalds, Byron",
+  "seat": "FL-19",
+  "id": "H2FL14186",
+  "fecName": "DONALDS, BYRON",
+  "committee": "C00733329"
+ },
+ {
+  "member": "Mast, Brian",
+  "seat": "FL-21",
+  "id": "H6FL18097",
+  "fecName": "MAST, BRIAN",
+  "committee": "C00632257"
+ },
+ {
+  "member": "Frankel, Lois",
+  "seat": "FL-22",
+  "id": "H2FL14053",
+  "fecName": "FRANKEL, LOIS J.",
+  "committee": "C00494856"
+ },
+ {
+  "member": "Moskowitz, Jared",
+  "seat": "FL-23",
+  "id": "H2FL22171",
+  "fecName": "MOSKOWITZ, JARED",
+  "committee": "C00807628"
+ },
+ {
+  "member": "Wilson, Frederica",
+  "seat": "FL-24",
+  "id": "H0FL17068",
+  "fecName": "WILSON, FREDERICA S.",
+  "committee": "C00460055"
+ },
+ {
+  "member": "Wasserman Schultz, Debbie",
+  "seat": "FL-25",
+  "id": "H4FL20023",
+  "fecName": "WASSERMAN SCHULTZ, DEBBIE",
+  "committee": "C00385773"
+ },
+ {
+  "member": "Diaz-Balart, Mario",
+  "seat": "FL-26",
+  "id": "H2FL25018",
+  "fecName": "DIAZ-BALART, MARIO",
+  "committee": "C00376087"
+ },
+ {
+  "member": "Salazar, Maria",
+  "seat": "FL-27",
+  "id": "H8FL27185",
+  "fecName": "SALAZAR, MARIA ELVIRA",
+  "committee": "C00714261"
+ },
+ {
+  "member": "Gimenez, Carlos",
+  "seat": "FL-28",
+  "id": "H0FL26036",
+  "fecName": "GIMENEZ, CARLOS",
+  "committee": "C00735985"
+ },
+ {
+  "member": "Carter, Earl",
+  "seat": "GA-01",
+  "id": "S6GA00374",
+  "fecName": "CARTER, EARL LEROY",
+  "committee": "C00543967"
+ },
+ {
+  "member": "Bishop, Sanford",
+  "seat": "GA-02",
+  "id": "H2GA02031",
+  "fecName": "BISHOP, SANFORD",
+  "committee": "C00266940"
+ },
+ {
+  "member": "Jack, Brian",
+  "seat": "GA-03",
+  "id": "H4GA03126",
+  "fecName": "JACK, BRIAN",
+  "committee": "C00872473"
+ },
+ {
+  "member": "Johnson, Henry",
+  "seat": "GA-04",
+  "id": "H6GA04129",
+  "fecName": "JOHNSON, HENRY C. 'HANK'",
+  "committee": "C00418293"
+ },
+ {
+  "member": "Williams, Nikema",
+  "seat": "GA-05",
+  "id": "H0GA05301",
+  "fecName": "WILLIAMS, NIKEMA N.",
+  "committee": "C00752584"
+ },
+ {
+  "member": "McBath, Lucy",
+  "seat": "GA-06",
+  "id": "H8GA06393",
+  "fecName": "MCBATH, LUCIA KAY MS.",
+  "committee": "C00672295"
+ },
+ {
+  "member": "McCormick, Richard",
+  "seat": "GA-07",
+  "id": "H0GA07273",
+  "fecName": "MCCORMICK, RICHARD DEAN DR.",
+  "committee": "C00706747"
+ },
+ {
+  "member": "Scott, Austin",
+  "seat": "GA-08",
+  "id": "H0GA08099",
+  "fecName": "SCOTT, JAMES AUSTIN",
+  "committee": "C00482737"
+ },
+ {
+  "member": "Clyde, Andrew",
+  "seat": "GA-09",
+  "id": "H0GA09246",
+  "fecName": "CLYDE, ANDREW",
+  "committee": "C00740100"
+ },
+ {
+  "member": "Collins, Mike",
+  "seat": "GA-10",
+  "id": "S6GA00390",
+  "fecName": "COLLINS, MICHAEL A JR",
+  "committee": "C00544684"
+ },
+ {
+  "member": "Loudermilk, Barry",
+  "seat": "GA-11",
+  "id": "H4GA11061",
+  "fecName": "LOUDERMILK, BARRY",
+  "committee": "C00543892"
+ },
+ {
+  "member": "Allen, Rick",
+  "seat": "GA-12",
+  "id": "H2GA12121",
+  "fecName": "ALLEN, RICHARD W",
+  "committee": "C00504019"
+ },
+ {
+  "member": "Blair, Everton",
+  "seat": "GA-13",
+  "id": "H6GA13062",
+  "fecName": "BLAIR, EVERTON",
+  "committee": ""
+ },
+ {
+  "member": "Fuller, Clay",
+  "seat": "GA-14",
+  "id": "H0GA14030",
+  "fecName": "FULLER, CLAY",
+  "committee": "C00931709"
+ },
+ {
+  "member": "Moylan, James",
+  "seat": "GU-00",
+  "id": "H2GU01031",
+  "fecName": "MOYLAN, JAMES C.",
+  "committee": "C00809343"
+ },
+ {
+  "member": "Case, Ed",
+  "seat": "HI-01",
+  "id": "H2HI02128",
+  "fecName": "CASE, EDWARD",
+  "committee": "C00680918"
+ },
+ {
+  "member": "Tokuda, Jill",
+  "seat": "HI-02",
+  "id": "H2HI02581",
+  "fecName": "TOKUDA, JILL NAOMI",
+  "committee": "C00813758"
+ },
+ {
+  "member": "Fulcher, Russ",
+  "seat": "ID-01",
+  "id": "H8ID01124",
+  "fecName": "FULCHER, RUSSELL",
+  "committee": "C00648295"
+ },
+ {
+  "member": "Simpson, Michael",
+  "seat": "ID-02",
+  "id": "H8ID02064",
+  "fecName": "SIMPSON, MICHAEL",
+  "committee": "C00331397"
+ },
+ {
+  "member": "Jackson, Jonathan",
+  "seat": "IL-01",
+  "id": "H2IL01349",
+  "fecName": "JACKSON, JONATHAN",
+  "committee": "C00802603"
+ },
+ {
+  "member": "Kelly, Robin",
+  "seat": "IL-02",
+  "id": "H2IL02172",
+  "fecName": "KELLY, ROBIN",
+  "committee": "C00539866"
+ },
+ {
+  "member": "Ramirez, Delia",
+  "seat": "IL-03",
+  "id": "H2IL03162",
+  "fecName": "RAMIREZ, DELIA",
+  "committee": "C00796672"
+ },
+ {
+  "member": "Garcia, Jesus",
+  "seat": "IL-04",
+  "id": "H8IL04134",
+  "fecName": "GARCIA, JESUS",
+  "committee": "C00661777"
+ },
+ {
+  "member": "Quigley, Mike",
+  "seat": "IL-05",
+  "id": "H0IL05096",
+  "fecName": "QUIGLEY, MIKE",
+  "committee": "C00457556"
+ },
+ {
+  "member": "Casten, Sean",
+  "seat": "IL-06",
+  "id": "H8IL06139",
+  "fecName": "CASTEN, SEAN",
+  "committee": "C00648493"
+ },
+ {
+  "member": "Davis, Danny",
+  "seat": "IL-07",
+  "id": "H4IL07037",
+  "fecName": "DAVIS, DANNY K. MR.",
+  "committee": "C00172619"
+ },
+ {
+  "member": "Krishnamoorthi, Raja",
+  "seat": "IL-08",
+  "id": "H6IL08147",
+  "fecName": "KRISHNAMOORTHI, S. RAJA",
+  "committee": "C00575092"
+ },
+ {
+  "member": "Schakowsky, Janice",
+  "seat": "IL-09",
+  "id": "H8IL09067",
+  "fecName": "SCHAKOWSKY, JANICE D",
+  "committee": "C00327023"
+ },
+ {
+  "member": "Schneider, Bradley",
+  "seat": "IL-10",
+  "id": "H2IL10068",
+  "fecName": "SCHNEIDER, BRADLEY S.",
+  "committee": "C00495952"
+ },
+ {
+  "member": "Foster, Bill",
+  "seat": "IL-11",
+  "id": "H8IL14067",
+  "fecName": "FOSTER, G. WILLIAM (BILL)",
+  "committee": "C00435099"
+ },
+ {
+  "member": "Bost, Mike",
+  "seat": "IL-12",
+  "id": "H4IL12060",
+  "fecName": "BOST, MICHAEL",
+  "committee": "C00546499"
+ },
+ {
+  "member": "Budzinski, Nikki",
+  "seat": "IL-13",
+  "id": "H2IL13153",
+  "fecName": "BUDZINSKI, NIKKI",
+  "committee": "C00787812"
+ },
+ {
+  "member": "Underwood, Lauren",
+  "seat": "IL-14",
+  "id": "H8IL14174",
+  "fecName": "UNDERWOOD, LAUREN",
+  "committee": "C00652719"
+ },
+ {
+  "member": "Miller, Mary",
+  "seat": "IL-15",
+  "id": "H0IL15129",
+  "fecName": "MILLER, MARY",
+  "committee": "C00723916"
+ },
+ {
+  "member": "LaHood, Darin",
+  "seat": "IL-16",
+  "id": "H6IL18088",
+  "fecName": "LAHOOD, DARIN MCKAY",
+  "committee": "C00575050"
+ },
+ {
+  "member": "Sorensen, Eric",
+  "seat": "IL-17",
+  "id": "H2IL17147",
+  "fecName": "SORENSEN, ERIC",
+  "committee": "C00793935"
+ },
+ {
+  "member": "Mrvan, Frank",
+  "seat": "IN-01",
+  "id": "H0IN01150",
+  "fecName": "MRVAN, FRANK J.",
+  "committee": "C00727529"
+ },
+ {
+  "member": "Yakym, Rudy",
+  "seat": "IN-02",
+  "id": "H2IN02295",
+  "fecName": "YAKYM, RUDY C. III",
+  "committee": "C00822767"
+ },
+ {
+  "member": "Stutzman, Marlin",
+  "seat": "IN-03",
+  "id": "H0IN03198",
+  "fecName": "STUTZMAN, MARLIN A",
+  "committee": "C00838110"
+ },
+ {
+  "member": "Baird, James",
+  "seat": "IN-04",
+  "id": "H8IN04199",
+  "fecName": "BAIRD, JAMES R DR.",
+  "committee": "C00662940"
+ },
+ {
+  "member": "Spartz, Victoria",
+  "seat": "IN-05",
+  "id": "H0IN05326",
+  "fecName": "SPARTZ, VICTORIA",
+  "committee": "C00737767"
+ },
+ {
+  "member": "Shreve, Jefferson",
+  "seat": "IN-06",
+  "id": "H4IN06185",
+  "fecName": "SHREVE, JEFFERSON",
+  "committee": "C00870949"
+ },
+ {
+  "member": "Carson, Andre",
+  "seat": "IN-07",
+  "id": "H8IN07184",
+  "fecName": "CARSON, ANDRE",
+  "committee": "C00442921"
+ },
+ {
+  "member": "Messmer, Mark",
+  "seat": "IN-08",
+  "id": "H4IN08249",
+  "fecName": "MESSMER, MARK MR.",
+  "committee": "C00867218"
+ },
+ {
+  "member": "Houchin, Erin",
+  "seat": "IN-09",
+  "id": "H6IN09143",
+  "fecName": "HOUCHIN, ERIN",
+  "committee": "C00800649"
+ },
+ {
+  "member": "Miller-Meeks, Mariannette",
+  "seat": "IA-01",
+  "id": "H8IA02043",
+  "fecName": "MILLER-MEEKS, MARIANNETTE JANE",
+  "committee": "C00558825"
+ },
+ {
+  "member": "Hinson, Ashley",
+  "seat": "IA-02",
+  "id": "S6IA00314",
+  "fecName": "ARENHOLZ, ASHLEY HINSON",
+  "committee": "C00706267"
+ },
+ {
+  "member": "Nunn, Zachary",
+  "seat": "IA-03",
+  "id": "H2IA03119",
+  "fecName": "NUNN, ZACH",
+  "committee": "C00784389"
+ },
+ {
+  "member": "Feenstra, Randy",
+  "seat": "IA-04",
+  "id": "H0IA04145",
+  "fecName": "FEENSTRA, RANDALL",
+  "committee": "C00693663"
+ },
+ {
+  "member": "Mann, Tracey",
+  "seat": "KS-01",
+  "id": "H0KS01123",
+  "fecName": "MANN, TRACEY ROBERT",
+  "committee": "C00460659"
+ },
+ {
+  "member": "Schmidt, Derek",
+  "seat": "KS-02",
+  "id": "H4KS02164",
+  "fecName": "SCHMIDT, DEREK",
+  "committee": "C00877373"
+ },
+ {
+  "member": "Davids, Sharice",
+  "seat": "KS-03",
+  "id": "H8KS03155",
+  "fecName": "DAVIDS, SHARICE",
+  "committee": "C00670034"
+ },
+ {
+  "member": "Estes, Ron",
+  "seat": "KS-04",
+  "id": "H8KS04112",
+  "fecName": "ESTES, RON",
+  "committee": "C00632067"
+ },
+ {
+  "member": "Comer, James",
+  "seat": "KY-01",
+  "id": "H6KY01110",
+  "fecName": "COMER, JAMES",
+  "committee": "C00588764"
+ },
+ {
+  "member": "Guthrie, Brett",
+  "seat": "KY-02",
+  "id": "H8KY02031",
+  "fecName": "GUTHRIE, S. BRETT BRETT HON.",
+  "committee": "C00445023"
+ },
+ {
+  "member": "McGarvey, Morgan",
+  "seat": "KY-03",
+  "id": "H2KY03206",
+  "fecName": "MCGARVEY, MORGAN",
+  "committee": "C00791392"
+ },
+ {
+  "member": "Massie, Thomas",
+  "seat": "KY-04",
+  "id": "H2KY04121",
+  "fecName": "MASSIE, THOMAS H.",
+  "committee": "C00509729"
+ },
+ {
+  "member": "Rogers, Harold",
+  "seat": "KY-05",
+  "id": "H0KY05015",
+  "fecName": "ROGERS, HAROLD DALLAS",
+  "committee": "C00116632"
+ },
+ {
+  "member": "Barr, Andy",
+  "seat": "KY-06",
+  "id": "S6KY00286",
+  "fecName": "BARR, GARLAND ANDY",
+  "committee": "C00467571"
+ },
+ {
+  "member": "Scalise, Steve",
+  "seat": "LA-01",
+  "id": "H0LA01087",
+  "fecName": "SCALISE, STEVE MR",
+  "committee": "C00394957"
+ },
+ {
+  "member": "Carter, Troy",
+  "seat": "LA-02",
+  "id": "H2LA02149",
+  "fecName": "CARTER, TROY A. SR.",
+  "committee": "C00763649"
+ },
+ {
+  "member": "Higgins, Clay",
+  "seat": "LA-03",
+  "id": "H6LA03148",
+  "fecName": "HIGGINS, CLAY CAPTAIN",
+  "committee": "C00617662"
+ },
+ {
+  "member": "Johnson, Mike",
+  "seat": "LA-04",
+  "id": "H6LA04138",
+  "fecName": "JOHNSON, JAMES MICHAEL",
+  "committee": "C00608695"
+ },
+ {
+  "member": "Letlow, Julia",
+  "seat": "LA-05",
+  "id": "H2LA05126",
+  "fecName": "LETLOW, JULIA",
+  "committee": "C00766428"
+ },
+ {
+  "member": "Fields, Cleo",
+  "seat": "LA-06",
+  "id": "H4LA06211",
+  "fecName": "FIELDS, CLEO",
+  "committee": "C00868513"
+ },
+ {
+  "member": "Pingree, Chellie",
+  "seat": "ME-01",
+  "id": "H8ME01120",
+  "fecName": "PINGREE, CHELLIE M",
+  "committee": "C00433391"
+ },
+ {
+  "member": "Golden, Jared",
+  "seat": "ME-02",
+  "id": "H8ME02185",
+  "fecName": "GOLDEN, JARED",
+  "committee": "C00653816"
+ },
+ {
+  "member": "Harris, Andy",
+  "seat": "MD-01",
+  "id": "H8MD01094",
+  "fecName": "HARRIS, ANDREW P",
+  "committee": "C00435974"
+ },
+ {
+  "member": "Olszewski, Johnny",
+  "seat": "MD-02",
+  "id": "H4MD02232",
+  "fecName": "OLSZEWSKI, JOHN ANTHONY JR.",
+  "committee": "C00867747"
+ },
+ {
+  "member": "Elfreth, Sarah",
+  "seat": "MD-03",
+  "id": "H4MD03156",
+  "fecName": "ELFRETH, SARAH KELLY",
+  "committee": "C00855353"
+ },
+ {
+  "member": "Ivey, Glenn",
+  "seat": "MD-04",
+  "id": "H2MD04232",
+  "fecName": "IVEY, GLENN FREDERICK",
+  "committee": "C00792283"
+ },
+ {
+  "member": "Hoyer, Steny",
+  "seat": "MD-05",
+  "id": "H2MD05155",
+  "fecName": "HOYER, STENY",
+  "committee": "C00140715"
+ },
+ {
+  "member": "McClain Delaney, April",
+  "seat": "MD-06",
+  "id": "H4MD06340",
+  "fecName": "DELANEY, APRIL MCCLAIN",
+  "committee": "C00854471"
+ },
+ {
+  "member": "Mfume, Kweisi",
+  "seat": "MD-07",
+  "id": "H6MD07020",
+  "fecName": "MFUME, KWEISI",
+  "committee": "C00726372"
+ },
+ {
+  "member": "Raskin, Jamie",
+  "seat": "MD-08",
+  "id": "H6MD08457",
+  "fecName": "RASKIN, JAMIE",
+  "committee": "C00575126"
+ },
+ {
+  "member": "Neal, Richard",
+  "seat": "MA-01",
+  "id": "H8MA02041",
+  "fecName": "NEAL, RICHARD E",
+  "committee": "C00226522"
+ },
+ {
+  "member": "McGovern, James",
+  "seat": "MA-02",
+  "id": "H4MA03022",
+  "fecName": "MCGOVERN, JAMES P",
+  "committee": "C00285171"
+ },
+ {
+  "member": "Trahan, Lori",
+  "seat": "MA-03",
+  "id": "H8MA03106",
+  "fecName": "TRAHAN, LORI",
+  "committee": "C00655647"
+ },
+ {
+  "member": "Auchincloss, Jake",
+  "seat": "MA-04",
+  "id": "H0MA04192",
+  "fecName": "AUCHINCLOSS, JAKE",
+  "committee": "C00721449"
+ },
+ {
+  "member": "Clark, Katherine",
+  "seat": "MA-05",
+  "id": "H4MA05084",
+  "fecName": "CLARK, KATHERINE",
+  "committee": "C00541888"
+ },
+ {
+  "member": "Moulton, Seth",
+  "seat": "MA-06",
+  "id": "S6MA00296",
+  "fecName": "MOULTON, SETH",
+  "committee": "C00547240"
+ },
+ {
+  "member": "Pressley, Ayanna",
+  "seat": "MA-07",
+  "id": "H8MA07032",
+  "fecName": "PRESSLEY, AYANNA",
+  "committee": "C00667741"
+ },
+ {
+  "member": "Lynch, Stephen",
+  "seat": "MA-08",
+  "id": "H2MA09072",
+  "fecName": "LYNCH, STEPHEN",
+  "committee": "C00366948"
+ },
+ {
+  "member": "Keating, William",
+  "seat": "MA-09",
+  "id": "H0MA10082",
+  "fecName": "KEATING, WILLIAM R",
+  "committee": "C00479063"
+ },
+ {
+  "member": "Bergman, Jack",
+  "seat": "MI-01",
+  "id": "H6MI01226",
+  "fecName": "BERGMAN, JOHN",
+  "committee": "C00614214"
+ },
+ {
+  "member": "Moolenaar, John",
+  "seat": "MI-02",
+  "id": "H4MI04126",
+  "fecName": "MOOLENAAR, JOHN MR.",
+  "committee": "C00561530"
+ },
+ {
+  "member": "Scholten, Hillary",
+  "seat": "MI-03",
+  "id": "H0MI03316",
+  "fecName": "SCHOLTEN, HILLARY",
+  "committee": "C00711317"
+ },
+ {
+  "member": "Huizenga, Bill",
+  "seat": "MI-04",
+  "id": "H0MI02094",
+  "fecName": "HUIZENGA, WILLIAM P",
+  "committee": "C00459297"
+ },
+ {
+  "member": "Walberg, Tim",
+  "seat": "MI-05",
+  "id": "H4MI07103",
+  "fecName": "WALBERG, TIMOTHY L REP",
+  "committee": "C00390724"
+ },
+ {
+  "member": "Dingell, Debbie",
+  "seat": "MI-06",
+  "id": "H4MI12079",
+  "fecName": "DINGELL, DEBBIE",
+  "committee": "C00558213"
+ },
+ {
+  "member": "Barrett, Tom",
+  "seat": "MI-07",
+  "id": "H2MI07123",
+  "fecName": "BARRETT, THOMAS MORE",
+  "committee": "C00793976"
+ },
+ {
+  "member": "McDonald Rivet, Kristen",
+  "seat": "MI-08",
+  "id": "H4MI08218",
+  "fecName": "MCDONALD RIVET, KRISTEN",
+  "committee": "C00864207"
+ },
+ {
+  "member": "McClain, Lisa",
+  "seat": "MI-09",
+  "id": "H0MI10287",
+  "fecName": "MCCLAIN, LISA",
+  "committee": "C00726042"
+ },
+ {
+  "member": "James, John",
+  "seat": "MI-10",
+  "id": "H2MI10150",
+  "fecName": "JAMES, JOHN",
+  "committee": "C00803502"
+ },
+ {
+  "member": "Stevens, Haley",
+  "seat": "MI-11",
+  "id": "H8MI11254",
+  "fecName": "STEVENS, HALEY",
+  "committee": "C00638650"
+ },
+ {
+  "member": "Tlaib, Rashida",
+  "seat": "MI-12",
+  "id": "H8MI13250",
+  "fecName": "TLAIB, RASHIDA",
+  "committee": "C00668608"
+ },
+ {
+  "member": "Thanedar, Shri",
+  "seat": "MI-13",
+  "id": "H2MI13204",
+  "fecName": "THANEDAR, SHRI",
+  "committee": "C00798132"
+ },
+ {
+  "member": "Finstad, Brad",
+  "seat": "MN-01",
+  "id": "H2MN01223",
+  "fecName": "FINSTAD, BRAD",
+  "committee": "C00807743"
+ },
+ {
+  "member": "Craig, Angie",
+  "seat": "MN-02",
+  "id": "H6MN02131",
+  "fecName": "CRAIG, ANGELA DAWN",
+  "committee": "C00575209"
+ },
+ {
+  "member": "Morrison, Kelly",
+  "seat": "MN-03",
+  "id": "H4MN03118",
+  "fecName": "MORRISON, KELLY LOUISE",
+  "committee": "C00856062"
+ },
+ {
+  "member": "McCollum, Betty",
+  "seat": "MN-04",
+  "id": "H0MN04049",
+  "fecName": "MCCOLLUM, BETTY",
+  "committee": "C00354688"
+ },
+ {
+  "member": "Omar, Ilhan",
+  "seat": "MN-05",
+  "id": "H8MN05239",
+  "fecName": "OMAR, ILHAN",
+  "committee": "C00680934"
+ },
+ {
+  "member": "Emmer, Tom",
+  "seat": "MN-06",
+  "id": "H4MN06087",
+  "fecName": "EMMER, THOMAS EARL JR.",
+  "committee": "C00545749"
+ },
+ {
+  "member": "Fischbach, Michelle",
+  "seat": "MN-07",
+  "id": "H0MN07091",
+  "fecName": "FISCHBACH, MICHELLE",
+  "committee": "C00717959"
+ },
+ {
+  "member": "Stauber, Pete",
+  "seat": "MN-08",
+  "id": "H8MN08043",
+  "fecName": "STAUBER, PETER ALLEN",
+  "committee": "C00650697"
+ },
+ {
+  "member": "Kelly, Trent",
+  "seat": "MS-01",
+  "id": "H6MS01131",
+  "fecName": "KELLY, JOHN TRENT",
+  "committee": "C00573980"
+ },
+ {
+  "member": "Thompson, Bennie",
+  "seat": "MS-02",
+  "id": "H4MS02068",
+  "fecName": "THOMPSON, BENNIE G.",
+  "committee": "C00279851"
+ },
+ {
+  "member": "Guest, Michael",
+  "seat": "MS-03",
+  "id": "H8MS03125",
+  "fecName": "GUEST, MICHAEL PATRICK",
+  "committee": "C00665752"
+ },
+ {
+  "member": "Ezell, Mike",
+  "seat": "MS-04",
+  "id": "H2MS04258",
+  "fecName": "EZELL, WALTER MICHAEL",
+  "committee": "C00776393"
+ },
+ {
+  "member": "Bell, Wesley",
+  "seat": "MO-01",
+  "id": "H4MO01134",
+  "fecName": "BELL, WESLEY",
+  "committee": "C00842336"
+ },
+ {
+  "member": "Wagner, Ann",
+  "seat": "MO-02",
+  "id": "H2MO02102",
+  "fecName": "WAGNER, ANN L.",
+  "committee": "C00495846"
+ },
+ {
+  "member": "Onder, Robert",
+  "seat": "MO-03",
+  "id": "H4MO03221",
+  "fecName": "ONDER, ROBERT FOR JR.",
+  "committee": "C00870238"
+ },
+ {
+  "member": "Alford, Mark",
+  "seat": "MO-04",
+  "id": "H2MO04207",
+  "fecName": "ALFORD, MARK",
+  "committee": "C00792598"
+ },
+ {
+  "member": "Cleaver, Emanuel",
+  "seat": "MO-05",
+  "id": "H4MO05234",
+  "fecName": "CLEAVER II, EMANUEL",
+  "committee": "C00395848"
+ },
+ {
+  "member": "Graves, Sam",
+  "seat": "MO-06",
+  "id": "H0MO06073",
+  "fecName": "GRAVES, SAMUEL B. JR.",
+  "committee": "C00359034"
+ },
+ {
+  "member": "Burlison, Eric",
+  "seat": "MO-07",
+  "id": "H2MO07143",
+  "fecName": "BURLISON, ERIC",
+  "committee": "C00788414"
+ },
+ {
+  "member": "Smith, Jason",
+  "seat": "MO-08",
+  "id": "H4MO08162",
+  "fecName": "SMITH, JASON T",
+  "committee": "C00541862"
+ },
+ {
+  "member": "Zinke, Ryan",
+  "seat": "MT-01",
+  "id": "H4MT01041",
+  "fecName": "ZINKE, RYAN K",
+  "committee": "C00778159"
+ },
+ {
+  "member": "Downing, Troy",
+  "seat": "MT-02",
+  "id": "H4MT02098",
+  "fecName": "DOWNING, TROY",
+  "committee": "C00855288"
+ },
+ {
+  "member": "Flood, Mike",
+  "seat": "NE-01",
+  "id": "H2NE01118",
+  "fecName": "FLOOD, MIKE",
+  "committee": "C00801241"
+ },
+ {
+  "member": "Bacon, Don",
+  "seat": "NE-02",
+  "id": "H6NE02125",
+  "fecName": "BACON, DONALD J",
+  "committee": "C00575167"
+ },
+ {
+  "member": "Smith, Adrian",
+  "seat": "NE-03",
+  "id": "H6NE03115",
+  "fecName": "SMITH, ADRIAN",
+  "committee": "C00412890"
+ },
+ {
+  "member": "Titus, Dina",
+  "seat": "NV-01",
+  "id": "H8NV03036",
+  "fecName": "TITUS, DINA",
+  "committee": "C00499467"
+ },
+ {
+  "member": "Amodei, Mark",
+  "seat": "NV-02",
+  "id": "H2NV02395",
+  "fecName": "AMODEI, MARK EUGENE",
+  "committee": "C00496760"
+ },
+ {
+  "member": "Lee, Susie",
+  "seat": "NV-03",
+  "id": "H6NV04020",
+  "fecName": "LEE, SUSIE",
+  "committee": "C00655613"
+ },
+ {
+  "member": "Horsford, Steven",
+  "seat": "NV-04",
+  "id": "H2NV04011",
+  "fecName": "HORSFORD, STEVEN ALEXZANDER",
+  "committee": "C00668228"
+ },
+ {
+  "member": "Pappas, Chris",
+  "seat": "NH-01",
+  "id": "S6NH00141",
+  "fecName": "PAPPAS, CHRIS",
+  "committee": "C00660464"
+ },
+ {
+  "member": "Goodlander, Maggie",
+  "seat": "NH-02",
+  "id": "H4NH02399",
+  "fecName": "GOODLANDER, MAGGIE",
+  "committee": "C00878454"
+ },
+ {
+  "member": "Norcross, Donald",
+  "seat": "NJ-01",
+  "id": "H4NJ01084",
+  "fecName": "NORCROSS, DONALD W",
+  "committee": "C00558320"
+ },
+ {
+  "member": "Van Drew, Jefferson",
+  "seat": "NJ-02",
+  "id": "H8NJ02166",
+  "fecName": "VAN DREW, JEFF MR",
+  "committee": "C00661868"
+ },
+ {
+  "member": "Conaway, Herbert",
+  "seat": "NJ-03",
+  "id": "H4NJ03080",
+  "fecName": "CONAWAY, HERB MD",
+  "committee": "C00859496"
+ },
+ {
+  "member": "Smith, Christopher",
+  "seat": "NJ-04",
+  "id": "H8NJ04014",
+  "fecName": "SMITH, CHRISTOPHER H",
+  "committee": "C00096412"
+ },
+ {
+  "member": "Gottheimer, Josh",
+  "seat": "NJ-05",
+  "id": "H6NJ05171",
+  "fecName": "GOTTHEIMER, JOSH",
+  "committee": "C00573949"
+ },
+ {
+  "member": "Pallone, Frank",
+  "seat": "NJ-06",
+  "id": "H8NJ03073",
+  "fecName": "PALLONE, FRANK JR",
+  "committee": "C00226928"
+ },
+ {
+  "member": "Kean, Thomas",
+  "seat": "NJ-07",
+  "id": "H0NJ07261",
+  "fecName": "KEAN, THOMAS H. JR.",
+  "committee": "C00703058"
+ },
+ {
+  "member": "Menendez, Robert",
+  "seat": "NJ-08",
+  "id": "H2NJ08232",
+  "fecName": "MENENDEZ, ROBERT J.",
+  "committee": "C00799767"
+ },
+ {
+  "member": "Pou, Nellie",
+  "seat": "NJ-09",
+  "id": "H4NJ09194",
+  "fecName": "POU, NELIDA",
+  "committee": "C00887547"
+ },
+ {
+  "member": "McIver, LaMonica",
+  "seat": "NJ-10",
+  "id": "H4NJ10176",
+  "fecName": "MCIVER, LAMONICA",
+  "committee": "C00878603"
+ },
+ {
+  "member": "Mejia, Analilia",
+  "seat": "NJ-11",
+  "id": "H6NJ11286",
+  "fecName": "MEJIA, ANALILIA",
+  "committee": "C00927681"
+ },
+ {
+  "member": "Watson Coleman, Bonnie",
+  "seat": "NJ-12",
+  "id": "H4NJ12149",
+  "fecName": "COLEMAN, BONNIE WATSON",
+  "committee": "C00558437"
+ },
+ {
+  "member": "Stansbury, Melanie",
+  "seat": "NM-01",
+  "id": "H2NM01144",
+  "fecName": "STANSBURY, MELANIE",
+  "committee": "C00765099"
+ },
+ {
+  "member": "Vasquez, Gabe",
+  "seat": "NM-02",
+  "id": "H2NM02191",
+  "fecName": "VASQUEZ, GABRIEL",
+  "committee": "C00789404"
+ },
+ {
+  "member": "Leger Fernandez, Teresa",
+  "seat": "NM-03",
+  "id": "H0NM03102",
+  "fecName": "LEGER FERNANDEZ, TERESA",
+  "committee": "C00704049"
+ },
+ {
+  "member": "LaLota, Nick",
+  "seat": "NY-01",
+  "id": "H2NY01190",
+  "fecName": "NICK, LALOTA",
+  "committee": "C00806018"
+ },
+ {
+  "member": "Garbarino, Andrew",
+  "seat": "NY-02",
+  "id": "H0NY02234",
+  "fecName": "GARBARINO, ANDREW",
+  "committee": "C00729954"
+ },
+ {
+  "member": "Suozzi, Thomas R.",
+  "seat": "NY-03",
+  "id": "H6NY03247",
+  "fecName": "SUOZZI, THOMAS",
+  "committee": "C00607200"
+ },
+ {
+  "member": "Gillen, Laura",
+  "seat": "NY-04",
+  "id": "H2NY04244",
+  "fecName": "GILLEN, LAURA",
+  "committee": "C00840165"
+ },
+ {
+  "member": "Meeks, Gregory",
+  "seat": "NY-05",
+  "id": "H8NY06048",
+  "fecName": "MEEKS, GREGORY W.",
+  "committee": "C00430991"
+ },
+ {
+  "member": "Meng, Grace",
+  "seat": "NY-06",
+  "id": "H2NY06116",
+  "fecName": "MENG, GRACE",
+  "committee": "C00516666"
+ },
+ {
+  "member": "Velazquez, Nydia",
+  "seat": "NY-07",
+  "id": "H2NY00010",
+  "fecName": "VELAZQUEZ, NYDIA M.",
+  "committee": "C00271312"
+ },
+ {
+  "member": "Jeffries, Hakeem",
+  "seat": "NY-08",
+  "id": "H2NY10092",
+  "fecName": "JEFFRIES, HAKEEM",
+  "committee": "C00503052"
+ },
+ {
+  "member": "Clarke, Yvette",
+  "seat": "NY-09",
+  "id": "H4NY11138",
+  "fecName": "CLARKE, YVETTE D",
+  "committee": "C00415331"
+ },
+ {
+  "member": "Goldman, Daniel",
+  "seat": "NY-10",
+  "id": "H2NY10308",
+  "fecName": "GOLDMAN, DANIEL",
+  "committee": "C00816660"
+ },
+ {
+  "member": "Malliotakis, Nicole",
+  "seat": "NY-11",
+  "id": "H0NY11078",
+  "fecName": "MALLIOTAKIS, NICOLE",
+  "committee": "C00694778"
+ },
+ {
+  "member": "Nadler, Jerrold",
+  "seat": "NY-12",
+  "id": "H2NY17071",
+  "fecName": "NADLER, JERROLD L",
+  "committee": "C00290825"
+ },
+ {
+  "member": "Espaillat, Adriano",
+  "seat": "NY-13",
+  "id": "H2NY13096",
+  "fecName": "ESPAILLAT, ADRIANO",
+  "committee": "C00701953"
+ },
+ {
+  "member": "Ocasio-Cortez, Alexandria",
+  "seat": "NY-14",
+  "id": "S8NY00413",
+  "fecName": "OCASIO-CORTEZ, ALEXANDRIA",
+  "committee": "C00639591"
+ },
+ {
+  "member": "Torres, Ritchie",
+  "seat": "NY-15",
+  "id": "H0NY15160",
+  "fecName": "TORRES, RITCHIE JOHN",
+  "committee": "C00699744"
+ },
+ {
+  "member": "Latimer, George",
+  "seat": "NY-16",
+  "id": "H4NY16087",
+  "fecName": "LATIMER, GEORGE",
+  "committee": "C00859041"
+ },
+ {
+  "member": "Lawler, Michael",
+  "seat": "NY-17",
+  "id": "H2NY17162",
+  "fecName": "LAWLER, MICHAEL VINCENT",
+  "committee": "C00815415"
+ },
+ {
+  "member": "Ryan, Patrick",
+  "seat": "NY-18",
+  "id": "H8NY19223",
+  "fecName": "RYAN, PATRICK",
+  "committee": "C00815290"
+ },
+ {
+  "member": "Riley, Josh",
+  "seat": "NY-19",
+  "id": "H8NY22177",
+  "fecName": "RILEY, JOSH",
+  "committee": "C00793760"
+ },
+ {
+  "member": "Tonko, Paul",
+  "seat": "NY-20",
+  "id": "H8NY21203",
+  "fecName": "TONKO, PAUL DAVID",
+  "committee": "C00450049"
+ },
+ {
+  "member": "Stefanik, Elise",
+  "seat": "NY-21",
+  "id": "H4NY21079",
+  "fecName": "STEFANIK, ELISE M.",
+  "committee": "C00547893"
+ },
+ {
+  "member": "Mannion, John",
+  "seat": "NY-22",
+  "id": "H4NY22085",
+  "fecName": "MANNION, JOHN W",
+  "committee": "C00845461"
+ },
+ {
+  "member": "Langworthy, Nicholas",
+  "seat": "NY-23",
+  "id": "H2NY23228",
+  "fecName": "LANGWORTHY, NICK",
+  "committee": "C00817932"
+ },
+ {
+  "member": "Tenney, Claudia",
+  "seat": "NY-24",
+  "id": "H4NY22051",
+  "fecName": "TENNEY, CLAUDIA",
+  "committee": "C00632828"
+ },
+ {
+  "member": "Morelle, Joseph",
+  "seat": "NY-25",
+  "id": "H8NY25105",
+  "fecName": "MORELLE, JOSEPH D",
+  "committee": "C00675108"
+ },
+ {
+  "member": "Kennedy, Timothy",
+  "seat": "NY-26",
+  "id": "H4NY26078",
+  "fecName": "KENNEDY, TIMOTHY",
+  "committee": "C00856526"
+ },
+ {
+  "member": "Davis, Donald",
+  "seat": "NC-01",
+  "id": "H2NC02287",
+  "fecName": "DAVIS, DON",
+  "committee": "C00795211"
+ },
+ {
+  "member": "Ross, Deborah",
+  "seat": "NC-02",
+  "id": "H0NC02125",
+  "fecName": "ROSS, DEBORAH",
+  "committee": "C00729277"
+ },
+ {
+  "member": "Murphy, Gregory",
+  "seat": "NC-03",
+  "id": "H0NC03172",
+  "fecName": "MURPHY, GREGORY FRANCIS DR.",
+  "committee": "C00697649"
+ },
+ {
+  "member": "Foushee, Valerie",
+  "seat": "NC-04",
+  "id": "H2NC06114",
+  "fecName": "FOUSHEE, VALERIE",
+  "committee": "C00794727"
+ },
+ {
+  "member": "Foxx, Virginia",
+  "seat": "NC-05",
+  "id": "H4NC05146",
+  "fecName": "FOXX, VIRGINIA ANN",
+  "committee": "C00386748"
+ },
+ {
+  "member": "McDowell, Addison",
+  "seat": "NC-06",
+  "id": "H4NC06177",
+  "fecName": "MCDOWELL, ADDISON",
+  "committee": "C00860064"
+ },
+ {
+  "member": "Rouzer, David",
+  "seat": "NC-07",
+  "id": "H2NC07096",
+  "fecName": "ROUZER, DAVID",
+  "committee": "C00501643"
+ },
+ {
+  "member": "Harris, Mark",
+  "seat": "NC-08",
+  "id": "H4NC08066",
+  "fecName": "HARRIS, MARK E",
+  "committee": "C00850404"
+ },
+ {
+  "member": "Hudson, Richard",
+  "seat": "NC-09",
+  "id": "H2NC08185",
+  "fecName": "HUDSON, RICHARD L. JR.",
+  "committee": "C00504522"
+ },
+ {
+  "member": "Harrigan, Pat",
+  "seat": "NC-10",
+  "id": "H2NC13243",
+  "fecName": "HARRIGAN, PAT",
+  "committee": "C00802298"
+ },
+ {
+  "member": "Edwards, Chuck",
+  "seat": "NC-11",
+  "id": "H2NC14050",
+  "fecName": "EDWARDS, CHUCK",
+  "committee": "C00796433"
+ },
+ {
+  "member": "Adams, Alma",
+  "seat": "NC-12",
+  "id": "H4NC12100",
+  "fecName": "ADAMS, ALMA SHEALEY",
+  "committee": "C00546358"
+ },
+ {
+  "member": "Knott, Brad",
+  "seat": "NC-13",
+  "id": "H4NC13116",
+  "fecName": "KNOTT, BRAD",
+  "committee": "C00855361"
+ },
+ {
+  "member": "Moore, Tim",
+  "seat": "NC-14",
+  "id": "H4NC14015",
+  "fecName": "MOORE, TIM",
+  "committee": "C00856005"
+ },
+ {
+  "member": "Fedorchak, Julie",
+  "seat": "ND-00",
+  "id": "H4ND00061",
+  "fecName": "FEDORCHAK, JULIE",
+  "committee": "C00869370"
+ },
+ {
+  "member": "King-Hinds, Kimberlyn",
+  "seat": "MP-00",
+  "id": "H4MP01022",
+  "fecName": "KING-HINDS, KIMBERLYN KAY",
+  "committee": "C00873554"
+ },
+ {
+  "member": "Landsman, Greg",
+  "seat": "OH-01",
+  "id": "H2OH01194",
+  "fecName": "LANDSMAN, GREG",
+  "committee": "C00800276"
+ },
+ {
+  "member": "Taylor, David",
+  "seat": "OH-02",
+  "id": "H4OH02248",
+  "fecName": "TAYLOR, DAVID",
+  "committee": "C00860213"
+ },
+ {
+  "member": "Beatty, Joyce",
+  "seat": "OH-03",
+  "id": "H2OH03125",
+  "fecName": "BEATTY, JOYCE",
+  "committee": "C00507368"
+ },
+ {
+  "member": "Jordan, Jim",
+  "seat": "OH-04",
+  "id": "H6OH04082",
+  "fecName": "JORDAN, JAMES D.",
+  "committee": "C00416594"
+ },
+ {
+  "member": "Latta, Robert",
+  "seat": "OH-05",
+  "id": "H8OH05036",
+  "fecName": "LATTA, ROBERT EDWARD",
+  "committee": "C00438697"
+ },
+ {
+  "member": "Rulli, Michael A.",
+  "seat": "OH-06",
+  "id": "H4OH06165",
+  "fecName": "RULLI, MICHAEL",
+  "committee": "C00858415"
+ },
+ {
+  "member": "Miller, Max",
+  "seat": "OH-07",
+  "id": "H2OH16051",
+  "fecName": "MILLER, MAX",
+  "committee": "C00770818"
+ },
+ {
+  "member": "Davidson, Warren",
+  "seat": "OH-08",
+  "id": "H6OH08315",
+  "fecName": "DAVIDSON, WARREN",
+  "committee": "C00600718"
+ },
+ {
+  "member": "Kaptur, Marcy",
+  "seat": "OH-09",
+  "id": "H2OH09031",
+  "fecName": "KAPTUR, MARCY HON. M.C.",
+  "committee": "C00154625"
+ },
+ {
+  "member": "Turner, Michael",
+  "seat": "OH-10",
+  "id": "H2OH03067",
+  "fecName": "TURNER, MICHAEL R REP.",
+  "committee": "C00373001"
+ },
+ {
+  "member": "Brown, Shontel",
+  "seat": "OH-11",
+  "id": "H2OH11169",
+  "fecName": "BROWN, M SHONTEL",
+  "committee": "C00764381"
+ },
+ {
+  "member": "Balderson, Troy",
+  "seat": "OH-12",
+  "id": "H8OH12180",
+  "fecName": "BALDERSON, WILLIAM TROY",
+  "committee": "C00662650"
+ },
+ {
+  "member": "Sykes, Emilia",
+  "seat": "OH-13",
+  "id": "H2OH13264",
+  "fecName": "SYKES, EMILIA",
+  "committee": "C00801274"
+ },
+ {
+  "member": "Joyce, David",
+  "seat": "OH-14",
+  "id": "H2OH14064",
+  "fecName": "JOYCE, DAVID P.",
+  "committee": "C00527457"
+ },
+ {
+  "member": "Carey, Mike",
+  "seat": "OH-15",
+  "id": "H2OH15228",
+  "fecName": "CAREY, MIKE",
+  "committee": "C00779603"
+ },
+ {
+  "member": "Tedford, Mark",
+  "seat": "OK-01",
+  "id": "H6OK01235",
+  "fecName": "TEDFORD, MARK",
+  "committee": "C00943175"
+ },
+ {
+  "member": "Brecheen, Josh",
+  "seat": "OK-02",
+  "id": "H2OK02315",
+  "fecName": "BRECHEEN, JOSH",
+  "committee": "C00812974"
+ },
+ {
+  "member": "Lucas, Frank",
+  "seat": "OK-03",
+  "id": "H4OK06056",
+  "fecName": "LUCAS, FRANK D.",
+  "committee": "C00287912"
+ },
+ {
+  "member": "Cole, Tom",
+  "seat": "OK-04",
+  "id": "H2OK04055",
+  "fecName": "COLE, TOM",
+  "committee": "C00379735"
+ },
+ {
+  "member": "Bice, Stephanie",
+  "seat": "OK-05",
+  "id": "H0OK05205",
+  "fecName": "BICE, STEPHANIE",
+  "committee": "C00703843"
+ },
+ {
+  "member": "Bonamici, Suzanne",
+  "seat": "OR-01",
+  "id": "H2OR01133",
+  "fecName": "BONAMICI, SUZANNE MS.",
+  "committee": "C00500421"
+ },
+ {
+  "member": "Bentz, Cliff",
+  "seat": "OR-02",
+  "id": "H0OR02127",
+  "fecName": "BENTZ, CLIFF",
+  "committee": "C00725465"
+ },
+ {
+  "member": "Dexter, Maxine",
+  "seat": "OR-03",
+  "id": "H4OR03192",
+  "fecName": "DEXTER, MAXINE",
+  "committee": "C00859108"
+ },
+ {
+  "member": "Hoyle, Val",
+  "seat": "OR-04",
+  "id": "H2OR04095",
+  "fecName": "HOYLE, VALERIE",
+  "committee": "C00796144"
+ },
+ {
+  "member": "Bynum, Janelle",
+  "seat": "OR-05",
+  "id": "H4OR05304",
+  "fecName": "BYNUM, JANELLE",
+  "committee": "C00843425"
+ },
+ {
+  "member": "Salinas, Andrea",
+  "seat": "OR-06",
+  "id": "H2OR06066",
+  "fecName": "SALINAS, ANDREA",
+  "committee": "C00793703"
+ },
+ {
+  "member": "Fitzpatrick, Brian",
+  "seat": "PA-01",
+  "id": "H6PA08277",
+  "fecName": "FITZPATRICK, BRIAN",
+  "committee": "C00607416"
+ },
+ {
+  "member": "Boyle, Brendan",
+  "seat": "PA-02",
+  "id": "H4PA13199",
+  "fecName": "BOYLE, BRENDAN F",
+  "committee": "C00543363"
+ },
+ {
+  "member": "Evans, Dwight",
+  "seat": "PA-03",
+  "id": "H6PA02171",
+  "fecName": "EVANS, DWIGHT",
+  "committee": "C00591065"
+ },
+ {
+  "member": "Dean, Madeleine",
+  "seat": "PA-04",
+  "id": "H8PA04116",
+  "fecName": "DEAN, MADELEINE",
+  "committee": "C00670844"
+ },
+ {
+  "member": "Scanlon, Mary Gay",
+  "seat": "PA-05",
+  "id": "H8PA07200",
+  "fecName": "SCANLON, MARY GAY",
+  "committee": "C00669358"
+ },
+ {
+  "member": "Houlahan, Chrissy",
+  "seat": "PA-06",
+  "id": "H8PA06087",
+  "fecName": "HOULAHAN, CHRISSY",
+  "committee": "C00637371"
+ },
+ {
+  "member": "Mackenzie, Ryan",
+  "seat": "PA-07",
+  "id": "H8PA15195",
+  "fecName": "MACKENZIE, RYAN EDWARD",
+  "committee": "C00846501"
+ },
+ {
+  "member": "Bresnahan, Robert",
+  "seat": "PA-08",
+  "id": "H4PA08124",
+  "fecName": "BRESNAHAN, ROB",
+  "committee": "C00852137"
+ },
+ {
+  "member": "Meuser, Daniel",
+  "seat": "PA-09",
+  "id": "H8PA10147",
+  "fecName": "MEUSER, DANIEL",
+  "committee": "C00654723"
+ },
+ {
+  "member": "Perry, Scott",
+  "seat": "PA-10",
+  "id": "H2PA04135",
+  "fecName": "PERRY, SCOTT",
+  "committee": "C00510164"
+ },
+ {
+  "member": "Smucker, Lloyd",
+  "seat": "PA-11",
+  "id": "H6PA16320",
+  "fecName": "SMUCKER, LLOYD K.",
+  "committee": "C00599464"
+ },
+ {
+  "member": "Lee, Summer",
+  "seat": "PA-12",
+  "id": "H2PA18200",
+  "fecName": "LEE, SUMMER",
+  "committee": "C00791780"
+ },
+ {
+  "member": "Joyce, John",
+  "seat": "PA-13",
+  "id": "H8PA13125",
+  "fecName": "JOYCE, JOHN",
+  "committee": "C00674259"
+ },
+ {
+  "member": "Reschenthaler, Guy",
+  "seat": "PA-14",
+  "id": "H8PA18199",
+  "fecName": "RESCHENTHALER, GUY MR.",
+  "committee": "C00657833"
+ },
+ {
+  "member": "Thompson, Glenn",
+  "seat": "PA-15",
+  "id": "H8PA05071",
+  "fecName": "THOMPSON, GLENN MR.",
+  "committee": "C00444620"
+ },
+ {
+  "member": "Kelly, Mike",
+  "seat": "PA-16",
+  "id": "H0PA03271",
+  "fecName": "KELLY, GEORGE J JR",
+  "committee": "C00474189"
+ },
+ {
+  "member": "Deluzio, Christopher",
+  "seat": "PA-17",
+  "id": "H2PA17103",
+  "fecName": "DELUZIO, CHRISTOPHER",
+  "committee": "C00787648"
+ },
+ {
+  "member": "Hernandez, Pablo",
+  "seat": "PR-00",
+  "id": "H4PR01010",
+  "fecName": "HERNANDEZ RIVERA, PABLO JOSE",
+  "committee": "C00831487"
+ },
+ {
+  "member": "Amo, Gabe",
+  "seat": "RI-01",
+  "id": "H4RI01265",
+  "fecName": "AMO, GABRIEL F",
+  "committee": "C00838060"
+ },
+ {
+  "member": "Magaziner, Seth",
+  "seat": "RI-02",
+  "id": "H2RI02184",
+  "fecName": "MAGAZINER, SETH",
+  "committee": "C00802504"
+ },
+ {
+  "member": "Mace, Nancy",
+  "seat": "SC-01",
+  "id": "H0SC01394",
+  "fecName": "MACE, NANCY",
+  "committee": "C00710103"
+ },
+ {
+  "member": "Wilson, Joe",
+  "seat": "SC-02",
+  "id": "H2SC02059",
+  "fecName": "WILSON, JOE THE HON.",
+  "committee": "C00368522"
+ },
+ {
+  "member": "Biggs, Sheri",
+  "seat": "SC-03",
+  "id": "H4SC01313",
+  "fecName": "BIGGS, SHERI",
+  "committee": "C00866426"
+ },
+ {
+  "member": "Timmons, William",
+  "seat": "SC-04",
+  "id": "H8SC04250",
+  "fecName": "TIMMONS, WILLIAM R IV",
+  "committee": "C00668491"
+ },
+ {
+  "member": "Norman, Ralph",
+  "seat": "SC-05",
+  "id": "H8SC05158",
+  "fecName": "NORMAN, RALPH W. JR.",
+  "committee": "C00633610"
+ },
+ {
+  "member": "Clyburn, James",
+  "seat": "SC-06",
+  "id": "H2SC02042",
+  "fecName": "CLYBURN, JAMES E",
+  "committee": "C00255562"
+ },
+ {
+  "member": "Fry, Russell",
+  "seat": "SC-07",
+  "id": "H2SC07280",
+  "fecName": "FRY, RUSSELL",
+  "committee": "C00786657"
+ },
+ {
+  "member": "Johnson, Dusty",
+  "seat": "SD-00",
+  "id": "H8SD01055",
+  "fecName": "JOHNSON, DUSTY",
+  "committee": "C00628917"
+ },
+ {
+  "member": "Harshbarger, Diana",
+  "seat": "TN-01",
+  "id": "H0TN01118",
+  "fecName": "HARSHBARGER, DIANA",
+  "committee": "C00741090"
+ },
+ {
+  "member": "Burchett, Tim",
+  "seat": "TN-02",
+  "id": "H8TN02119",
+  "fecName": "BURCHETT, TIM",
+  "committee": "C00652149"
+ },
+ {
+  "member": "Fleischmann, Charles",
+  "seat": "TN-03",
+  "id": "H0TN03254",
+  "fecName": "FLEISCHMANN, CHARLES J",
+  "committee": "C00461822"
+ },
+ {
+  "member": "DesJarlais, Scott",
+  "seat": "TN-04",
+  "id": "H0TN04195",
+  "fecName": "DESJARLAIS, SCOTT HON.",
+  "committee": "C00464073"
+ },
+ {
+  "member": "Ogles, Andrew",
+  "seat": "TN-05",
+  "id": "H2TN05446",
+  "fecName": "OGLES, ANDY",
+  "committee": "C00811844"
+ },
+ {
+  "member": "Rose, John",
+  "seat": "TN-06",
+  "id": "H8TN06094",
+  "fecName": "ROSE, JOHN W.",
+  "committee": "C00652743"
+ },
+ {
+  "member": "Van Epps, Matt",
+  "seat": "TN-07",
+  "id": "H6TN07161",
+  "fecName": "VAN EPPS, MATTHEW ROBERT",
+  "committee": "C00908202"
+ },
+ {
+  "member": "Kustoff, David",
+  "seat": "TN-08",
+  "id": "H2TN07103",
+  "fecName": "KUSTOFF, DAVID",
+  "committee": "C00614826"
+ },
+ {
+  "member": "Cohen, Steve",
+  "seat": "TN-09",
+  "id": "H6TN09068",
+  "fecName": "COHEN, STEVE I MR.",
+  "committee": "C00422980"
+ },
+ {
+  "member": "Moran, Nathaniel",
+  "seat": "TX-01",
+  "id": "H2TX01112",
+  "fecName": "MORAN, NATHANIEL QUENTIN",
+  "committee": "C00796086"
+ },
+ {
+  "member": "Crenshaw, Dan",
+  "seat": "TX-02",
+  "id": "H8TX02166",
+  "fecName": "CRENSHAW, DANIEL",
+  "committee": "C00660795"
+ },
+ {
+  "member": "Self, Keith",
+  "seat": "TX-03",
+  "id": "H2TX00064",
+  "fecName": "SELF, KEITH ALAN",
+  "committee": "C00791293"
+ },
+ {
+  "member": "Fallon, Pat",
+  "seat": "TX-04",
+  "id": "H0TX04219",
+  "fecName": "FALLON, PATRICK",
+  "committee": "C00750307"
+ },
+ {
+  "member": "Gooden, Lance",
+  "seat": "TX-05",
+  "id": "H8TX05144",
+  "fecName": "GOODEN, LANCE",
+  "committee": "C00662601"
+ },
+ {
+  "member": "Ellzey, Jake",
+  "seat": "TX-06",
+  "id": "H8TX06266",
+  "fecName": "ELLZEY, JOHN KEVIN SR.",
+  "committee": "C00770438"
+ },
+ {
+  "member": "Fletcher, Lizzie",
+  "seat": "TX-07",
+  "id": "H8TX07140",
+  "fecName": "FLETCHER, ELIZABETH",
+  "committee": "C00640045"
+ },
+ {
+  "member": "Luttrell, Morgan",
+  "seat": "TX-08",
+  "id": "H2TX08182",
+  "fecName": "LUTTRELL, MORGAN JOE",
+  "committee": "C00781112"
+ },
+ {
+  "member": "Green, Al",
+  "seat": "TX-09",
+  "id": "H4TX09095",
+  "fecName": "GREEN, ALEXANDER",
+  "committee": "C00578567"
+ },
+ {
+  "member": "McCaul, Michael",
+  "seat": "TX-10",
+  "id": "H4TX10093",
+  "fecName": "MCCAUL, MICHAEL",
+  "committee": "C00392688"
+ },
+ {
+  "member": "Pfluger, August",
+  "seat": "TX-11",
+  "id": "H0TX11230",
+  "fecName": "PFLUGER, AUGUST LEE II",
+  "committee": "C00719294"
+ },
+ {
+  "member": "Goldman, Craig",
+  "seat": "TX-12",
+  "id": "H4TX12065",
+  "fecName": "GOLDMAN, CRAIG",
+  "committee": "C00855528"
+ },
+ {
+  "member": "Jackson, Ronny",
+  "seat": "TX-13",
+  "id": "H0TX13228",
+  "fecName": "JACKSON, RONNY LYNN",
+  "committee": "C00730531"
+ },
+ {
+  "member": "Weber, Randy",
+  "seat": "TX-14",
+  "id": "H2TX14149",
+  "fecName": "WEBER, RANDY",
+  "committee": "C00502229"
+ },
+ {
+  "member": "De La Cruz, Monica",
+  "seat": "TX-15",
+  "id": "H0TX15124",
+  "fecName": "DE LA CRUZ, MONICA",
+  "committee": "C00765719"
+ },
+ {
+  "member": "Escobar, Veronica",
+  "seat": "TX-16",
+  "id": "H8TX16109",
+  "fecName": "ESCOBAR, VERONICA",
+  "committee": "C00653923"
+ },
+ {
+  "member": "Sessions, Pete",
+  "seat": "TX-17",
+  "id": "H2TX03126",
+  "fecName": "SESSIONS, PETE",
+  "committee": "C00303305"
+ },
+ {
+  "member": "Menefee, Christian",
+  "seat": "TX-18",
+  "id": "H6TX18232",
+  "fecName": "MENEFEE, CHRISTIAN",
+  "committee": "C00899831"
+ },
+ {
+  "member": "Arrington, Jodey",
+  "seat": "TX-19",
+  "id": "H6TX19099",
+  "fecName": "ARRINGTON, JODEY",
+  "committee": "C00588657"
+ },
+ {
+  "member": "Castro, Joaquin",
+  "seat": "TX-20",
+  "id": "H2TX35011",
+  "fecName": "CASTRO, JOAQUIN",
+  "committee": "C00497933"
+ },
+ {
+  "member": "Roy, Chip",
+  "seat": "TX-21",
+  "id": "H8TX21307",
+  "fecName": "ROY, CHIP",
+  "committee": "C00662767"
+ },
+ {
+  "member": "Nehls, Troy",
+  "seat": "TX-22",
+  "id": "H0TX22302",
+  "fecName": "NEHLS, TROY",
+  "committee": "C00730150"
+ },
+ {
+  "member": "Van Duyne, Beth",
+  "seat": "TX-24",
+  "id": "H0TX24209",
+  "fecName": "VAN DUYNE, ELIZABETH ANN",
+  "committee": "C00714865"
+ },
+ {
+  "member": "Williams, Roger",
+  "seat": "TX-25",
+  "id": "H2TX33040",
+  "fecName": "WILLIAMS, ROGER",
+  "committee": "C00498121"
+ },
+ {
+  "member": "Gill, Brandon",
+  "seat": "TX-26",
+  "id": "H4TX26149",
+  "fecName": "GILL, BRANDON",
+  "committee": "C00857359"
+ },
+ {
+  "member": "Cloud, Michael",
+  "seat": "TX-27",
+  "id": "H8TX27049",
+  "fecName": "CLOUD, MICHAEL",
+  "committee": "C00655332"
+ },
+ {
+  "member": "Cuellar, Henry",
+  "seat": "TX-28",
+  "id": "H2TX23082",
+  "fecName": "CUELLAR, HENRY R.",
+  "committee": "C00371302"
+ },
+ {
+  "member": "Garcia, Sylvia",
+  "seat": "TX-29",
+  "id": "H8TX29052",
+  "fecName": "GARCIA, SYLVIA R",
+  "committee": "C00660555"
+ },
+ {
+  "member": "Crockett, Jasmine",
+  "seat": "TX-30",
+  "id": "H2TX30178",
+  "fecName": "CROCKETT, JASMINE",
+  "committee": "C00795450"
+ },
+ {
+  "member": "Carter, John",
+  "seat": "TX-31",
+  "id": "H2TX31044",
+  "fecName": "CARTER, JOHN R REP.",
+  "committee": "C00371203"
+ },
+ {
+  "member": "Johnson, Julie",
+  "seat": "TX-32",
+  "id": "H4TX32089",
+  "fecName": "JOHNSON, JULIE",
+  "committee": "C00843003"
+ },
+ {
+  "member": "Veasey, Marc",
+  "seat": "TX-33",
+  "id": "H2TX33073",
+  "fecName": "VEASEY, MARC ALLISON",
+  "committee": "C00506832"
+ },
+ {
+  "member": "Gonzalez, Vicente",
+  "seat": "TX-34",
+  "id": "H6TX15162",
+  "fecName": "GONZALEZ, VICENTE",
+  "committee": "C00592659"
+ },
+ {
+  "member": "Casar, Greg",
+  "seat": "TX-35",
+  "id": "H2TX35144",
+  "fecName": "CASAR, GREG",
+  "committee": "C00791897"
+ },
+ {
+  "member": "Babin, Brian",
+  "seat": "TX-36",
+  "id": "H6TX02079",
+  "fecName": "BABIN, BRIAN",
+  "committee": "C00553859"
+ },
+ {
+  "member": "Doggett, Lloyd",
+  "seat": "TX-37",
+  "id": "H4TX10028",
+  "fecName": "DOGGETT, LLOYD",
+  "committee": "C00286500"
+ },
+ {
+  "member": "Hunt, Wesley",
+  "seat": "TX-38",
+  "id": "S6TX00511",
+  "fecName": "HUNT, WESLEY",
+  "committee": "C00701003"
+ },
+ {
+  "member": "Moore, Blake",
+  "seat": "UT-01",
+  "id": "H0UT01205",
+  "fecName": "MOORE, BLAKE",
+  "committee": "C00738872"
+ },
+ {
+  "member": "Maloy, Celeste",
+  "seat": "UT-02",
+  "id": "H4UT02296",
+  "fecName": "MALOY, CELESTE",
+  "committee": "C00842765"
+ },
+ {
+  "member": "Kennedy, Mike",
+  "seat": "UT-03",
+  "id": "H4UT03260",
+  "fecName": "KENNEDY, MIKE",
+  "committee": "C00864488"
+ },
+ {
+  "member": "Owens, Burgess",
+  "seat": "UT-04",
+  "id": "H0UT04076",
+  "fecName": "OWENS, BURGESS",
+  "committee": "C00725853"
+ },
+ {
+  "member": "Balint, Becca",
+  "seat": "VT-00",
+  "id": "H2VT01076",
+  "fecName": "BALINT, REBECCA 'BECCA'",
+  "committee": "C00797175"
+ },
+ {
+  "member": "Wittman, Robert",
+  "seat": "VA-01",
+  "id": "H8VA01147",
+  "fecName": "WITTMAN, ROBERT J. MR.",
+  "committee": "C00441014"
+ },
+ {
+  "member": "Kiggans, Jennifer",
+  "seat": "VA-02",
+  "id": "H2VA02064",
+  "fecName": "KIGGANS, JENNIFER",
+  "committee": "C00776120"
+ },
+ {
+  "member": "Scott, Robert",
+  "seat": "VA-03",
+  "id": "H6VA01117",
+  "fecName": "SCOTT, ROBERT C",
+  "committee": "C00256925"
+ },
+ {
+  "member": "McClellan, Jennifer",
+  "seat": "VA-04",
+  "id": "H4VA04066",
+  "fecName": "MCCLELLAN, JENNIFER",
+  "committee": "C00829812"
+ },
+ {
+  "member": "McGuire, John",
+  "seat": "VA-05",
+  "id": "H0VA07133",
+  "fecName": "MCGUIRE, JOHN J. MR. III",
+  "committee": "C00856831"
+ },
+ {
+  "member": "Cline, Ben",
+  "seat": "VA-06",
+  "id": "H8VA06104",
+  "fecName": "CLINE, BENJAMIN LEE",
+  "committee": "C00661561"
+ },
+ {
+  "member": "Vindman, Eugene",
+  "seat": "VA-07",
+  "id": "H4VA07234",
+  "fecName": "VINDMAN, YEVGENY 'EUGENE'",
+  "committee": "C00856955"
+ },
+ {
+  "member": "Beyer, Donald",
+  "seat": "VA-08",
+  "id": "H4VA08224",
+  "fecName": "BEYER, DONALD STERNOFF JR.",
+  "committee": "C00555888"
+ },
+ {
+  "member": "Griffith, H.",
+  "seat": "VA-09",
+  "id": "H0VA09055",
+  "fecName": "GRIFFITH, H MORGAN",
+  "committee": "C00477240"
+ },
+ {
+  "member": "Subramanyam, Suhas",
+  "seat": "VA-10",
+  "id": "H4VA10279",
+  "fecName": "SUBRAMANYAM, SUHAS",
+  "committee": "C00856963"
+ },
+ {
+  "member": "Walkinshaw, James",
+  "seat": "VA-11",
+  "id": "H6VA11066",
+  "fecName": "WALKINSHAW, JAMES",
+  "committee": "C00904367"
+ },
+ {
+  "member": "Plaskett, Stacey",
+  "seat": "VI-00",
+  "id": "H2VI00082",
+  "fecName": "PLASKETT, STACEY",
+  "committee": "C00528182"
+ },
+ {
+  "member": "DelBene, Suzan",
+  "seat": "WA-01",
+  "id": "H0WA08046",
+  "fecName": "DELBENE, SUZAN K",
+  "committee": "C00459099"
+ },
+ {
+  "member": "Larsen, Rick",
+  "seat": "WA-02",
+  "id": "H0WA02080",
+  "fecName": "LARSEN, RICK",
+  "committee": "C00345546"
+ },
+ {
+  "member": "Perez, Marie",
+  "seat": "WA-03",
+  "id": "H2WA03217",
+  "fecName": "GLUESENKAMP PEREZ, MARIE",
+  "committee": "C00806174"
+ },
+ {
+  "member": "Newhouse, Dan",
+  "seat": "WA-04",
+  "id": "H4WA04104",
+  "fecName": "NEWHOUSE, DAN",
+  "committee": "C00559393"
+ },
+ {
+  "member": "Baumgartner, Michael",
+  "seat": "WA-05",
+  "id": "H4WA05234",
+  "fecName": "BAUMGARTNER, MICHAEL JAMES",
+  "committee": "C00870758"
+ },
+ {
+  "member": "Randall, Emily",
+  "seat": "WA-06",
+  "id": "H4WA06117",
+  "fecName": "RANDALL, EMILY",
+  "committee": "C00857094"
+ },
+ {
+  "member": "Jayapal, Pramila",
+  "seat": "WA-07",
+  "id": "H6WA07458",
+  "fecName": "JAYAPAL, PRAMILA",
+  "committee": "C00605592"
+ },
+ {
+  "member": "Schrier, Kim",
+  "seat": "WA-08",
+  "id": "H8WA08189",
+  "fecName": "SCHRIER, KIM DR.",
+  "committee": "C00652628"
+ },
+ {
+  "member": "Smith, Adam",
+  "seat": "WA-09",
+  "id": "H6WA09025",
+  "fecName": "SMITH, D. ADAM",
+  "committee": "C00304709"
+ },
+ {
+  "member": "Strickland, Marilyn",
+  "seat": "WA-10",
+  "id": "H0WA10034",
+  "fecName": "STRICKLAND, MARILYN",
+  "committee": "C00732826"
+ },
+ {
+  "member": "Miller, Carol",
+  "seat": "WV-01",
+  "id": "H8WV03097",
+  "fecName": "MILLER, CAROL DEVINE",
+  "committee": "C00653220"
+ },
+ {
+  "member": "Moore, Riley",
+  "seat": "WV-02",
+  "id": "H4WV02205",
+  "fecName": "MOORE, RILEY",
+  "committee": "C00828947"
+ },
+ {
+  "member": "Steil, Bryan",
+  "seat": "WI-01",
+  "id": "H8WI01156",
+  "fecName": "STEIL, BRYAN GEORGE",
+  "committee": "C00677286"
+ },
+ {
+  "member": "Pocan, Mark",
+  "seat": "WI-02",
+  "id": "H2WI02124",
+  "fecName": "POCAN, MARK",
+  "committee": "C00502179"
+ },
+ {
+  "member": "Van Orden, Derrick",
+  "seat": "WI-03",
+  "id": "H0WI03175",
+  "fecName": "VAN ORDEN, DERRICK F. MR.",
+  "committee": "C00742007"
+ },
+ {
+  "member": "Moore, Gwen",
+  "seat": "WI-04",
+  "id": "H4WI04183",
+  "fecName": "MOORE, GWEN S",
+  "committee": "C00397505"
+ },
+ {
+  "member": "Fitzgerald, Scott",
+  "seat": "WI-05",
+  "id": "H0WI05113",
+  "fecName": "FITZGERALD, SCOTT",
+  "committee": "C00720011"
+ },
+ {
+  "member": "Grothman, Glenn",
+  "seat": "WI-06",
+  "id": "H4WI06048",
+  "fecName": "GROTHMAN, GLENN S.",
+  "committee": "C00561597"
+ },
+ {
+  "member": "Tiffany, Thomas",
+  "seat": "WI-07",
+  "id": "H0WI07101",
+  "fecName": "TIFFANY, TOM",
+  "committee": "C00718635"
+ },
+ {
+  "member": "Wied, Tony",
+  "seat": "WI-08",
+  "id": "H4WI08119",
+  "fecName": "WIED, TONY",
+  "committee": "C00875518"
+ },
+ {
+  "member": "Hageman, Harriet",
+  "seat": "WY-00",
+  "id": "S6WY00209",
+  "fecName": "HAGEMAN, HARRIET",
+  "committee": "C00788943"
+ },
+ {
+  "member": "Alsobrooks, Angela D.",
+  "seat": "MD-S",
+  "id": "S4MD00327",
+  "fecName": "ALSOBROOKS, ANGELA",
+  "committee": "C00840017"
+ },
+ {
+  "member": "Baldwin, Tammy",
+  "seat": "WI-S",
+  "id": "S2WI00219",
+  "fecName": "BALDWIN, TAMMY",
+  "committee": "C00326801"
+ },
+ {
+  "member": "Banks, Jim",
+  "seat": "IN-S",
+  "id": "S4IN00196",
+  "fecName": "BANKS, JAMES E. HON.",
+  "committee": "C00577999"
+ },
+ {
+  "member": "Barrasso, John",
+  "seat": "WY-S",
+  "id": "S6WY00068",
+  "fecName": "BARRASSO, JOHN A",
+  "committee": "C00436386"
+ },
+ {
+  "member": "Bennet, Michael F.",
+  "seat": "CO-S",
+  "id": "S0CO00211",
+  "fecName": "BENNET, MICHAEL F.",
+  "committee": "C00458398"
+ },
+ {
+  "member": "Blackburn, Marsha",
+  "seat": "TN-S",
+  "id": "S8TN00337",
+  "fecName": "BLACKBURN, MARSHA MRS.",
+  "committee": "C00376939"
+ },
+ {
+  "member": "Blumenthal, Richard",
+  "seat": "CT-S",
+  "id": "S0CT00177",
+  "fecName": "BLUMENTHAL, RICHARD",
+  "committee": "C00492991"
+ },
+ {
+  "member": "Blunt Rochester, Lisa",
+  "seat": "DE-S",
+  "id": "S4DE00060",
+  "fecName": "BLUNT ROCHESTER, LISA",
+  "committee": "C00843391"
+ },
+ {
+  "member": "Booker, Cory A.",
+  "seat": "NJ-S",
+  "id": "S4NJ00185",
+  "fecName": "BOOKER, CORY A.",
+  "committee": "C00540500"
+ },
+ {
+  "member": "Boozman, John",
+  "seat": "AR-S",
+  "id": "S0AR00150",
+  "fecName": "BOOZMAN, SEN. JOHN",
+  "committee": "C00476317"
+ },
+ {
+  "member": "Britt, Katie Boyd",
+  "seat": "AL-S",
+  "id": "S2AL00145",
+  "fecName": "BRITT, KATIE BOYD",
+  "committee": "C00781443"
+ },
+ {
+  "member": "Brown, Sherrod",
+  "seat": "OH-S",
+  "id": "S6OH00163",
+  "fecName": "BROWN, SHERROD",
+  "committee": "C00916288"
+ },
+ {
+  "member": "Budd, Ted",
+  "seat": "NC-S",
+  "id": "S2NC00505",
+  "fecName": "BUDD, THEODORE P",
+  "committee": "C00614776"
+ },
+ {
+  "member": "Cantwell, Maria",
+  "seat": "WA-S",
+  "id": "S8WA00194",
+  "fecName": "CANTWELL, MARIA",
+  "committee": "C00349506"
+ },
+ {
+  "member": "Capito, Shelley Moore",
+  "seat": "WV-S",
+  "id": "S4WV00159",
+  "fecName": "CAPITO, SHELLEY MOORE",
+  "committee": "C00539825"
+ },
+ {
+  "member": "Cassidy, Bill",
+  "seat": "LA-S",
+  "id": "S4LA00107",
+  "fecName": "CASSIDY, WILLIAM M.",
+  "committee": "C00543983"
+ },
+ {
+  "member": "Collins, Susan M.",
+  "seat": "ME-S",
+  "id": "S6ME00159",
+  "fecName": "COLLINS, SUSAN M.",
+  "committee": "C00314575"
+ },
+ {
+  "member": "Coons, Christopher A.",
+  "seat": "DE-S",
+  "id": "S0DE00092",
+  "fecName": "COONS, CHRISTOPHER A.",
+  "committee": "C00475392"
+ },
+ {
+  "member": "Cornyn, John",
+  "seat": "TX-S",
+  "id": "S2TX00106",
+  "fecName": "CORNYN, JOHN SEN",
+  "committee": "C00369033"
+ },
+ {
+  "member": "Cortez Masto, Catherine",
+  "seat": "NV-S",
+  "id": "S6NV00200",
+  "fecName": "CORTEZ MASTO, CATHERINE",
+  "committee": "C00575548"
+ },
+ {
+  "member": "Cotton, Tom",
+  "seat": "AR-S",
+  "id": "S4AR00103",
+  "fecName": "COTTON, THOMAS",
+  "committee": "C00499988"
+ },
+ {
+  "member": "Cramer, Kevin",
+  "seat": "ND-S",
+  "id": "S8ND00120",
+  "fecName": "CRAMER, KEVIN MR.",
+  "committee": "C00504704"
+ },
+ {
+  "member": "Crapo, Mike",
+  "seat": "ID-S",
+  "id": "S8ID00027",
+  "fecName": "CRAPO, MICHAEL D",
+  "committee": "C00330886"
+ },
+ {
+  "member": "Cruz, Ted",
+  "seat": "TX-S",
+  "id": "S2TX00312",
+  "fecName": "CRUZ, RAFAEL EDWARD  TED",
+  "committee": "C00492785"
+ },
+ {
+  "member": "Curtis, John R.",
+  "seat": "UT-S",
+  "id": "S4UT00282",
+  "fecName": "CURTIS, JOHN",
+  "committee": "C00647339"
+ },
+ {
+  "member": "Daines, Steve",
+  "seat": "MT-S",
+  "id": "S2MT00096",
+  "fecName": "DAINES, STEVE",
+  "committee": "C00491357"
+ },
+ {
+  "member": "Duckworth, Tammy",
+  "seat": "IL-S",
+  "id": "S6IL00292",
+  "fecName": "DUCKWORTH, L. TAMMY",
+  "committee": "C00574889"
+ },
+ {
+  "member": "Durbin, Richard J.",
+  "seat": "IL-S",
+  "id": "S6IL00151",
+  "fecName": "DURBIN, RICHARD J.",
+  "committee": "C00148999"
+ },
+ {
+  "member": "Ernst, Joni",
+  "seat": "IA-S",
+  "id": "S4IA00129",
+  "fecName": "ERNST, JONI K",
+  "committee": "C00546788"
+ },
+ {
+  "member": "Fetterman, John",
+  "seat": "PA-S",
+  "id": "S6PA00274",
+  "fecName": "FETTERMAN, JOHN KARL",
+  "committee": "C00765800"
+ },
+ {
+  "member": "Fischer, Deb",
+  "seat": "NE-S",
+  "id": "S2NE00094",
+  "fecName": "FISCHER, DEBRA S.",
+  "committee": "C00498907"
+ },
+ {
+  "member": "Gallego, Ruben",
+  "seat": "AZ-S",
+  "id": "S4AZ00139",
+  "fecName": "GALLEGO, RUBEN",
+  "committee": "C00558627"
+ },
+ {
+  "member": "Gillibrand, Kirsten E.",
+  "seat": "NY-S",
+  "id": "S0NY00410",
+  "fecName": "GILLIBRAND, KIRSTEN",
+  "committee": "C00413914"
+ },
+ {
+  "member": "Graham, Darline",
+  "seat": "SC-S",
+  "id": "S6SC04437",
+  "fecName": "GRAHAM, DARLINE",
+  "committee": "C00957308"
+ },
+ {
+  "member": "Grassley, Chuck",
+  "seat": "IA-S",
+  "id": "S0IA00028",
+  "fecName": "GRASSLEY, CHARLES E",
+  "committee": "C00230482"
+ },
+ {
+  "member": "Hagerty, Bill",
+  "seat": "TN-S",
+  "id": "S0TN00169",
+  "fecName": "HAGERTY, BILL",
+  "committee": "C00718627"
+ },
+ {
+  "member": "Hassan, Margaret Wood",
+  "seat": "NH-S",
+  "id": "S6NH00091",
+  "fecName": "HASSAN, MARGARET WOOD",
+  "committee": "C00588772"
+ },
+ {
+  "member": "Hawley, Josh",
+  "seat": "MO-S",
+  "id": "S8MO00160",
+  "fecName": "HAWLEY, JOSHUA DAVID SEN",
+  "committee": "C00652727"
+ },
+ {
+  "member": "Heinrich, Martin",
+  "seat": "NM-S",
+  "id": "S2NM00088",
+  "fecName": "HEINRICH, MARTIN",
+  "committee": "C00434563"
+ },
+ {
+  "member": "Hern, Kevin",
+  "seat": "OK-S",
+  "id": "S6OK04247",
+  "fecName": "HERN, KEVIN",
+  "committee": "C00943142"
+ },
+ {
+  "member": "Hickenlooper, John W.",
+  "seat": "CO-S",
+  "id": "S0CO00575",
+  "fecName": "HICKENLOOPER, JOHN W.",
+  "committee": "C00716720"
+ },
+ {
+  "member": "Hirono, Mazie K.",
+  "seat": "HI-S",
+  "id": "S2HI00106",
+  "fecName": "HIRONO, MAZIE K.",
+  "committee": "C00420760"
+ },
+ {
+  "member": "Hoeven, John",
+  "seat": "ND-S",
+  "id": "S0ND00093",
+  "fecName": "HOEVEN, JOHN",
+  "committee": "C00473371"
+ },
+ {
+  "member": "Hyde-Smith, Cindy",
+  "seat": "MS-S",
+  "id": "S8MS00261",
+  "fecName": "HYDE-SMITH, CINDY",
+  "committee": "C00675348"
+ },
+ {
+  "member": "Johnson, Ron",
+  "seat": "WI-S",
+  "id": "S0WI00197",
+  "fecName": "JOHNSON, RON HAROLD MR.",
+  "committee": "C00482984"
+ },
+ {
+  "member": "Justice, James C.",
+  "seat": "WV-S",
+  "id": "S4WV00332",
+  "fecName": "JUSTICE, JAMES CONLEY II",
+  "committee": "C00839100"
+ },
+ {
+  "member": "Kaine, Tim",
+  "seat": "VA-S",
+  "id": "S2VA00142",
+  "fecName": "KAINE, TIMOTHY MICHAEL",
+  "committee": "C00495358"
+ },
+ {
+  "member": "Kelly, Mark",
+  "seat": "AZ-S",
+  "id": "S0AZ00350",
+  "fecName": "KELLY, MARK",
+  "committee": "C00696526"
+ },
+ {
+  "member": "Kennedy, John",
+  "seat": "LA-S",
+  "id": "S4LA00065",
+  "fecName": "KENNEDY, JOHN NEELY",
+  "committee": "C00608398"
+ },
+ {
+  "member": "Kim, Andy",
+  "seat": "NJ-S",
+  "id": "S4NJ00466",
+  "fecName": "KIM, ANDY",
+  "committee": "C00648220"
+ },
+ {
+  "member": "King, Angus S., Jr.",
+  "seat": "ME-S",
+  "id": "S2ME00109",
+  "fecName": "KING, ANGUS S. JR.",
+  "committee": "C00516047"
+ },
+ {
+  "member": "Klobuchar, Amy",
+  "seat": "MN-S",
+  "id": "S6MN00267",
+  "fecName": "KLOBUCHAR, AMY",
+  "committee": "C00431353"
+ },
+ {
+  "member": "Lankford, James",
+  "seat": "OK-S",
+  "id": "S4OK00232",
+  "fecName": "LANKFORD, JAMES PAUL",
+  "committee": "C00466482"
+ },
+ {
+  "member": "Lee, Mike",
+  "seat": "UT-S",
+  "id": "S0UT00165",
+  "fecName": "LEE, MIKE",
+  "committee": "C00473827"
+ },
+ {
+  "member": "Luj\u00e1n, Ben Ray",
+  "seat": "NM-S",
+  "id": "S0NM00058",
+  "fecName": "LUJAN, BEN RAY",
+  "committee": "C00443689"
+ },
+ {
+  "member": "Lummis, Cynthia M.",
+  "seat": "WY-S",
+  "id": "S0WY00137",
+  "fecName": "LUMMIS, CYNTHIA MARIE MRS.",
+  "committee": "C00443580"
+ },
+ {
+  "member": "Markey, Edward J.",
+  "seat": "MA-S",
+  "id": "S4MA00028",
+  "fecName": "MARKEY, EDWARD SEN.",
+  "committee": "C00196774"
+ },
+ {
+  "member": "Marshall, Roger",
+  "seat": "KS-S",
+  "id": "S0KS00315",
+  "fecName": "MARSHALL, ROGER W",
+  "committee": "C00576173"
+ },
+ {
+  "member": "McConnell, Mitch",
+  "seat": "KY-S",
+  "id": "S2KY00012",
+  "fecName": "MCCONNELL, MITCH",
+  "committee": "C00193342"
+ },
+ {
+  "member": "McCormick, David",
+  "seat": "PA-S",
+  "id": "S2PA00661",
+  "fecName": "MCCORMICK, DAVE",
+  "committee": "C00851980"
+ },
+ {
+  "member": "Merkley, Jeff",
+  "seat": "OR-S",
+  "id": "S8OR00207",
+  "fecName": "MERKLEY, JEFFREY ALAN",
+  "committee": "C00437277"
+ },
+ {
+  "member": "Moody, Ashley",
+  "seat": "FL-S",
+  "id": "S6FL00640",
+  "fecName": "MOODY, ASHLEY",
+  "committee": "C00895763"
+ },
+ {
+  "member": "Moran, Jerry",
+  "seat": "KS-S",
+  "id": "S0KS00091",
+  "fecName": "MORAN, JERRY",
+  "committee": "C00458315"
+ },
+ {
+  "member": "Moreno, Bernie",
+  "seat": "OH-S",
+  "id": "S4OH00192",
+  "fecName": "MORENO, BERNIE",
+  "committee": "C00837484"
+ },
+ {
+  "member": "Murkowski, Lisa",
+  "seat": "AK-S",
+  "id": "S4AK00099",
+  "fecName": "MURKOWSKI, LISA",
+  "committee": "C00384529"
+ },
+ {
+  "member": "Murphy, Christopher",
+  "seat": "CT-S",
+  "id": "S2CT00132",
+  "fecName": "MURPHY, CHRISTOPHER S",
+  "committee": "C00492645"
+ },
+ {
+  "member": "Murray, Patty",
+  "seat": "WA-S",
+  "id": "S2WA00189",
+  "fecName": "MURRAY, PATTY",
+  "committee": "C00257642"
+ },
+ {
+  "member": "Ossoff, Jon",
+  "seat": "GA-S",
+  "id": "S8GA00180",
+  "fecName": "OSSOFF, T. JONATHAN",
+  "committee": "C00718866"
+ },
+ {
+  "member": "Padilla, Alex",
+  "seat": "CA-S",
+  "id": "S2CA00955",
+  "fecName": "PADILLA, ALEX",
+  "committee": "C00765164"
+ },
+ {
+  "member": "Paul, Rand",
+  "seat": "KY-S",
+  "id": "S0KY00156",
+  "fecName": "PAUL, RAND",
+  "committee": "C00496075"
+ },
+ {
+  "member": "Peters, Gary C.",
+  "seat": "MI-S",
+  "id": "S4MI00355",
+  "fecName": "PETERS, GARY",
+  "committee": "C00437889"
+ },
+ {
+  "member": "Reed, Jack",
+  "seat": "RI-S",
+  "id": "S6RI00163",
+  "fecName": "REED, JOHN F.",
+  "committee": "C00238907"
+ },
+ {
+  "member": "Ricketts, Pete",
+  "seat": "NE-S",
+  "id": "S6NE00129",
+  "fecName": "RICKETTS, PETE",
+  "committee": "C00832436"
+ },
+ {
+  "member": "Risch, James E.",
+  "seat": "ID-S",
+  "id": "S8ID00092",
+  "fecName": "RISCH, JAMES E MR.",
+  "committee": "C00440362"
+ },
+ {
+  "member": "Rosen, Jacky",
+  "seat": "NV-S",
+  "id": "S8NV00156",
+  "fecName": "ROSEN, JACKY",
+  "committee": "C00606939"
+ },
+ {
+  "member": "Rounds, Mike",
+  "seat": "SD-S",
+  "id": "S4SD00049",
+  "fecName": "ROUNDS, MIKE",
+  "committee": "C00532465"
+ },
+ {
+  "member": "Sanders, Bernard",
+  "seat": "VT-S",
+  "id": "S4VT00033",
+  "fecName": "SANDERS, BERNARD",
+  "committee": "C00411330"
+ },
+ {
+  "member": "Schatz, Brian",
+  "seat": "HI-S",
+  "id": "S4HI00136",
+  "fecName": "SCHATZ, BRIAN",
+  "committee": "C00540732"
+ },
+ {
+  "member": "Schiff, Adam B.",
+  "seat": "CA-S",
+  "id": "S4CA00555",
+  "fecName": "SCHIFF, ADAM",
+  "committee": "C00343871"
+ },
+ {
+  "member": "Schmitt, Eric",
+  "seat": "MO-S",
+  "id": "S2MO00544",
+  "fecName": "SCHMITT, ERIC",
+  "committee": "C00775015"
+ },
+ {
+  "member": "Schumer, Charles E.",
+  "seat": "NY-S",
+  "id": "S8NY00082",
+  "fecName": "SCHUMER, CHARLES E.",
+  "committee": "C00346312"
+ },
+ {
+  "member": "Scott, Rick",
+  "seat": "FL-S",
+  "id": "S8FL00273",
+  "fecName": "SCOTT, RICK SEN",
+  "committee": "C00676965"
+ },
+ {
+  "member": "Scott, Tim",
+  "seat": "SC-S",
+  "id": "S4SC00240",
+  "fecName": "SCOTT, TIMOTHY E.",
+  "committee": "C00540302"
+ },
+ {
+  "member": "Shaheen, Jeanne",
+  "seat": "NH-S",
+  "id": "S0NH00219",
+  "fecName": "SHAHEEN, JEANNE",
+  "committee": "C00457325"
+ },
+ {
+  "member": "Sheehy, Tim",
+  "seat": "MT-S",
+  "id": "S4MT00183",
+  "fecName": "SHEEHY, TIM",
+  "committee": "C00844159"
+ },
+ {
+  "member": "Slotkin, Elissa",
+  "seat": "MI-S",
+  "id": "S4MI00470",
+  "fecName": "SLOTKIN, ELISSA",
+  "committee": "C00834218"
+ },
+ {
+  "member": "Smith, Tina",
+  "seat": "MN-S",
+  "id": "S8MN00578",
+  "fecName": "SMITH, TINA",
+  "committee": "C00663781"
+ },
+ {
+  "member": "Sullivan, Dan",
+  "seat": "AK-S",
+  "id": "S4AK00214",
+  "fecName": "SULLIVAN, DAN",
+  "committee": "C00570994"
+ },
+ {
+  "member": "Thune, John",
+  "seat": "SD-S",
+  "id": "S2SD00068",
+  "fecName": "THUNE, JOHN R.",
+  "committee": "C00409581"
+ },
+ {
+  "member": "Tillis, Thom",
+  "seat": "NC-S",
+  "id": "S4NC00162",
+  "fecName": "TILLIS, THOM R SEN",
+  "committee": "C00545772"
+ },
+ {
+  "member": "Tuberville, Tommy",
+  "seat": "AL-S",
+  "id": "S0AL00230",
+  "fecName": "TUBERVILLE, THOMAS H",
+  "committee": "C00701672"
+ },
+ {
+  "member": "Van Hollen, Chris",
+  "seat": "MD-S",
+  "id": "S6MD03441",
+  "fecName": "VAN HOLLEN, CHRIS",
+  "committee": "C00573758"
+ },
+ {
+  "member": "Warner, Mark R.",
+  "seat": "VA-S",
+  "id": "S6VA00093",
+  "fecName": "WARNER, MARK ROBERT",
+  "committee": "C00438713"
+ },
+ {
+  "member": "Warnock, Raphael G.",
+  "seat": "GA-S",
+  "id": "S0GA00559",
+  "fecName": "WARNOCK, RAPHAEL",
+  "committee": "C00736876"
+ },
+ {
+  "member": "Warren, Elizabeth",
+  "seat": "MA-S",
+  "id": "S2MA00170",
+  "fecName": "WARREN, ELIZABETH",
+  "committee": "C00500843"
+ },
+ {
+  "member": "Welch, Peter",
+  "seat": "VT-S",
+  "id": "S2VT00235",
+  "fecName": "WELCH, PETER",
+  "committee": "C00795252"
+ },
+ {
+  "member": "Whitehouse, Sheldon",
+  "seat": "RI-S",
+  "id": "S6RI00221",
+  "fecName": "WHITEHOUSE, SHELDON",
+  "committee": "C00410803"
+ },
+ {
+  "member": "Wicker, Roger F.",
+  "seat": "MS-S",
+  "id": "S8MS00196",
+  "fecName": "WICKER, ROGER SEN.",
+  "committee": "C00443218"
+ },
+ {
+  "member": "Wyden, Ron",
+  "seat": "OR-S",
+  "id": "S6OR00110",
+  "fecName": "WYDEN, RONALD L.",
+  "committee": "C00308676"
+ },
+ {
+  "member": "Young, Todd",
+  "seat": "IN-S",
+  "id": "S6IN00191",
+  "fecName": "YOUNG, TODD CHRISTOPHER",
+  "committee": "C00459255"
+ }
+]

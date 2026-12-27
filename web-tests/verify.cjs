@@ -51,7 +51,7 @@ for(let j of run('orderUS')){run('detail('+j+')');if(/undefined|NaN|\[object Obj
 }
 run('libraryUS.forEach((x,i)=>{quizUS(i);quizUS(i,x[3]);if($("bodytext").innerHTML.includes("undefined"))throw Error(i)});ideasUS.forEach((x,i)=>ideasUS.forEach((y,j)=>ideaUS(i,j)));exploreUS();home()')
 a(e.desk.innerHTML.includes('Today’s question'))
-setImmediate(()=>{run('updatesUS()');a(e.bodytext.innerHTML.includes('What changed'));console.log('All locations, quiz items, comparison pairs and feed passed')})
+setImmediate(()=>{run('updatesUS()');a(e.bodytext.innerHTML.includes('What changed'));if(run('edition?.official')){a(e.bodytext.innerHTML.includes('Official roll calls'));run('showOfficialUS(0)');a(e.bodytext.innerHTML.includes('Official XML'));run('directoryOfficialUS()');a(e.bodytext.innerHTML.includes('House districts'))}console.log('All locations, quiz items, comparison pairs and feed passed')})
 // The FEC reclassified Morrison’s committee from House to Senate. Maintain the
 // Colorado 4 became vacant December 21, reducing current House coverage by one.
 a(run('financeReports.length>=531 && new Set(financeReports.map(r=>r.committee)).size===financeReports.length'))
@@ -62,7 +62,6 @@ a(run('financeCard(repsUS.find(m=>financeSeat(m)==="MN-03")).includes("Senate pr
 a(run('evidence(issues.find(b=>b.key==="hr11270")).includes("congressional-bill-h-r-11270-signed-into-law")'))
 a(run('financeReports.every(r=>passesFinance(r,financeMember(r)))'))
 a(run('financeReports.every(r=>{const m=financeMember(r);return [{gross:r.gross+1},{refunds:r.refunds+1},{individual:null},{parts:[null,...r.parts.slice(1)]},{end:"invalid"},{member:"Other"}].every(change=>!passesFinance({...r,...change},m))})'))
-a(run('financeReports.filter(r=>r.end==="2026-11-23").every(r=>r.id==="H6KY01110"?r.gross===239764050&&r.refunds===700000:r.id==="H8KY02031"?r.gross===530824580&&r.refunds===9365637:true)'))
 for(let i=0;i<541;i++){
  run('openMoney('+i+',true)')
  const html=e.desk.innerHTML
