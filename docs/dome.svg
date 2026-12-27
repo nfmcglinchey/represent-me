@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 240">
+<defs>
+ <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#183968"/><stop offset=".5" stop-color="#385e96"/><stop offset=".79" stop-color="#d37271"/><stop offset="1" stop-color="#ffba88"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#15305a"/><stop offset=".51" stop-color="#244575"/><stop offset="1" stop-color="#102444"/></linearGradient>
+ <linearGradient id="light"><stop stop-color="#7697bd"/><stop offset=".3" stop-color="#f6e5cf"/><stop offset=".55" stop-color="#b4c6dc"/><stop offset=".9" stop-color="#6481a7"/><stop offset="1" stop-color="#bdcedd"/></linearGradient>
+ <pattern id="piers" width="10" height="34" patternUnits="userSpaceOnUse">
+ <path fill="#284975" d="M0 0h10v34H0z"/><path fill="#b1c7de" d="M0 0h3v34H0z"/><path stroke="#f4e9d8" d="M0 0v34"/>
+ <path fill="#fed396" d="M5 15h3v8H5z"/><path fill="#7892b2" d="M5 4h3v6H5z"/></pattern>
+ <g id="rib" fill="none" stroke="#f1e9dc" stroke-width="1.1"><path d="M169 62Q133 80 128 122M174 62Q151 79 149 122M178 62L175 122M185 62Q207 79 210 122M191 62Q223 81 231 122"/></g>
+ <pattern id="rail" width="5" height="6" patternUnits="userSpaceOnUse"><path stroke="#dde0d9" stroke-width="2" d="M2 0v6"/></pattern>
+ <path id="s" d="M0-3 .8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z" fill="#fff"/>
+</defs>
+<path fill="url(#dusk)" d="M0 0h270v240H0z"/>
+<circle cx="191" cy="155" r="104" fill="#ffd2ab" opacity=".11"/>
+<circle cx="191" cy="155" r="88" fill="#ffd2ab" opacity=".13"/>
+<g opacity=".75"><use href="#s" x="109" y="63"/><use href="#s" x="225" y="44"/><use href="#s" x="89" y="103"/><use href="#s" x="250" y="86"/><use href="#s" x="141" y="27"/></g>
+<path d="M32 158h73l-38 2m131-63h85l-36 3M44 128h61l-35 1m191 13h-50l70-5" fill="#ffd29c" opacity=".6"/>
+<g fill="url(#light)" stroke="#112c58" stroke-width=".65">
+<path d="M176 37l1-15h-2l2-4v-5l3-4 2 6 3 4-2 5 2 13z"/>
+<path d="M168 41l6-5h12l6 5v3h-24z"/><path d="M170 44h20v14h-20z" fill="url(#piers)"/>
+<path d="M163 62v-4h34v4l7 3h-48z"/>
+<path d="M118 123Q124 80 162 64h36q38 16 44 59z"/>
+<path d="M179 64q38 16 43 58h20q-5-42-44-58" fill="#335481" opacity=".7"/>
+<use href="#rib"/>
+<path d="M127 95q50-5 106 0l2 4q-56-4-110 0zM115 121q63-5 130 0v6H115z"/>
+<path d="M119 127h122v11H119z" fill="url(#rail)"/>
+<path d="M110 133h140v6H110zM115 139h130v31H115z" fill="url(#piers)"/>
+<path d="M108 136h144v5H108zM108 167h144v6H108zM103 173h154v5H103z"/>
+<path d="M110 178h140v43H110z" fill="url(#piers)"/>
+<path d="M58 199h245v41H58z" fill="url(#shade)"/>
+<path d="M52 199h256v6H52zM71 206h230v34H71z" fill="url(#piers)"/>
+<path d="M101 210l79-27 79 27v6H101z"/><path d="M119 208l61-20 61 20z" fill="url(#shade)"/>
+<path d="M108 217h144v28H108z" fill="url(#piers)"/>
+</g><path fill="#102546" d="M0 223l37-13 10 7 14-3 7 7 5-1 15 9 18-4 23 7 19 8H0z"/>
+</svg>

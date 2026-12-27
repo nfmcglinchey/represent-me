@@ -1,0 +1,1 @@
+const delegation=[{"name": "James Comer"}, {"name": "Brett Guthrie"}, {"name": "John Yarmuth"}, {"name": "Thomas Massie"}, {"name": "Harold Rogers"}, {"name": "Andy Barr"}, {"name": "Mitch McConnell"}, {"name": "Rand Paul"}]

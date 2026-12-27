@@ -1,0 +1,167 @@
+{
+  "revision": "2026-12-27-a",
+  "checked": "2026-12-27",
+  "items": [
+    {
+      "day": "Dec 24",
+      "title": "The college sports bill reached enrollment",
+      "body": "GovInfo’s enrolled text for S. 4668 is dated December 24. It follows Senate agreement to the House amendments on December 20. A public-law record was not confirmed in this review.",
+      "key": "s4668",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119s4668enr"
+    },
+    {
+      "day": "Dec 24",
+      "title": "Colorado’s 4th District seat is vacant",
+      "body": "The House received Lauren Boebert’s resignation on December 24, effective December 21. Her prior recorded votes remain in the historical roll calls.",
+      "key": "co04-vacancy",
+      "url": "https://clerk.house.gov/Home/ViewFloorActions?date=12%2F24%2F2026"
+    },
+    {
+      "day": "Dec 24",
+      "title": "Both chambers agreed on the Katahdin access bill",
+      "body": "The House calendar records that the Senate agreed to the House amendment to S. 282 on December 22 and that the bill was presented to the President the same day. The bill addresses access to Maine’s Katahdin Woods and Waters National Monument. Enactment remains unconfirmed.",
+      "key": "s282",
+      "url": "https://www.govinfo.gov/content/pkg/CCAL-119hcal-2026-12-28/pdf/CCAL-119hcal-2026-12-28.pdf#page=135"
+    },
+    {
+      "day": "Dec 24",
+      "title": "What the farm law changes for state SNAP budgets",
+      "body": "Section 4102 moves the start of state cost sharing for SNAP benefits from fiscal year 2028 to 2030. USDA must use each state’s payment error rate from three fiscal years earlier to calculate the applicable share.",
+      "key": "hr11270",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm"
+    },
+    {
+      "day": "Dec 23",
+      "title": "The farm bill became law",
+      "body": "The President signed H.R. 11270 on December 23. The law extends and revises USDA programs through fiscal year 2031, including farm payments, crop insurance, conservation and nutrition assistance. Follow USDA guidance for implementation dates and eligibility.",
+      "key": "hr11270",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-11270-signed-into-law/"
+    },
+    {
+      "day": "Dec 23",
+      "title": "Correction · A campaign committee changed its registered office",
+      "body": "The FEC now lists Kelly Morrison’s former House campaign committee as a Senate principal campaign committee. The app withheld the previously displayed House figures. The December 23 refresh verified 532 committee summaries, with six profiles awaiting verification.",
+      "key": "finance",
+      "url": "https://www.fec.gov/data/committee/C00856062/?cycle=2026"
+    },
+    {
+      "day": "Dec 22",
+      "title": "The export-controls package reached enrollment",
+      "body": "GovInfo posted the enrolled version of S. 6088. Enrollment prepares the final congressional text for presentment; it is not the same as enactment. No official enactment record was confirmed in this review.",
+      "key": "s6088",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119s6088enr"
+    },
+    {
+      "day": "Dec 22",
+      "title": "The memorial and surveillance bill reached enrollment",
+      "body": "The House calendar records that S. 1353 was presented to the President on December 21. GovInfo’s enrolled text is dated December 22 and includes the foreign-intelligence extension and disclosure conditions. Enactment remains unconfirmed.",
+      "key": "s1353",
+      "url": "https://www.govinfo.gov/content/pkg/CCAL-119hcal-2026-12-24/html/CCAL-119hcal-2026-12-24-pt13.htm"
+    },
+    {
+      "day": "Dec 21",
+      "title": "Congress completed an export-controls package",
+      "body": "The House passed the Senate-engrossed S. 6088 under suspension of the rules, 331–0. The package covers chip-export licensing, semiconductor safeguards, enforcement, specified AI-model extraction and fentanyl sanctions. Congressional passage is distinct from enactment.",
+      "key": "s6088",
+      "url": "https://clerk.house.gov/Votes/2026382"
+    },
+    {
+      "day": "Dec 21",
+      "title": "A majority was not enough under suspension",
+      "body": "The House voted 182–150 to agree to Senate amendments to H.R. 6504. The motion failed because suspension of the rules required two thirds of members voting yes or no. The House did not agree to the amendments in this vote.",
+      "key": "hr6504",
+      "url": "https://clerk.house.gov/Votes/2026383"
+    },
+    {
+      "day": "Dec 21",
+      "title": "The House rejected the amended S. 2440",
+      "body": "The House voted 159–173 on a motion to suspend the rules and pass S. 2440 after Senate amendment. The motion failed; this was not enactment or final congressional approval of one text.",
+      "key": "s2440",
+      "url": "https://clerk.house.gov/Votes/2026381"
+    },
+    {
+      "day": "Dec 20",
+      "title": "Congress completed a college-sports package",
+      "body": "The Senate agreed to the House amendments to S. 4668, 71–27. The package covers athlete compensation and transfers, health support, conference media rights, international participation, HBCU facilities and Team USA provisions. Congressional passage is distinct from enactment.",
+      "key": "s4668",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00333.htm"
+    },
+    {
+      "day": "Dec 20",
+      "title": "Campaign reports across Congress",
+      "body": "The Money tab now shows dated principal campaign reports nationwide. Open coverage details to see which members are still awaiting verification.",
+      "key": "finance",
+      "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data"
+    },
+    {
+      "day": "Dec 20",
+      "title": "Correction · Campaign contributions",
+      "body": "We removed partial donor lists and the limited transaction lookup. Dated campaign totals appear only after comparison with FEC records. Other profiles link to the official search.",
+      "url": "https://www.fec.gov/data/",
+      "key": "finance"
+    },
+    {
+      "day": "Dec 20",
+      "title": "A majority voted yes. The motion failed.",
+      "body": "The Senate voted 56–42 on a procedural step for S. 4784. Sixty votes were needed. Senators did not decide final passage in this vote.",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm?congress=119&session=2&vote=00340",
+      "key": "s4784"
+    },
+    {
+      "day": "Dec 20",
+      "key": "s1353",
+      "title": "A memorial bill also addressed surveillance",
+      "body": "The Senate agreed to the House changes, 73–25. Read Section 2 for the extension and its disclosure conditions.",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00339.htm"
+    },
+    {
+      "day": "Dec 19",
+      "title": "The farm package reached enrollment",
+      "body": "The Senate passed H.R. 11270 by 88–9 after House passage. GovInfo’s enrolled text is dated December 19.",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119hr11270enr",
+      "key": "hr11270"
+    },
+    {
+      "day": "Dec 17",
+      "key": "hr185override",
+      "title": "Both chambers overrode a veto",
+      "body": "The House and Senate overrode the veto of H.R. 185. The law creates a way to challenge withheld Epstein records in court.",
+      "url": "https://clerk.house.gov/Votes/2026379"
+    },
+    {
+      "day": "Dec 16",
+      "title": "The House voted on air traffic safety",
+      "body": "The House agreed to Senate changes to the ALERT Act, 413–9. The question before the House was whether to accept that version.",
+      "url": "https://clerk.house.gov/evs/2026/roll367",
+      "key": "hr7613"
+    },
+    {
+      "day": "Dec 16",
+      "key": "hjres152",
+      "title": "Why 250 yes votes fell short",
+      "body": "The House voted 250–173 on a constitutional amendment about citizenship and voting. It required two thirds of those voting yes or no.",
+      "url": "https://clerk.house.gov/Votes/2026372"
+    },
+    {
+      "day": "Dec 11",
+      "key": "hr1520",
+      "title": "Correction · Funding and transplant protections",
+      "body": "The Senate voted on a funding package. We removed answers about transplant protections alone from agreement scores. Review the whole package to compare again.",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00305.htm"
+    },
+    {
+      "day": "Dec 10",
+      "key": "hcon126",
+      "title": "The House voted on hostilities with Iran",
+      "body": "The House adopted a concurrent resolution 213–208. Its vote alone did not change appropriations.",
+      "url": "https://clerk.house.gov/Votes/2026354"
+    },
+    {
+      "day": "Dec 1",
+      "key": "hr2347",
+      "title": "Correction · Permitting and tax relief",
+      "body": "The bill included energy and permitting changes. Answers to the earlier tax-only question no longer count toward scores.",
+      "url": "https://clerk.house.gov/Votes/2026332"
+    }
+  ]
+}

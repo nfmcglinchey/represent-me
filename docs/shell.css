@@ -1,0 +1,112 @@
+:root{--ink:#10284d;--red:#b9223c;--blue:#1951a4;--hair:#e1e7ef;--surface:#f4f6fa;--bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;scroll-padding-block:72px var(--bottom)}
+[hidden],#switch,#locationbar,header .toplinks button:nth-child(3){display:none!important}
+body{border:0;background:var(--surface);color:var(--ink);padding:0 env(safe-area-inset-right) var(--bottom) env(safe-area-inset-left);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+button,a,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{transition:transform .12s,background-color .14s}
+button:active{transform:scale(.974)}
+button:disabled{opacity:.46}
+button,summary{-webkit-user-select:none;user-select:none}
+input,select,textarea{font-size:16px!important}
+header,main,#utility{width:min(92%,940px);margin-inline:auto}
+header{height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:6;background:var(--surface);box-shadow:0 -10px 0 8px var(--surface)}
+header strong{font-size:clamp(20px,5.5vw,25px);letter-spacing:-.95px}
+header strong img{border-radius:9px;margin-right:8px}
+header strong span{margin-left:4px}
+header .toplinks{gap:0;flex-wrap:nowrap}
+header .toplinks button{height:44px;width:44px;padding:0;display:grid;place-items:center}
+header .toplinks button#more{border:0;border-radius:0;width:42px;height:44px}
+.glyph{width:22px;height:22px;position:static;opacity:1;flex:none;vertical-align:middle}
+#utility,#loc,.appRow,.feature .eyebrow,.feature .action,#desk .start,.appRow button,.menuRow,.newsRow{display:flex;align-items:center;gap:6px}
+#utility,.appRow,.menuRow{justify-content:space-between}
+#utility{margin:0 auto 8px;min-height:42px;flex-wrap:wrap;gap:0}
+#loc{color:#36577b;font-size:14px;min-height:44px;padding:0 3px}
+#loc .glyph,.appRow .glyph,.start .glyph,.feature .glyph{width:16px;height:16px;stroke-width:2.2}
+#connection,#refresh{font-size:12px;color:var(--red);font-weight:650}
+#refresh{padding:8px 14px;border-radius:30px;background:#e4ecfd;color:var(--blue)}
+#dock{margin:0;position:fixed;bottom:0;left:0;right:0;z-index:7;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:5px max(env(safe-area-inset-right),calc((100% - 800px)/2)) calc(5px + env(safe-area-inset-bottom)) max(env(safe-area-inset-left),calc((100% - 800px)/2));background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:0;border-top:1px solid #152a4920;box-shadow:0 -5px 22px #10284d05}
+#dock button{border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:54px;padding:0;color:#576981;font:550 11px/1.1 inherit;font-size:11px;letter-spacing:-.12px;position:relative}
+#dock button[aria-current]{color:#164fa8;font-weight:750}
+#dock button[aria-current] .glyph{stroke-width:2.25;fill:#e3eeff}
+#dock button[aria-current]:before{content:"";position:absolute;top:-5px;height:3px;width:34px;border-radius:0 0 4px 4px;background:#1f56a1}
+#dock .glyph{width:23px;height:23px}
+#desk .cover{border-radius:22px;overflow:hidden;padding:23px 21px;color:white;background:linear-gradient(90deg,#0c254c 6%,#102950 35%,#102950c9 50%,#10295000 86%),url(dome.svg) right bottom/auto 100% no-repeat,#153258;box-shadow:0 5px 12px #10284d12}
+#desk .cover small,.eyebrow{font:750 11px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:1.35px;text-transform:uppercase;color:#d1e4ff}
+#desk .cover h1{font-size:clamp(26px,7.4vw,32px);letter-spacing:-1.2px;line-height:1.08;margin:9px 0;max-width:68%;text-wrap:balance}
+#desk .cover p{font-size:14px;line-height:1.43;margin:0 0 16px;max-width:62%;color:#f0f5ff}
+#desk .cover progress{display:block;width:56%;margin:0 0 20px;accent-color:#8ab9ff;height:7px;border:0;border-radius:8px;overflow:hidden;background:#ffffff32}
+progress::-webkit-progress-bar{background:#ffffff32}progress::-webkit-progress-value{background:white}
+#desk .start{width:fit-content;background:#fff;color:#102950;font-size:14px;padding:11px 14px;border-radius:12px;min-height:44px;font-weight:720;gap:9px}
+.appRow{margin:15px 0 6px}
+#desk .appRow h2{font-size:21px;letter-spacing:-.7px;margin:0}
+.appRow button,.action{color:var(--blue);font-size:14px;font-weight:680}
+.appRow button{min-height:44px;gap:2px;padding:0}
+.feature,.news,#desk .panel{border-radius:18px;box-shadow:0 3px 8px #19345204;border:1px solid var(--hair);overflow:hidden;background:white}
+.feature,.newsRow,.menuRow{display:flex;width:100%;text-align:left}
+.feature{flex-direction:column;padding:18px 19px;gap:9px}
+.feature .eyebrow{color:var(--red);letter-spacing:1px;flex-wrap:wrap}
+.feature .ask{font-size:20px;font-weight:700;line-height:1.24;letter-spacing:-.55px}
+.feature .action{margin-top:4px}
+.newsRow,.menuRow,#modal .menuRow{padding:16px;gap:12px;line-height:1.35;font-size:15px;color:var(--ink)}
+.newsRow span{min-width:45px;color:#586b84;font-weight:550;font-size:13px}
+.newsRow b{font-weight:625;flex:1;letter-spacing:-.18px}
+.newsRow .glyph,.menuRow .glyph{width:16px;height:16px;color:#778aa5}
+.newsRow+.newsRow,.menuRow+.menuRow{border-top:1px solid var(--hair)}
+.quiz{margin-top:18px;background:#e7eefb;border-color:#dbe5f5}
+.quiz .eyebrow{color:#194785}
+.quiz .ask{font-size:18px}
+#desk .options{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;margin:10px -2% 12px;padding:4px 2%;gap:6px}
+#desk .options button{flex:none;min-height:42px;border-radius:13px;padding:9px 12px;font-size:14px}
+#desk .ballots .panel{position:relative}
+#desk .ballots .panel .line button:after{content:"";position:absolute;inset:0}
+#desk .line{font-size:14px;padding-top:10px;margin-top:6px}
+#desk .line button,.return,#desk>.cover+button,#desk>button:not(.feature){min-height:44px;color:var(--blue)}
+#desk .choice button{min-height:48px}
+#desk .choice{position:static}
+#desk .members span{line-height:1.33}
+#desk .links{margin-bottom:12px}
+#desk .members em{font-size:11px}
+#desk>.panel,#desk>.cover+button{margin-top:14px}
+#desk .links button,#modal .pick,#modal .ideaTiles button{min-height:44px}
+#statusUS,footer,.meta{color:#5a6b82;font-size:13px;text-align:center;padding:10px 0}
+#statusUS button{padding:12px 4px}
+footer{padding:0 0 20px;text-wrap:balance}
+#modal{padding:22px 22px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain;overflow-wrap:anywhere}
+#modal::backdrop{background:#071d41a6;backdrop-filter:blur(3px)}
+#modal #close{width:40px;height:40px;top:0;z-index:1;color:#19365e;margin-left:6px}
+#modal h2{font-size:26px;margin-bottom:20px}
+#modal h3{font-size:20px}
+#modal label{font-size:14px;font-weight:650}
+#modal label select{display:block;width:100%;margin:5px 0 15px;color:var(--ink);padding:12px 10px}
+#savePlace{width:100%;text-align:center;min-height:48px;margin:8px 0 16px}
+#modal button{min-height:40px}
+#modal .meta{font-size:13px;margin-bottom:0}
+@media(max-width:680px){
+ #modal{margin:auto 0 0;width:100%;max-width:none;max-height:calc(92dvh - env(safe-area-inset-top));border-radius:24px 24px 0 0;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+ #modal[open]{animation:sheet .2s ease-out}
+ #modal:before{content:"";display:block;width:36px;height:4px;border-radius:5px;background:#d8deea;margin:-12px auto 12px}
+ #desk .lookupUS{gap:4px}#desk .lookupUS input{flex-basis:175px}
+ #desk .lookupUS button{font-size:13px;color:var(--blue)}
+ #desk .row small{font-size:10px;letter-spacing:.6px}
+ #desk .members span em{font-size:10px}
+}
+@media(min-width:760px){.todayGrid{display:grid;gap:25px;grid-template-columns:1.1fr 1fr}.todayGrid>div:nth-child(2) .appRow{margin-top:0}#desk .cover{padding:30px}#desk .cover p{font-size:16px}.feature{padding:22px}.newsRow{min-height:80px}}
+@media(max-width:370px){#desk .cover{padding:18px 15px;background-position:center,right -28px bottom}#desk .cover p{font-size:13px}#desk .appRow h2{font-size:19px}#dock button{font-size:10.5px}#desk .cover h1{max-width:75%}}
+@keyframes sheet{from{transform:translateY(35px);opacity:.3}}
+@media(prefers-reduced-motion:reduce){*,#modal[open]{animation:none;transition:none}}
+header strong{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:800;line-height:1}
+#modal label select{height:50px;line-height:normal;padding:0 12px}
+#desk .newsRow b{font-size:15px;background:none;padding:0;color:inherit;letter-spacing:-.2px}
+#utility:has(#loc[hidden]):has(#connection:empty):has(#refresh[hidden]){display:none}
+#desk .cover{background-position:center,right -13px bottom}
+#desk .cover p{max-width:56%;text-wrap:pretty}
+#desk .cover h1{max-width:66%}
+#desk .cover small{display:block}
+@media(max-width:370px){#desk .cover{background-position:center,right -45px bottom}#desk .cover p{max-width:61%}}
+@media(min-width:480px){#desk .cover{background-position:center,right bottom}#desk .cover p{max-width:58%}}
+#desk .options button{min-height:44px}
+#desk .cover+.appRow{margin-top:15px}
+#desk .cover:first-child{margin-top:6px}
+#desk .panel .line button{min-height:40px}
+#modal input[type=file]{padding:8px}
+#modal label select{-webkit-appearance:none;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M3 3l6 6 6-6' fill='none' stroke='%2310284d' stroke-width='2'/%3E%3C/svg%3E") right 12px center/15px 10px no-repeat;padding:0 34px 0 12px;line-height:48px;font:500 16px/48px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
