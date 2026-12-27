@@ -1,0 +1,39 @@
+name: Liberty Phase 1 review
+on:
+  push:
+    branches: [v2-liberty-phase1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify repacked assets and data
+        run: |
+          node repack.cjs
+          git diff --exit-code -- docs/sw.js
+          node web-tests/verify.cjs
+          node web-tests/transfer.cjs
+      - name: Install browser test tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+      - name: Test development build and prior-build upgrade
+        run: |
+          mkdir -p /tmp/old-represent-me
+          git archive origin/main docs | tar -x -C /tmp/old-represent-me
+          OLD_DOCS=/tmp/old-represent-me/docs node web-tests/liberty-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: liberty-phase1-review
+          path: |
+            docs/
+            review-screenshots/
