@@ -33,6 +33,11 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){const brow
     assert(await p.getByRole('heading',{name:'Enactment'}).isVisible());
   }else await p.getByText('The verified catalog is not available.',{exact:false}).waitFor();
   await p.locator('#close').click();
+  await p.locator('#tabMore').click();await p.getByRole('button',{name:'Official roll-call comparisons'}).click();
+  await p.getByRole('heading',{name:'Official roll-call comparisons'}).waitFor();
+  await p.getByRole('button',{name:'View official question →'}).first().click();
+  await p.getByRole('heading',{name:'Official result'}).waitFor();
+  await p.locator('#close').click();
   await p.waitForFunction(()=>navigator.serviceWorker.controller!==null);if(name==='webkit')networkDown=true;else await ctx.setOffline(true);await p.goto(url+'?offline-review=1',{waitUntil:'domcontentloaded'});await p.locator('.libertyLead').waitFor();assert.equal(await p.evaluate(()=>JSON.stringify([localStorage.getItem('rcChoices3'),localStorage.getItem('rmDistrict119')])),saved);networkDown=false;await ctx.setOffline(false);await ctx.close();
   if(old){assets=path.resolve(old);const upgrade=await browser.newContext(options);const u=await upgrade.newPage();await u.goto(url);await u.waitForFunction(()=>navigator.serviceWorker.controller!==null);await u.evaluate(([votes,district])=>{if(votes)localStorage.setItem('rcChoices3',votes);localStorage.setItem('rmDistrict119',district);},JSON.parse(saved));assets=root;await u.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});await u.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting,{},{timeout:30000});await u.locator('#refresh').click();await u.locator('#dock button').last().waitFor();await u.waitForFunction(()=>document.querySelector('#dock button:last-child').textContent==='More');assert.equal(await u.evaluate(()=>JSON.stringify([localStorage.getItem('rcChoices3'),localStorage.getItem('rmDistrict119')])),saved);await upgrade.close();}
   assert.deepEqual(errors,[]);console.log(name+': navigation, KY-06 comparison, backup/restore, cached navigation with unavailable origin, update passed');

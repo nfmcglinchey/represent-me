@@ -37,7 +37,7 @@ def parse(raw,congress,kind,num):
         d=val(a,'actionDate');t=val(a,'text')
         if d and t:actions.append([date(d),t,val(a,'type')])
     summaries=[]
-    for s in b.findall('summaries/billSummaries/item')+b.findall('summaries/item'):
+    for s in b.findall('summaries/billSummaries/item')+b.findall('summaries/item')+b.findall('summaries/summary'):
         d=val(s,'actionDate'); label=val(s,'actionDesc') or val(s,'name'); body=plain(s.findtext('text') or '')
         if d and label and body:summaries.append([date(d),label,val(s,'versionCode'),body])
     versions=[]
@@ -73,6 +73,41 @@ def read_zip(path,congress,kind,withheld=None):
                 if withheld is None: raise
                 withheld.append({'id':f'{congress}-{kind}-{num}','reason':str(e)})
     return records
+def parse_summary(raw,congress,kind,num):
+    root=ET.fromstring(raw)
+    item=root.find('item')
+    require(item is not None and item.get('congress')==str(congress) and item.get('measure-type')==kind and item.get('measure-number')==str(num),'BILLSUM identity mismatch')
+    out=[]
+    for s in item.findall('summary'):
+        identity=s.get('summary-id','');match=re.fullmatch(f'id{congress}{kind}{num}v([0-9]+)',identity,re.I)
+        require(match is not None,'BILLSUM version identity mismatch')
+        date=val(s,'action-date');label=val(s,'action-desc');body=plain(s.findtext('summary-text') or '')
+        require(date and label and body,'Incomplete BILLSUM version')
+        dt.date.fromisoformat(date)
+        out.append([date,label,match[1],body])
+    require(out,'No BILLSUM versions')
+    return out
+def merge_summaries(path,congress,kind,records,withheld):
+    seen=set()
+    with zipfile.ZipFile(path) as z:
+        for info in z.infolist():
+            if info.is_dir():continue
+            name=pathlib.PurePosixPath(info.filename).name
+            match=re.fullmatch(rf'BILLSUM-{congress}{kind}(\d+)\.xml',name,re.I)
+            require(match is not None,'Unexpected BILLSUM archive file '+name)
+            num=int(match[1]);require(num>0 and num not in seen,'Duplicate BILLSUM number');seen.add(num)
+            require(info.file_size<100_000_000,'Oversized summary XML')
+            try: summaries=parse_summary(z.read(info),congress,kind,num)
+            except (ValueError,ET.ParseError) as e:
+                withheld.append({'id':f'{congress}-{kind}-{num}','reason':'BILLSUM '+str(e)});continue
+            if num not in records:
+                withheld.append({'id':f'{congress}-{kind}-{num}','reason':'Summary has no confirmed matching bill status'});continue
+            # Prefer the separate official versioned summary record; preserve
+            # other official versions, never conflate conflicting text.
+            versions={(v[0],v[1],v[2]):v for v in records[num]['summaries']}
+            versions.update({(v[0],v[1],v[2]):v for v in summaries})
+            records[num]['summaries']=sorted(versions.values(),reverse=True)
+    print(f'GPO CRS {congress} {kind}: {len(seen)} summary files',flush=True)
 def fetch(url,path):
     subprocess.run(['curl','-fsSL','--retry','2','--max-time','180',url,'-o',str(path)],check=True)
 def main():
@@ -91,6 +126,10 @@ def main():
             require(oldids<=records.keys(),f'{kind}: archive lost previously confirmed bills')
             require(records or not oldids,f'{kind}: empty archive')
             counts[kind]=len(records)
+            sumurl=f'https://www.govinfo.gov/bulkdata/BILLSUM/{congress}/{kind}/BILLSUM-{congress}-{kind}.zip'
+            summaryzip=pathlib.Path(tmp)/f'{kind}-summary.zip'
+            fetch(sumurl,summaryzip)
+            merge_summaries(summaryzip,congress,kind,records,withheld)
             for number,r in sorted(records.items()):
                 require(r['date']<=str(today),'Future legislative action')
                 bucket=f'{kind}-{number//100:04d}.json'
@@ -99,6 +138,8 @@ def main():
                 dump(stage/f'{kind}-{bucket:04d}.json',[r for n,r in sorted(records.items()) if n//100==bucket])
             print(f'GPO/LOC {congress} {kind}: {len(records)} records',flush=True)
         require(index,'No legislative records')
+        require(any(r['summary'] for r in index),'No official CRS summaries parsed')
+        require({r['id'] for r in old.get('records',[]) if r.get('summary')}<={r['id'] for r in index if r.get('summary')},'Previously verified summaries disappeared')
         index.sort(key=lambda x:(x['date'],x['id']),reverse=True)
         dump(stage/'index.json',{'schema':1,'congress':congress,'records':index,'counts':counts,'withheld':withheld})
         digest=hashlib.sha256()

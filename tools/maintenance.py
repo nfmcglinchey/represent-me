@@ -18,7 +18,7 @@ def next_slot():
 def execute(args):
     return subprocess.run(args,check=True,timeout=600)
 def run_tests():
-    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py']]:
+    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py']]:
         execute(cmd)
 def source_step(script, filename, validate):
     target=DOC/filename
@@ -58,24 +58,27 @@ def main():
     if legislation['status']=='verified':
         meta=read_json(DOC/'legislation.json');legislation.update(meta['terms'][str(meta['current'])])
         if legislation.get('withheld'): legislation['status']='partial; incomplete bill records withheld'
+    policy=source_step('refresh-policy.py','policy.json',lambda:None)
+    if policy['status']=='verified':policy['count']=read_json(DOC/'policy.json')['verifiedCount']
     run_tests()
     edition=read_json(DOC/'edition.json')
+    official['coverage']=edition.get('officialCoverage',{})
     prior_success=previous.get('lastSuccessfulUpdate')
     # Only the explicitly supported imports can be called verified. The broader
     # editorial ballot and legislative pipeline is not yet automated.
-    success=official['status']=='verified' and finance['status']=='verified' and legislation['status']=='verified'
+    success=official['status']=='verified' and finance['status']=='verified' and legislation['status']=='verified' and policy['status']=='verified'
     run={'attempted':started,'completed':now(),'runId':os.environ['GITHUB_RUN_ID'],
          'runAttempt':os.environ.get('GITHUB_RUN_ATTEMPT','1'),'congress':official,'finance':finance,
-         'legislation':legislation,'tests':'passed','result':'verified supported feeds' if success else 'partial or failed'}
+         'legislation':legislation,'policy':policy,'tests':'passed','result':'verified supported feeds' if success else 'partial or failed'}
     history=([run]+previous.get('history',[]))[:30]
     health={'schema':1,'lastAttemptedUpdate':started,'lastSuccessfulUpdate':run['completed'] if success else prior_success,
         'lastSuccessfulDeployment':os.environ.get('LAST_DEPLOYMENT') or previous.get('lastSuccessfulDeployment'),
-        'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 2','dataRevision':edition['revision'],
+        'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 3','dataRevision':edition['revision'],
         'financialRevision':hashlib.sha256((DOC/'fec.js').read_bytes()).hexdigest()[:16],
         'sources':{'House Clerk':official['status'],'Senate':official['status'],'FEC':finance['status'],
-                   'Congress.gov (LOC bulk via GovInfo)':legislation['status'],'GovInfo (bill status)':legislation['status']},
-        'history':history,'unresolved':['Direct Congress.gov API is not configured; LOC data is retrieved through GovInfo. Policy implementation monitoring and automatically reviewed ballots remain incomplete.',
-             'Current agreement profiles use the reviewed roster and ballot sample; the official feed is separate.'],
+                   'Congress.gov (LOC bulk via GovInfo)':legislation['status'],'GovInfo (bill status)':legislation['status'],'Federal Register metadata':policy['status']},
+        'history':history,'unresolved':['Direct Congress.gov API is not configured; LOC data is retrieved through GovInfo. Regulatory metadata is not proof of policy implementation; law-level implementation and GAO oversight automation remain incomplete.',
+             'Reviewed ballot scores and official roll-call comparison scores remain separate; historical roll-call backfill is bounded and incomplete.'],
         'supportedFeedSuccess':success}
     if not success: health['unresolved'].append('One or more supported feeds were incomplete; see run details and retained dates.')
     atomic_json(HEALTH,health)

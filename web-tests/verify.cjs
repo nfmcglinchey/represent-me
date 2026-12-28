@@ -76,3 +76,8 @@ const health=run('healthHTMLUS('+JSON.stringify(healthSample)+')')
 a(health.includes('Data Health')&&health.includes('Not recorded')&&health.includes('&lt;script&gt;')&&!health.includes('<script>'))
 a(health.includes('actions/runs/123')&&health.includes('Pending legislation'))
 console.log('Maintenance health rendering and missing timestamp checks passed')
+const officialRoll={congress:119,session:2,chamber:'House',number:1,date:'2026-01-01',question:'On passage',title:'Example',measure:'HR 1',totals:[1,1,0,1],members:[['A1','Member A','KY','R','Yea'],['B2','Member B','KY','D','Nay'],['C3','Member C','KY','I','Not Voting']]};
+const expr=JSON.stringify(officialRoll);
+a(run('(()=>{const r='+expr+',key=rmVoteKey(r),scores=rmOfficialScores([r],{[key]:"Yes"});return scores.length===2&&scores.find(s=>s.id==="A1").matched===1&&scores.find(s=>s.id==="B2").matched===0&&rmVoteKey({...r,question:"On amendment"})!==key})()'));
+a(run('(()=>{const r='+expr+';return rmOfficialScores([r],{}).length===0&&!rmCanVote({...r,totals:null})})()'));
+console.log('Official roll comparisons use exact questions, stable IDs and exclude absent votes')

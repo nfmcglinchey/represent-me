@@ -22,3 +22,13 @@ under More → Official legislation. Archived Congress folders are not removed o
 transition. A missing law citation is not proof that a measure has not become
 law. A failed/invalid archive leaves the previous catalog available. The direct
 Congress.gov API is not configured; no paid or AI service is used.
+
+### Exact roll-call comparisons
+
+More → Official roll-call comparisons records a private choice for the precise
+official roll-call question, separate from manually reviewed policy ballots.
+Keys include Congress, session, chamber, roll number and a wording fingerprint.
+Agreement counts exclude absences and nonbinary votes. Older verified records
+and dated directories are kept; a bounded historical backfill runs alongside
+each source refresh. Coverage is disclosed as incomplete until the numbered
+rolls are verified. The score is not a measure of political ideology.

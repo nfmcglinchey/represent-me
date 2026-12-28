@@ -9,8 +9,9 @@ edition=json.loads(path.read_text())
 previous=edition.get('official',{})
 def require(ok, message):
     if not ok: raise ValueError(message)
+backfilling=False
 def fetch(url):
-    return subprocess.check_output(['curl','--fail','--silent','--show-error','--location','--retry','2','--max-time','90',url])
+    return subprocess.check_output(['curl','--fail','--silent','--show-error','--location','--retry','0' if backfilling else '2','--max-time','5' if backfilling else '90',url])
 def xml(url): return ET.fromstring(fetch(url))
 def val(node,key): return ' '.join((node.findtext(key) or '').split())
 house='https://clerk.house.gov'
@@ -105,9 +106,41 @@ senators=[dict(seat=val(x,'state'),name=' '.join([val(x,'name/first'),val(x,'nam
 require(collections.Counter(x['seat'] for x in senators)==dict.fromkeys(states,2) and len({r['id'] for r in senators})==100 and all(r['id'] for r in senators),'Senate coverage incomplete')
 archive=edition.get('officialHistory',{})
 for r in previous.get('votes',[]):
-    if (r['congress'],r['session'])!=(congress,session):
+    if not any((v['congress'],v['session'],v['chamber'],v['number'])==(r['congress'],r['session'],r['chamber'],r['number']) for v in records):
         archive[f"{r['congress']}-{r['session']}-{r['chamber']}-{r['number']}"]=r
+# Backfill earlier roll calls at a bounded pace without erasing previously validated
+# records or allowing an isolated historic-source failure to block the current feed.
+# All roll IDs are scoped by Congress, session and chamber.
+backfilling=True
+attempts=edition.get('officialBackfillAttempts',{})
+coverage={}
+for chamber,nums in [('House',hnums),('Senate',snums)]:
+    scope=f'{congress}-{session}-{chamber}-'
+    known={r['number'] for r in records if r['chamber']==chamber}
+    known.update(r['number'] for k,r in archive.items() if k.startswith(scope))
+    candidates=sorted(set(range(1,max(nums)+1))-known,key=lambda n:(attempts.get(scope+str(n),0),n))[:10]
+    failures=[]
+    for n in candidates:
+        key=scope+str(n)
+        try:
+            archive[key]=vote(chamber,n)
+            attempts.pop(key,None);known.add(n)
+        except (ValueError,subprocess.CalledProcessError,ET.ParseError,AttributeError,TypeError) as e:
+            attempts[key]=attempts.get(key,0)+1
+            failures.append(n)
+            print('Historic roll withheld',key,type(e).__name__,str(e),flush=True)
+    coverage[chamber]={'congress':congress,'session':session,'verified':len(known),'latest':max(nums),'unverified':max(nums)-len(known),'failedThisRun':failures}
+edition['officialBackfillAttempts']=attempts
+edition['officialCoverage']=coverage
 if archive: edition['officialHistory']=archive
+# Preserve dated prior directories as each source changes, with content-addressed keys.
+import hashlib
+rosters=edition.get('rosterHistory',{})
+if previous.get('house') and previous.get('senate'):
+    old={k:previous[k] for k in ('houseDate','house','senate')};digest=hashlib.sha256(json.dumps(old,sort_keys=True).encode()).hexdigest()[:16]
+    current={'houseDate':str(house_date),'house':housemembers,'senate':senators}
+    if old!=current: rosters[digest]=old
+if rosters: edition['rosterHistory']=rosters
 edition['official']=dict(checked=str(today),houseDate=str(house_date),senateSource=su,houseSource=hu,house=housemembers,senate=senators,votes=records)
 # A new bundle is identified by the source data, not editorial review date.
 import hashlib

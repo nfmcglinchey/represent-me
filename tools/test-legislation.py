@@ -29,3 +29,9 @@ with tempfile.TemporaryDirectory() as d:
     withheld=[];records=m.read_zip(z,119,'hr',withheld)
     assert list(records)==[123] and withheld[0]['id']=='119-hr-124'
 print('Incomplete official records are withheld, not invented')
+summary=b'''<BillSummaries><item congress="119" measure-type="hr" measure-number="123"><summary summary-id="id119hr123v00"><action-date>2025-01-04</action-date><action-desc>Introduced in House</action-desc><summary-text><![CDATA[<p>Actual official summary</p>]]></summary-text></summary></item></BillSummaries>'''
+assert m.parse_summary(summary,119,'hr',123)==[['2025-01-04','Introduced in House','00','Actual official summary']]
+try:m.parse_summary(summary.replace(b'id119hr123v00',b'id119hr124v00'),119,'hr',123)
+except ValueError:pass
+else:raise AssertionError('Mismatched CRS version accepted')
+print('Separate BILLSUM record and version identity validated')
