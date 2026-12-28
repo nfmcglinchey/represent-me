@@ -75,8 +75,8 @@ function healthHTMLUS(h,offline=false){
  const runLink=id=>/^\d+$/.test(String(id))?'<a href="https://github.com/nfmcglinchey/represent-me/actions/runs/'+id+'" target="_blank" rel="noopener noreferrer">View workflow run</a>':'';
  return '<h2>Data Health</h2><p>Actual GitHub maintenance records. Times are Eastern. '+(offline?'Offline snapshot. ': '')+(stale?'Scheduled check overdue.':'')+'</p><div class="why">'+
  field('Last attempted update',ts(h.lastAttemptedUpdate))+field('Last fully successful supported-feed update',ts(h.lastSuccessfulUpdate))+
- field('Last confirmed deployment (preceding run)',ts(h.lastSuccessfulDeployment))+field('Next scheduled update',ts(h.nextScheduledUpdate))+
- field('Application version',h.appVersion)+field('Installed data revision',edition?.revision)+field('Latest reported data revision',h.dataRevision)+field('Regression tests',last.tests)+
+ field('Last confirmed deployment'+(h.currentDeploymentVerified?'':' (preceding run)'),ts(h.lastSuccessfulDeployment))+field('Next scheduled update',ts(h.nextScheduledUpdate))+
+ field('Application version',h.appVersion)+field('Installed congressional edition revision',edition?.revision)+field('Latest reported combined data revision',h.dataRevision)+field('Regression tests',last.tests)+
  field('Congressional verification',last.congress?.status)+Object.entries(last.congress?.coverage||{}).map(([k,c])=>field(k+' session coverage',c.verified+' of '+c.latest+' numbered rolls verified')).join('')+field('Legislative catalog',last.legislation?.status)+field('Legislative measures',last.legislation?.count)+field('Official CRS summaries',last.legislation?.summaries)+field('Law citations',last.legislation?.laws)+field('Withheld legislative records',last.legislation?.withheld)+field('Regulatory data',last.policy?.status)+field('Recent regulatory records',last.policy?.count)+field('Financial verification',last.finance?.status)+field('Published financial records',last.finance?.publishedCount)+
  field('Unmatched / withheld records',last.finance?.withheld?.length)+'</div><h3>Source availability and validation</h3>'+
  Object.entries(h.sources||{}).map(([k,v])=>field(k,v)).join('')+'<h3>Unresolved items</h3>'+ (h.unresolved||[]).map(x=>'<p>'+esc(x)+'</p>').join('')+
@@ -90,6 +90,19 @@ async function dataHealthUS(){
   const r=await fetch('./health.json',{cache:'no-store'});if(!r.ok)throw Error('Unavailable');
   const h=await r.json();if(h.schema!==1||!Array.isArray(h.history))throw Error('Invalid report');
   if($('modal').open)show(healthHTMLUS(h,!navigator.onLine));
+  // The current deployment cannot truthfully be recorded inside the artifact
+  // before it is published. Query the public GitHub execution record instead.
+  const id=h.history[0]?.runId;
+  if(navigator.onLine&&/^\d+$/.test(String(id))){
+   try{
+    const j=await fetch('https://api.github.com/repos/nfmcglinchey/represent-me/actions/runs/'+id+'/jobs',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    if(j.ok){const jobs=(await j.json()).jobs;const deploy=jobs?.find(x=>x.name==='deploy'&&x.conclusion==='success'&&x.completed_at);
+     if(deploy&&Number.isFinite(Date.parse(deploy.completed_at))&&$('modal').open&&$('bodytext').querySelector('h2')?.textContent==='Data Health'){
+      h.lastSuccessfulDeployment=deploy.completed_at;h.currentDeploymentVerified=true;show(healthHTMLUS(h,false));
+     }
+    }
+   }catch{} // keep the preceding verified value on API failure, offline or rate limit
+  }
  }catch{
   if($('modal').open)show('<h2>Data Health</h2><p>Maintenance report unavailable. No recent success can be confirmed.</p><p><a href="https://github.com/nfmcglinchey/represent-me/actions">Inspect GitHub Actions</a></p>');
  }

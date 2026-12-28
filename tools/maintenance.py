@@ -71,9 +71,16 @@ def main():
          'runAttempt':os.environ.get('GITHUB_RUN_ATTEMPT','1'),'congress':official,'finance':finance,
          'legislation':legislation,'policy':policy,'tests':'passed','result':'verified supported feeds' if success else 'partial or failed'}
     history=([run]+previous.get('history',[]))[:30]
+    # Use content hashes for every published feed, not the static editorial date.
+    digest=hashlib.sha256()
+    files=[DOC/n for n in ('edition.json','fec.js','legislation.json','policy.json')]+sorted((DOC/'legislation').rglob('*.json'))
+    for file in files:
+        digest.update(str(file).encode())
+        digest.update(hashlib.sha256(file.read_bytes()).digest())
+    revision=digest.hexdigest()[:16]
     health={'schema':1,'lastAttemptedUpdate':started,'lastSuccessfulUpdate':run['completed'] if success else prior_success,
         'lastSuccessfulDeployment':os.environ.get('LAST_DEPLOYMENT') or previous.get('lastSuccessfulDeployment'),
-        'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 3','dataRevision':edition['revision'],
+        'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 3','dataRevision':revision,'congressionalRevision':edition['revision'],
         'financialRevision':hashlib.sha256((DOC/'fec.js').read_bytes()).hexdigest()[:16],
         'sources':{'House Clerk':official['status'],'Senate':official['status'],'FEC':finance['status'],
                    'Congress.gov (LOC bulk via GovInfo)':legislation['status'],'GovInfo (bill status)':legislation['status'],'Federal Register metadata':policy['status']},

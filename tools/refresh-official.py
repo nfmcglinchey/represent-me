@@ -144,6 +144,6 @@ if rosters: edition['rosterHistory']=rosters
 edition['official']=dict(checked=str(today),houseDate=str(house_date),senateSource=su,houseSource=hu,house=housemembers,senate=senators,votes=records)
 # A new bundle is identified by the source data, not editorial review date.
 import hashlib
-edition['revision']=edition['checked']+'-'+hashlib.sha256(json.dumps(edition['official'],sort_keys=True).encode()).hexdigest()[:12]
+edition['revision']=edition['checked']+'-'+hashlib.sha256(json.dumps({k:edition.get(k) for k in ('official','officialHistory','rosterHistory')},sort_keys=True).encode()).hexdigest()[:12]
 path.write_text(json.dumps(edition,ensure_ascii=False,separators=(',',':'))+'\n')
 print('Verified 441 House districts and 100 Senate seats; official House directory dated',house_date)
