@@ -77,7 +77,8 @@ jobs:
       - name: Commit validated data and maintenance history
         run: |
           git diff --check
-          git add docs/edition.json docs/fec.js docs/sw.js docs/health.json
+          git add docs/edition.json docs/fec.js docs/sw.js docs/health.json docs/legislation.json
+          if [[ -d docs/legislation ]]; then git add docs/legislation; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

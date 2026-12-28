@@ -11,3 +11,14 @@ GitHub Actions runs the supported official House/Senate and FEC feeds at 8 AM an
 Use `node web-tests/verify.cjs` and `node web-tests/transfer.cjs` from the repository root to check the records and history import. Use the same site address for later releases. Personal choices are stored locally and do not automatically move across devices, websites, or between Safari and standalone mode. Back up your history before moving or clearing site data.
 
 No private histories, Apple credentials, iOS source files or site credentials are required to serve the app. The official feed is separate from the reviewed ballot/roster sample. Congress.gov, GovInfo, policy implementation, new reviewed ballots and historical agreement migration are not yet automated. A successful source fetch does not imply those features are current.
+
+### Official legislative catalog
+
+The scheduled workflow imports all eight bill/resolution-type ZIP archives for
+the active Congress from GovInfo's BILLSTATUS collection (Library of Congress
+and CRS data). It retains version-labelled official summaries, action history,
+law citations, linked versions and listed amendments. The catalog is searchable
+under More → Official legislation. Archived Congress folders are not removed on
+transition. A missing law citation is not proof that a measure has not become
+law. A failed/invalid archive leaves the previous catalog available. The direct
+Congress.gov API is not configured; no paid or AI service is used.

@@ -18,7 +18,7 @@ def next_slot():
 def execute(args):
     return subprocess.run(args,check=True,timeout=600)
 def run_tests():
-    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py']]:
+    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py']]:
         execute(cmd)
 def source_step(script, filename, validate):
     target=DOC/filename
@@ -54,23 +54,26 @@ def main():
             if details['withheld']: finance['status']='partial; unconfirmed records withheld or retained with prior date'
         elif finance['status']=='verified':
             finance['status']='partial; missing detailed verification report'
+    legislation=source_step('refresh-legislation.py','legislation.json',lambda:None)
+    if legislation['status']=='verified':
+        meta=read_json(DOC/'legislation.json');legislation.update(meta['terms'][str(meta['current'])])
     run_tests()
     edition=read_json(DOC/'edition.json')
     prior_success=previous.get('lastSuccessfulUpdate')
     # Only the explicitly supported imports can be called verified. The broader
     # editorial ballot and legislative pipeline is not yet automated.
-    success=official['status']=='verified' and finance['status']=='verified'
+    success=official['status']=='verified' and finance['status']=='verified' and legislation['status']=='verified'
     run={'attempted':started,'completed':now(),'runId':os.environ['GITHUB_RUN_ID'],
          'runAttempt':os.environ.get('GITHUB_RUN_ATTEMPT','1'),'congress':official,'finance':finance,
-         'tests':'passed','result':'verified supported feeds' if success else 'partial or failed'}
+         'legislation':legislation,'tests':'passed','result':'verified supported feeds' if success else 'partial or failed'}
     history=([run]+previous.get('history',[]))[:30]
     health={'schema':1,'lastAttemptedUpdate':started,'lastSuccessfulUpdate':run['completed'] if success else prior_success,
         'lastSuccessfulDeployment':os.environ.get('LAST_DEPLOYMENT') or previous.get('lastSuccessfulDeployment'),
-        'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 1','dataRevision':edition['revision'],
+        'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 2','dataRevision':edition['revision'],
         'financialRevision':hashlib.sha256((DOC/'fec.js').read_bytes()).hexdigest()[:16],
         'sources':{'House Clerk':official['status'],'Senate':official['status'],'FEC':finance['status'],
-                   'Congress.gov':'not automated','GovInfo':'not automated'},
-        'history':history,'unresolved':['Congress.gov and GovInfo legislative ingestion, policy monitoring, and automatic reviewed ballot creation are not implemented.',
+                   'Congress.gov (LOC bulk via GovInfo)':legislation['status'],'GovInfo (bill status)':legislation['status']},
+        'history':history,'unresolved':['Direct Congress.gov API is not configured; LOC data is retrieved through GovInfo. Policy implementation monitoring and automatically reviewed ballots remain incomplete.',
              'Current agreement profiles use the reviewed roster and ballot sample; the official feed is separate.'],
         'supportedFeedSuccess':success}
     if not success: health['unresolved'].append('One or more supported feeds were incomplete; see run details and retained dates.')
