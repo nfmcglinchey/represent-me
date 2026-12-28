@@ -34,7 +34,7 @@ let edition=null,seenUS={}
 try{seenUS=JSON.parse(localStorage.getItem('rmLessons'))||{}}catch{}
 function dayUS(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())}
 function dailyIndex(){return Math.floor(Date.parse(dayUS())/86400000)%libraryUS.length}
-function stampUS(){if(!edition)return 'Check official records';let date=edition.official?.checked||edition.checked;let stale=Date.parse(dayUS())-Date.parse(date)>2*86400000;return (stale?'Last successful check · ':'Official records checked · ')+date}
+function stampUS(){if(!edition)return 'Check official records';let date=edition.official?.checked||edition.checked;let stale=Date.parse(dayUS())-Date.parse(date)>86400000;return (stale?'Stale roll-call feed · ':'House & Senate feed checked · ')+date}
 function dailyUS(){let i=dailyIndex();return `<div class="daily"><div><small>Today’s question · 1 minute</small><h3>${libraryUS[i][1]}</h3><div class=minirow>${btn(seenUS[i]?'Revisit answer →':'Try it →','quizUS('+i+')')}${btn('Explore ideas','exploreUS()')}</div></div><div class=brief><small>From the floor</small><h3 id=headlineUS>${safeUS(edition?.items[0]?.title||'')||'What changed in Congress?'}</h3><div class=minirow>${btn('Catch up →','updatesUS()')}<span id=stamp>${stampUS()}</span></div></div></div>`}
 function quizUS(i,response=-1){
 let [topic,q,options,right,why,source,key,extra]=libraryUS[i],j=issues.findIndex(b=>b.key===key)
@@ -66,3 +66,31 @@ if(watch[b.key])delete watch[b.key];else watch[b.key]=edition?.checked||dayUS()
 try{localStorage.setItem('rmWatchUS',JSON.stringify(watch));$('followButton').textContent=watch[b.key]?'✓ Following · Remove':'＋ Follow this bill'}catch{$('followButton').textContent='Saving unavailable'}}
 function watchUS(){let watched=followsUS(),list=issues.map((b,j)=>({b,j})).filter(x=>watched[x.b.key])
 show('<small>Saved in this browser</small><h2>Following</h2>'+(list.length?list.map(({b,j})=>{let news=edition?.items.find(x=>x.key===b.key);return '<div class=why><small>'+b.code+' · '+b.year+'</small><h3>'+b.name+'</h3><p>'+(!mine(b)?'Open this ballot to vote before seeing results.':news?safeUS(news.day+' · '+news.body):b.note)+'</p>'+btn('Review →','jumpUS('+j+')')+'</div>'}).join(''):'<p>Open a bill and choose Follow this bill to keep its latest recorded action here.</p>')+btn('What changed in Congress?','updatesUS()'))}
+
+// Data Health is read-only and never sends private voting or district data.
+function healthHTMLUS(h,offline=false){
+ const esc=safeUS, last=h.history?.[0]||{}, field=(k,v)=>'<p><strong>'+esc(k)+'</strong><br>'+esc(v??'Not recorded')+'</p>';
+ const ts=v=>v?new Date(v).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Not recorded';
+ const stale=h.nextScheduledUpdate&&Date.now()>Date.parse(h.nextScheduledUpdate)+60*60*1000;
+ const runLink=id=>/^\d+$/.test(String(id))?'<a href="https://github.com/nfmcglinchey/represent-me/actions/runs/'+id+'" target="_blank" rel="noopener noreferrer">View workflow run</a>':'';
+ return '<h2>Data Health</h2><p>Actual GitHub maintenance records. Times are Eastern. '+(offline?'Offline snapshot. ': '')+(stale?'Scheduled check overdue.':'')+'</p><div class="why">'+
+ field('Last attempted update',ts(h.lastAttemptedUpdate))+field('Last fully successful supported-feed update',ts(h.lastSuccessfulUpdate))+
+ field('Last confirmed deployment (preceding run)',ts(h.lastSuccessfulDeployment))+field('Next scheduled update',ts(h.nextScheduledUpdate))+
+ field('Application version',h.appVersion)+field('Installed data revision',edition?.revision)+field('Latest reported data revision',h.dataRevision)+field('Regression tests',last.tests)+
+ field('Congressional verification',last.congress?.status)+field('Financial verification',last.finance?.status)+field('Published financial records',last.finance?.publishedCount)+
+ field('Unmatched / withheld records',last.finance?.withheld?.length)+'</div><h3>Source availability and validation</h3>'+
+ Object.entries(h.sources||{}).map(([k,v])=>field(k,v)).join('')+'<h3>Unresolved items</h3>'+ (h.unresolved||[]).map(x=>'<p>'+esc(x)+'</p>').join('')+
+ '<h3>Unmatched finance records</h3>'+ (last.finance?.withheld||[]).map(x=>field(x.member+' · '+x.seat,x.reason)).join('')+
+ '<h3>Recent update history</h3>'+ (h.history||[]).map(r=>'<div class="why">'+field('Attempted',ts(r.attempted))+field('Outcome',r.result)+field('Congress',r.congress?.status)+field('Finance',r.finance?.status)+runLink(r.runId)+'</div>').join('')+
+ '<p><a href="https://github.com/nfmcglinchey/represent-me/actions" target="_blank" rel="noopener noreferrer">All GitHub workflow runs</a></p>';
+}
+async function dataHealthUS(){
+ show('<h2>Data Health</h2><p>Loading actual maintenance records…</p>');
+ try{
+  const r=await fetch('./health.json',{cache:'no-store'});if(!r.ok)throw Error('Unavailable');
+  const h=await r.json();if(h.schema!==1||!Array.isArray(h.history))throw Error('Invalid report');
+  if($('modal').open)show(healthHTMLUS(h,!navigator.onLine));
+ }catch{
+  if($('modal').open)show('<h2>Data Health</h2><p>Maintenance report unavailable. No recent success can be confirmed.</p><p><a href="https://github.com/nfmcglinchey/represent-me/actions">Inspect GitHub Actions</a></p>');
+ }
+}

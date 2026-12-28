@@ -2,7 +2,7 @@
 The reviewed identity map only proposes matches. Never infer campaign identity from a district.
 New members need a reviewed candidate and committee mapping before any amount appears.
 """
-import csv, json, sys, tempfile, subprocess, zipfile, datetime as dt, collections
+import os, csv, json, sys, tempfile, subprocess, zipfile, datetime as dt, collections
 from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -61,9 +61,10 @@ records=[];missing=[]
 for row in json.load(open('tools/finance-ids.json')):
  try:records.append(convert(row))
  except (ValueError,KeyError,ArithmeticError) as e:
-  print(row['member'],e);missing.append(row)
+  print(row['member'],e);missing.append(dict(member=row['member'],seat=row['seat'],reason=str(e)))
 need(len(records)>480 and len({r['committee'] for r in records})==len(records),'Review missing or duplicate committees')
 # A source outage or lost match cannot erase a previously verified report.
+confirmed_count=len(records)
 old=json.loads(Path('docs/fec.js').read_text().split('=',1)[1])
 prior={(r['seat'],r['member'],r['id'],r['committee']):r for r in old}
 key=lambda r:(r['seat'],r['member'],r['id'],r['committee'])
@@ -77,3 +78,6 @@ records=sorted(new.values(),key=lambda r:(r['seat'],r['member']))
 need(len(records)>=len(old) and len({r['committee'] for r in records})==len(records),'Finance coverage regressed or conflicting committee')
 print(len(records),'reports,',len(missing),'unmatched this refresh; previously verified data retained')
 Path('docs/fec.js').write_text('const financeReports=[\n'+',\n'.join(json.dumps(r,ensure_ascii=False) for r in records)+'\n]\n')
+
+if os.environ.get('RM_FINANCE_RESULT'):
+ Path(os.environ['RM_FINANCE_RESULT']).write_text(json.dumps({'withheld':missing,'confirmedCount':confirmed_count,'publishedCount':len(records)}))

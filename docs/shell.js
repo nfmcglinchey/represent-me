@@ -19,20 +19,21 @@ links.innerHTML='<button aria-label="Followed bills" onclick="watchUS()">'+icon(
 header.querySelector('strong').innerHTML='<img width="34" height="34" src="icon-180.png" alt="">Represent<span>Me</span>';
 header.insertAdjacentHTML('afterend','<div id="utility"><button id="loc"></button><span id="connection" role="status"></span><button id="refresh" hidden>Update ready</button></div>');
 $('switch').hidden=true;
-document.body.insertAdjacentHTML('beforeend','<nav id="dock" aria-label="Main">'+['Today','Vote','Congress','Money','Learn'].map(n=>'<button id="tab'+n+'">'+icon(n)+n+'</button>').join('')+'</nav>');
+document.body.insertAdjacentHTML('beforeend','<nav id="dock" aria-label="Main">'+['Vote','Congress','Saved','More'].map(n=>'<button id="tab'+n+'">'+icon(n)+({Vote:'Bills',Congress:'My Reps',Saved:'My Votes',More:'More'}[n])+'</button>').join('')+'</nav>');
 const footer=document.querySelector('#local footer');
 footer.innerHTML='Your choices stay on this device. No votes are sent to Congress.';
 footer.before($('statusUS'));
+ footer.insertAdjacentHTML('beforebegin','<div class="meta"><button onclick="dataHealthUS()">Data Health · maintenance history ↗</button></div>');
 
 const row=(s,f)=>'<button class="menuRow" onclick="'+f+'"><span>'+s+'</span>'+icon('Next')+'</button>';
 const oldSetup=setupUS,oldHome=home,oldDetail=detail,oldMember=member;
-let current='Today',ready=false,back=null,ballotScroll=0,search='';
+let current='Vote',ready=false,back=null,ballotScroll=0,search='';
 const installed=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 function select(name){
  current=name;
  $('loc').hidden=!localSeat&&name==='Today';
  for(const el of $('dock').children){
-   if(el.id==='tab'+name)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+   if(el.id==='tab'+({Today:'Vote',Money:'Congress',Learn:'More'}[name]||name))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
  }
  $('loc').innerHTML=icon('Pin')+(localSeat?safeUS(USA[region])+' · '+districtCode():'Choose district')+icon('Down');
  $('loc').setAttribute('aria-label','Choose district'+(localSeat?', '+districtCode():''));
@@ -88,9 +89,9 @@ function renderNews(){
 }
 new MutationObserver(renderNews).observe($('statusUS'),{childList:true});
 home=function(f=0){
- oldHome(f);const title=desk.querySelector('.row');
+ oldHome(f);if(f===2)select('Saved');const title=desk.querySelector('.row');
  while(title&&desk.firstChild!==title)desk.firstChild.remove();
- if(!localSeat&&f===0)title.after(Object.assign(document.createElement('p'),{className:'hint',textContent:'Choose a district above to compare votes with your representatives.'}));
+ if(f===0){const next=orderUS.find(i=>!mine(issues[i]));if(next!=null){const b=issues[next];title.before(Object.assign(document.createElement('div'),{className:'libertyLead',innerHTML:'<small>Your legislative ballot · '+(orderUS.filter(i=>mine(issues[i])).length)+' of '+orderUS.length+' answered</small><h2>'+safeUS(b.q)+'</h2><p>'+safeUS(b.desc)+'</p><button class="solid" onclick="detail('+next+')">Read &amp; vote →</button>'}));}}if(!localSeat&&f===0)title.after(Object.assign(document.createElement('p'),{className:'hint',textContent:'Choose a district above to compare votes with your representatives.'}));
  const input=desk.querySelector('input');if(input&&search){input.value=search;findBallots(input)}
  if(input)input.addEventListener('input',()=>search=input.value);
 };
@@ -115,11 +116,12 @@ const learn=()=>{
 function gotoTab(n){
  if(modal.open)modal.close();
  search='';filterTab=0;
- ({Today:today,Vote:home,Congress:congress,Money:openMoney,Learn:learn})[n]();
+ ({Today:today,Vote:home,Congress:congress,Money:openMoney,Learn:learn,Saved:()=>home(2),More:()=>$('more').click()})[n]();
 }
 for(const el of $('dock').children) el.onclick=()=>gotoTab(el.id.slice(3));
+$('tabMore').addEventListener('learn',learn);
 $('more').onclick=()=>{
- show('<h2>More</h2><div class="news">'+(!installed()?row('Install on iPhone','installHelp()'):'')+row('My votes','this.closest(\'dialog\').close();home(2)')+row('Followed bills','watchUS()')+row('Accountability','this.closest(\'dialog\').close();account()')+row('Find a member','browseUS()')+row('Back up or restore my history','openBackup()')+row('How it works','guide()')+row('Clear my votes','this.closest(\'dialog\').close();wipe()')+'</div><p class="meta">'+(ready?'Saved for offline use.':'Offline copy not confirmed.')+' '+safeUS(stampUS())+'</p>');
+ show('<h2>More</h2><div class="news">'+(!installed()?row('Install on iPhone','installHelp()'):'')+row('My votes','this.closest(\'dialog\').close();home(2)')+row('Followed bills','watchUS()')+row('Civic education','this.closest(\'dialog\').close();document.getElementById(\'tabMore\').dispatchEvent(new CustomEvent(\'learn\'))')+row('Campaign finance','this.closest(\'dialog\').close();openMoney()')+row('Data Health','dataHealthUS()')+row('Congressional updates','updatesUS()')+row('Accountability','this.closest(\'dialog\').close();account()')+row('Find a member','browseUS()')+row('Back up or restore my history','openBackup()')+row('How it works','guide()')+row('Clear my votes','this.closest(\'dialog\').close();wipe()')+'</div><p class="meta">'+(ready?'Saved for offline use.':'Offline copy not confirmed.')+' '+safeUS(stampUS())+'</p>');
 };
 window.openBackup=()=>{modal.close();links.querySelector('button:last-child').click()};
 window.installHelp=()=>show('<h2>Install on iPhone</h2><p>Open this page in Safari. Tap <b>Share</b>, then <b>Add to Home Screen</b>. Turn on <b>Open as Web App</b> and tap <b>Add</b>.</p><p>Launch Represent Me from its star icon. Open it online once so the app can save an offline copy.</p><p>Already voted in Safari? Use More → Back up or restore my history to move your choices to the installed app.</p>');
@@ -141,11 +143,13 @@ if('serviceWorker' in navigator){
    update();
    reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',update));
    const check=()=>reg.update().catch(()=>{});
+   check();
    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)check()});
    addEventListener('online',check);
    setInterval(()=>{if(!document.hidden&&navigator.onLine)check()},900000);
    sw.ready.then(()=>{ready=true;status()});
  }).catch(()=>{$('connection').textContent='Online only'});
 }
-today();
+home();
 })();
+

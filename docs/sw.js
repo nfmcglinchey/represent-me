@@ -1,7 +1,7 @@
 const base=self.registration.scope;
 const prefix='represent-me:'+base+':';
-const current=prefix+'367ecccbf20c1a3b';
-const files=["app.js","ballot.js","data.js","desk.js","dome.svg","edition.json","fec.js","finance.js","icon-180.png","icon-192.png","icon-512.png","index.html","learn.js","manifest.webmanifest","modern.js","money.js","national.js","records.js","represent.js","review.js","rollupdate.js","roster.js","shell.css","shell.js","transfer.js","us.css"];
+const current=prefix+'741e5411bb570797';
+const files=["app.js","ballot.js","data.js","desk.js","dome.svg","edition.json","fec.js","finance.js","health.json","icon-180.png","icon-192.png","icon-512.png","index.html","learn.js","manifest.webmanifest","modern.js","money.js","national.js","records.js","represent.js","review.js","rollupdate.js","roster.js","shell.css","shell.js","transfer.js","us.css"];
 const addresses=files.map(name=>new URL(name,base).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(current);
@@ -20,6 +20,19 @@ self.addEventListener('fetch',event=>{
   if(!addresses.includes(asset))return;
   event.respondWith((async()=>{
     const cache=await caches.open(current);
+    // Keep the versioned application bundle coherent. Health is independent
+    // metadata; fetch its newest report online, fall back to the saved edition.
+    if(asset===base+'health.json'){
+      try{
+        const response=await fetch(event.request,{cache:'no-store'});
+        if(response.ok){
+          const report=await response.clone().json();
+          if(report.schema===1&&Array.isArray(report.history)){
+            await cache.put(asset,response.clone());return response;
+          }
+        }
+      }catch{}
+    }
     return await cache.match(asset)||fetch(event.request);
   })());
 });

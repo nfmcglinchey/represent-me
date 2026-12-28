@@ -103,6 +103,11 @@ house_date=dt.datetime.strptime(hr.get('publish-date'),'%B %d, %Y').date()
 require(house_date<=today and str(house_date)>=previous.get('houseDate','0000'),'House publication date regressed')
 senators=[dict(seat=val(x,'state'),name=' '.join([val(x,'name/first'),val(x,'name/last')]),id=val(x,'bioguideId'),party=val(x,'party'),committees=[a.text.strip() for a in x.findall('committees/committee')]) for x in sr.findall('senator')]
 require(collections.Counter(x['seat'] for x in senators)==dict.fromkeys(states,2) and len({r['id'] for r in senators})==100 and all(r['id'] for r in senators),'Senate coverage incomplete')
+archive=edition.get('officialHistory',{})
+for r in previous.get('votes',[]):
+    if (r['congress'],r['session'])!=(congress,session):
+        archive[f"{r['congress']}-{r['session']}-{r['chamber']}-{r['number']}"]=r
+if archive: edition['officialHistory']=archive
 edition['official']=dict(checked=str(today),houseDate=str(house_date),senateSource=su,houseSource=hu,house=housemembers,senate=senators,votes=records)
 # A new bundle is identified by the source data, not editorial review date.
 import hashlib

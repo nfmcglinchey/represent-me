@@ -1,7 +1,8 @@
-name: Verified daily refresh and publish
+name: Verified official refresh and publish
 on:
   schedule:
-    - cron: '17 10 * * *'
+    - cron: '0 0,12 * * *'
+    - cron: '0 1,13 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,38 +18,81 @@ concurrency:
   group: represent-me-pages
   cancel-in-progress: false
 jobs:
-  refresh:
+  gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    outputs:
+      run: ${{ steps.clock.outputs.run }}
+    steps:
+      - id: clock
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          offset=$(TZ=America/New_York date +%z)
+          if [[ "$EVENT" != schedule || ( "$offset" == "-0400" && "$SCHEDULE" == "0 0,12 * * *" ) || ( "$offset" == "-0500" && "$SCHEDULE" == "0 1,13 * * *" ) ]]; then
+            echo run=true >> "$GITHUB_OUTPUT"
+          else
+            echo run=false >> "$GITHUB_OUTPUT"
+          fi
+  refresh:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
-      - name: Verify existing bundle
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Read previous successful deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          node web-tests/verify.cjs
-          node web-tests/transfer.cjs
-      - name: Refresh and validate official sources
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily-refresh.yml/runs?status=success&per_page=20" --jq '.workflow_runs[].id' || true)
+          for id in $previous; do
+            date=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[] | select(.name=="deploy" and .conclusion=="success") | .completed_at' || true)
+            if [[ -n "$date" ]]; then echo "LAST_DEPLOYMENT=$date" >> "$GITHUB_ENV"; break; fi
+          done
+      - name: Retrieve, validate, retry and record actual outcomes
         run: |
-          python3 tools/refresh-official.py
-          python3 tools/refresh-finance.py
+          python3 tools/maintenance.py
           node repack.cjs
           node web-tests/verify.cjs
           node web-tests/transfer.cjs
           python3 tools/test-refresh.py
-      - name: Commit verified data only
+      - name: Install browser QA tooling on code changes
+        if: github.event_name == 'push'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+      - name: Validate Liberty navigation, offline and private history upgrade
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p /tmp/old-represent-me
+          git archive "${{ github.event.before }}" docs | tar -x -C /tmp/old-represent-me
+          OLD_DOCS=/tmp/old-represent-me/docs node web-tests/liberty-browser.cjs
+      - name: Commit validated data and maintenance history
         run: |
           git diff --check
-          git add docs/edition.json docs/fec.js docs/sw.js
+          git add docs/edition.json docs/fec.js docs/sw.js docs/health.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh verified official records'
+            git commit -m 'Refresh official records and maintenance health'
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      - name: Record deployed health digest
+        run: sha256sum docs/health.json > health.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: health-digest
+          path: health.sha256
   deploy:
     needs: refresh
     runs-on: ubuntu-latest
@@ -59,6 +103,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish verified bundle
+      - name: Publish validated bundle
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: health-digest
+      - name: Verify live deployment
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          mkdir -p docs
+          for i in 1 2 3 4 5; do
+            if curl -fsSL "${PAGE_URL%/}/health.json?run=$GITHUB_RUN_ID" -o docs/health.json && sha256sum -c health.sha256; then exit 0; fi
+            sleep 15
+          done
+          exit 1

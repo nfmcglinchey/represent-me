@@ -110,3 +110,45 @@ header strong{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,
 #desk .panel .line button{min-height:40px}
 #modal input[type=file]{padding:8px}
 #modal label select{-webkit-appearance:none;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M3 3l6 6 6-6' fill='none' stroke='%2310284d' stroke-width='2'/%3E%3C/svg%3E") right 12px center/15px 10px no-repeat;padding:0 34px 0 12px;line-height:48px;font:500 16px/48px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+
+/* Liberty phase 1: warm paper, federal navy, restrained brick accents. */
+:root{--ink:#233a53;--red:#963e40;--blue:#294c70;--hair:#cfc2af;--surface:#233a53;--paper:#ede4d4}
+body{background:#233a53;color:#ede4d4}
+header{color:#ede4d4;border-bottom:2px solid #a74c48}
+header strong{font-family:Georgia,serif;font-weight:700;letter-spacing:-.6px}
+header strong span{color:inherit}
+#loc,#connection,#statusUS,footer,#statusUS button{color:#ede4d4}
+#dock{grid-template-columns:repeat(4,1fr);background:#182d43;border-top:1px solid #a99b87}
+#dock button{color:#ede4d4}
+#dock button[aria-current]{color:#fff4e5;background:#963e40;border-radius:9px}
+#dock button[aria-current] .glyph{fill:none}
+#dock button[aria-current]:before{display:none}
+#desk .panel,#screen .panel,.feature,.news,article,#modal,.daily,.libertyLead{background:#ede4d4;color:#233a53;border-color:#cfc2af}
+#desk .panel p,#screen .panel p,.libertyLead p,.muted,.date{color:#485568}
+#desk>.hint,#desk>.row small,#desk>.muted,#desk>.pad,#desk>.row h2{color:#ede4d4}
+#desk h1,#desk h2,#desk h3,#modal h2,#modal h3{font-family:Georgia,serif;letter-spacing:-.035em}
+#desk .cover,#desk section,#local section{background-color:#182d43;color:#ede4d4}
+#desk .libertyLead{border-radius:18px;padding:22px;margin:12px 0 20px;border:1px solid #cfc2af;box-shadow:0 4px 12px #101e3033}
+.libertyLead small,.kicker{color:#963e40}
+#desk .libertyLead h2{font-size:clamp(26px,6vw,36px);line-height:1.12;margin:10px 0}
+.solid,#desk .options .selected,.options button.selected,#desk section .cta{background:#963e40;color:#fff4e5;border-color:#963e40}
+#desk .choice button:first-child{background:#315f4c;color:#fff4e5}
+#desk .choice button:last-child{background:#963e40!important;color:#fff4e5}
+.options button,input,select,textarea,#modal label select,#desk .lookupUS input{background-color:#f5eee1;color:#233a53;border-color:#cfc2af}
+.focus,.proof,.correction,.brief,#modal .pick,.pick,.why,#modal .ideaTiles button,#desk .household{background:#e1d7c5;color:#233a53;border-color:#cfc2af}
+#desk .return,#desk>button:not(.feature),#desk .lookupUS button,.appRow button{color:#ede4d4}
+#desk .panel button:not(.solid),#modal button:not(.solid),a{color:#294c70}
+#desk .panel .solid{color:#fff4e5}
+#desk .line,.newsRow+.newsRow,.menuRow+.menuRow,details{border-color:#cfc2af}
+#desk .options button{border-color:#cfc2af}
+#desk .options .selected{color:#fff4e5}
+#desk .panel small,#modal small{color:#526073}
+#desk .panel .amber{background:#e8d1c7;color:#853638}
+#desk .panel b:not(.amber){background:#d8dfd6;color:#233a53}
+#desk .panel .choice{background:transparent}
+#modal #close{background:#e1d7c5;color:#233a53}
+#desk .links button{background:#ede4d4;color:#233a53}
+#desk .lookupUS input{min-width:0}
+#desk .ballots .panel{overflow-wrap:anywhere}
+@media(max-width:420px){#desk .libertyLead{padding:18px}header strong{font-size:clamp(19px,5.5vw,25px)}}
+

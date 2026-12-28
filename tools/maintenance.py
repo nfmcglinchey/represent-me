@@ -1,0 +1,81 @@
+"""Run existing official-source importers transactionally and persist an honest run report.
+No run may advance a data verification date after a failed or incomplete check.
+"""
+import datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, time
+from zoneinfo import ZoneInfo
+
+ROOT=pathlib.Path(__file__).resolve().parent.parent
+os.chdir(ROOT)
+DOC=pathlib.Path('docs')
+HEALTH=DOC/'health.json'
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+def next_slot():
+    t=dt.datetime.now(ZoneInfo('America/New_York'))
+    for d in (t.date(),t.date()+dt.timedelta(days=1)):
+        for hour in (8,20):
+            slot=dt.datetime.combine(d,dt.time(hour),t.tzinfo)
+            if slot>t: return slot.isoformat()
+def execute(args):
+    return subprocess.run(args,check=True,timeout=600)
+def run_tests():
+    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py']]:
+        execute(cmd)
+def source_step(script, filename, validate):
+    target=DOC/filename
+    old=target.read_bytes()
+    for attempt in range(1,4):
+        try:
+            execute([sys.executable,'tools/'+script])
+            validate()
+            return {'status':'verified','attempts':attempt,'completed':now()}
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired,ValueError,OSError) as e:
+            target.write_bytes(old)
+            print(f'{script}: attempt {attempt} failed ({type(e).__name__})',flush=True)
+            if attempt<3: time.sleep(15*attempt)
+    return {'status':'failed; retained last valid data','attempts':3,'completed':now()}
+def read_json(file): return json.loads(file.read_text())
+def atomic_json(file,value):
+    temp=file.with_suffix('.tmp')
+    temp.write_text(json.dumps(value,ensure_ascii=False,separators=(',',':'))+'\n')
+    temp.replace(file)
+def main():
+    if not os.environ.get('GITHUB_RUN_ID'): raise SystemExit('Maintenance must run in GitHub Actions')
+    previous=read_json(HEALTH) if HEALTH.exists() else {}
+    started=now()
+    run_tests()
+    official=source_step('refresh-official.py','edition.json',run_tests)
+    with tempfile.TemporaryDirectory() as tmp:
+        result=pathlib.Path(tmp)/'finance.json'
+        os.environ['RM_FINANCE_RESULT']=str(result)
+        finance=source_step('refresh-finance.py','fec.js',run_tests)
+        details=read_json(result) if finance['status']=='verified' and result.exists() else None
+        if details:
+            finance.update(details)
+            if details['withheld']: finance['status']='partial; unconfirmed records withheld or retained with prior date'
+        elif finance['status']=='verified':
+            finance['status']='partial; missing detailed verification report'
+    run_tests()
+    edition=read_json(DOC/'edition.json')
+    prior_success=previous.get('lastSuccessfulUpdate')
+    # Only the explicitly supported imports can be called verified. The broader
+    # editorial ballot and legislative pipeline is not yet automated.
+    success=official['status']=='verified' and finance['status']=='verified'
+    run={'attempted':started,'completed':now(),'runId':os.environ['GITHUB_RUN_ID'],
+         'runAttempt':os.environ.get('GITHUB_RUN_ATTEMPT','1'),'congress':official,'finance':finance,
+         'tests':'passed','result':'verified supported feeds' if success else 'partial or failed'}
+    history=([run]+previous.get('history',[]))[:30]
+    health={'schema':1,'lastAttemptedUpdate':started,'lastSuccessfulUpdate':run['completed'] if success else prior_success,
+        'lastSuccessfulDeployment':os.environ.get('LAST_DEPLOYMENT') or previous.get('lastSuccessfulDeployment'),
+        'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 1','dataRevision':edition['revision'],
+        'financialRevision':hashlib.sha256((DOC/'fec.js').read_bytes()).hexdigest()[:16],
+        'sources':{'House Clerk':official['status'],'Senate':official['status'],'FEC':finance['status'],
+                   'Congress.gov':'not automated','GovInfo':'not automated'},
+        'history':history,'unresolved':['Congress.gov and GovInfo legislative ingestion, policy monitoring, and automatic reviewed ballot creation are not implemented.',
+             'Current agreement profiles use the reviewed roster and ballot sample; the official feed is separate.'],
+        'supportedFeedSuccess':success}
+    if not success: health['unresolved'].append('One or more supported feeds were incomplete; see run details and retained dates.')
+    atomic_json(HEALTH,health)
+    print(json.dumps(run,ensure_ascii=False))
+    # Publish the failure report alongside the last valid data; deployment
+    # workflow will report partial success separately from transport success.
+if __name__=='__main__': main()

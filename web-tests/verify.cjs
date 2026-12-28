@@ -70,3 +70,9 @@ for(let i=0;i<541;i++){
  else a(html.includes('No current officeholder')||html.includes('Check the FEC report'))
 }
 console.log('Finance summaries, withheld states and reconciliation checks passed')
+// Data Health must show only recorded values and escape source errors.
+const healthSample={schema:1,history:[{runId:'123',tests:'passed',result:'partial',finance:{withheld:[{member:'<script>',seat:'KY-06',reason:'unmatched'}]},congress:{status:'verified'}}],sources:{'House Clerk':'verified'},unresolved:['Pending legislation']}
+const health=run('healthHTMLUS('+JSON.stringify(healthSample)+')')
+a(health.includes('Data Health')&&health.includes('Not recorded')&&health.includes('&lt;script&gt;')&&!health.includes('<script>'))
+a(health.includes('actions/runs/123')&&health.includes('Pending legislation'))
+console.log('Maintenance health rendering and missing timestamp checks passed')
