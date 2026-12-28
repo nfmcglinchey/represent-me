@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   gate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       run: ${{ steps.clock.outputs.run }}
     steps:
@@ -37,7 +37,7 @@ jobs:
   refresh:
     needs: gate
     if: needs.gate.outputs.run == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
       contents: write
@@ -95,7 +95,7 @@ jobs:
           path: health.sha256
   deploy:
     needs: refresh
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
