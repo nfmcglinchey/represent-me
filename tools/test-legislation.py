@@ -21,3 +21,11 @@ with tempfile.TemporaryDirectory() as d:
     except ValueError:pass
     else:raise AssertionError('Invalid archive published')
 print('Legislation identity, version, enactment and ZIP validation passed')
+with tempfile.TemporaryDirectory() as d:
+    z=pathlib.Path(d)/'archive.zip'
+    with zipfile.ZipFile(z,'w') as f:
+        f.writestr('BILLSTATUS-119hr123.xml',sample)
+        f.writestr('BILLSTATUS-119hr124.xml',sample.replace(b'<number>123</number>',b'<number>124</number>').replace(b'<title>Example bill</title>',b''))
+    withheld=[];records=m.read_zip(z,119,'hr',withheld)
+    assert list(records)==[123] and withheld[0]['id']=='119-hr-124'
+print('Incomplete official records are withheld, not invented')

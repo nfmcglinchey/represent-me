@@ -57,6 +57,7 @@ def main():
     legislation=source_step('refresh-legislation.py','legislation.json',lambda:None)
     if legislation['status']=='verified':
         meta=read_json(DOC/'legislation.json');legislation.update(meta['terms'][str(meta['current'])])
+        if legislation.get('withheld'): legislation['status']='partial; incomplete bill records withheld'
     run_tests()
     edition=read_json(DOC/'edition.json')
     prior_success=previous.get('lastSuccessfulUpdate')

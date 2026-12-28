@@ -89,7 +89,11 @@ jobs:
         with:
           path: docs
       - name: Record deployed health digest
-        run: sha256sum docs/health.json > health.sha256
+        run: |
+          sha256sum docs/health.json docs/legislation.json > health.sha256
+          if [[ -d docs/legislation ]]; then
+            find docs/legislation -name index.json -print0 | sort -z | xargs -0 -r sha256sum >> health.sha256
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: health-digest
@@ -116,7 +120,12 @@ jobs:
         run: |
           mkdir -p docs
           for i in 1 2 3 4 5; do
-            if curl -fsSL "${PAGE_URL%/}/health.json?run=$GITHUB_RUN_ID" -o docs/health.json && sha256sum -c health.sha256; then exit 0; fi
+            ok=true
+            while read -r digest file; do
+              mkdir -p "$(dirname "$file")"
+              curl -fsSL "${PAGE_URL%/}/${file#docs/}?run=$GITHUB_RUN_ID" -o "$file" || ok=false
+            done < health.sha256
+            if [[ "$ok" == true ]] && sha256sum -c health.sha256; then exit 0; fi
             sleep 15
           done
           exit 1

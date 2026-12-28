@@ -18,6 +18,7 @@ class Plain(html.parser.HTMLParser):
         if t in ('p','li','br','div'):self.parts.append(' ')
 def plain(s):
     p=Plain();p.feed(s);return ' '.join(''.join(p.parts).split())
+class IncompleteRecord(ValueError): pass
 def parse(raw,congress,kind,num):
     root=ET.fromstring(raw)
     b=root.find('bill') if root.tag!='bill' else root
@@ -25,7 +26,8 @@ def parse(raw,congress,kind,num):
     rawtype=(val(b,'type') or val(b,'billType')).lower();rawtype='hr' if rawtype=='h' else rawtype
     require(val(b,'congress')==str(congress) and rawtype==kind and (val(b,'number') or val(b,'billNumber'))==str(num),'Bill identity mismatch')
     title=val(b,'title');latest=b.find('latestAction')
-    require(title and latest is not None and val(latest,'actionDate') and val(latest,'text'),'Missing bill title or latest action')
+    if not (title and latest is not None and val(latest,'actionDate') and val(latest,'text')):
+        raise IncompleteRecord('Missing bill title or latest action')
     def date(s):
         require(re.fullmatch(r'\d{4}-\d{2}-\d{2}',s) is not None,'Invalid date '+s)
         dt.date.fromisoformat(s);return s
@@ -56,17 +58,20 @@ def parse(raw,congress,kind,num):
     return dict(id=key,congress=congress,type=kind,number=num,title=title,date=last,latest=val(latest,'text'),url=f'https://www.congress.gov/bill/{congress}/{kind}/{num}',source=f'{BASE}/{congress}/{kind}/BILLSTATUS-{congress}{kind}{num}.xml',actions=actions,summaries=summaries,versions=versions,laws=laws,amendments=amendments)
 def dump(p,value):
     p.write_text(json.dumps(value,ensure_ascii=False,separators=(',',':'))+'\n')
-def read_zip(path,congress,kind):
-    records={}
+def read_zip(path,congress,kind,withheld=None):
+    records={};seen=set()
     with zipfile.ZipFile(path) as z:
         for info in z.infolist():
             if info.is_dir():continue
             name=pathlib.PurePosixPath(info.filename).name
             match=re.fullmatch(f'BILLSTATUS-{congress}{kind}(\\d+)\\.xml',name,re.I)
             require(match is not None,'Unexpected archive file '+name)
-            num=int(match[1]);require(num>0 and num not in records,'Duplicate bill number')
+            num=int(match[1]);require(num>0 and num not in seen,'Duplicate bill number');seen.add(num)
             require(info.file_size<100_000_000,'Oversized bill XML')
-            records[num]=parse(z.read(info),congress,kind,num)
+            try: records[num]=parse(z.read(info),congress,kind,num)
+            except IncompleteRecord as e:
+                if withheld is None: raise
+                withheld.append({'id':f'{congress}-{kind}-{num}','reason':str(e)})
     return records
 def fetch(url,path):
     subprocess.run(['curl','-fsSL','--retry','2','--max-time','180',url,'-o',str(path)],check=True)
@@ -76,12 +81,12 @@ def main():
     root=DOC/'legislation';root.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DOC.parent) as tmp:
         stage=pathlib.Path(tmp)/str(congress);stage.mkdir()
-        index=[]; counts={}; previous=root/str(congress)/'index.json'
+        index=[]; counts={}; withheld=[]; previous=root/str(congress)/'index.json'
         old=json.loads(previous.read_text()) if previous.exists() else {}
         for kind in TYPES:
             url=f'{BASE}/{congress}/{kind}/BILLSTATUS-{congress}-{kind}.zip'
             z=pathlib.Path(tmp)/f'{kind}.zip'
-            fetch(url,z); records=read_zip(z,congress,kind)
+            fetch(url,z); records=read_zip(z,congress,kind,withheld)
             oldids={r['number'] for r in old.get('records',[]) if r['type']==kind}
             require(oldids<=records.keys(),f'{kind}: archive lost previously confirmed bills')
             require(records or not oldids,f'{kind}: empty archive')
@@ -95,7 +100,7 @@ def main():
             print(f'GPO/LOC {congress} {kind}: {len(records)} records',flush=True)
         require(index,'No legislative records')
         index.sort(key=lambda x:(x['date'],x['id']),reverse=True)
-        dump(stage/'index.json',{'schema':1,'congress':congress,'records':index,'counts':counts})
+        dump(stage/'index.json',{'schema':1,'congress':congress,'records':index,'counts':counts,'withheld':withheld})
         digest=hashlib.sha256()
         for f in sorted(stage.iterdir()):digest.update(f.name.encode());digest.update(f.read_bytes())
         target=root/str(congress)
@@ -108,8 +113,8 @@ def main():
         metadata=DOC/'legislation.json'
         oldmeta=json.loads(metadata.read_text()) if metadata.exists() else {'terms':{}}
         terms=oldmeta.get('terms',{})
-        terms[str(congress)]={'count':len(index),'counts':counts,'revision':digest.hexdigest(),'verified':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'summaries':sum(r['summary'] for r in index),'laws':sum(bool(r['laws']) for r in index)}
+        terms[str(congress)]={'count':len(index),'counts':counts,'revision':digest.hexdigest(),'verified':dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),'summaries':sum(r['summary'] for r in index),'laws':sum(bool(r['laws']) for r in index),'withheld':len(withheld)}
         dest=metadata.with_suffix('.tmp')
         dump(dest,{'schema':1,'current':congress,'terms':terms});dest.replace(metadata)
-        print('Legislative catalog published:',len(index),'records',flush=True)
+        print('Legislative catalog published:',len(index),'records;',len(withheld),'withheld:',withheld[:100],flush=True)
 if __name__=='__main__':main()

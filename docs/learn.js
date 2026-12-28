@@ -77,7 +77,7 @@ function healthHTMLUS(h,offline=false){
  field('Last attempted update',ts(h.lastAttemptedUpdate))+field('Last fully successful supported-feed update',ts(h.lastSuccessfulUpdate))+
  field('Last confirmed deployment (preceding run)',ts(h.lastSuccessfulDeployment))+field('Next scheduled update',ts(h.nextScheduledUpdate))+
  field('Application version',h.appVersion)+field('Installed data revision',edition?.revision)+field('Latest reported data revision',h.dataRevision)+field('Regression tests',last.tests)+
- field('Congressional verification',last.congress?.status)+field('Legislative catalog',last.legislation?.status)+field('Legislative measures',last.legislation?.count)+field('Official CRS summaries',last.legislation?.summaries)+field('Law citations',last.legislation?.laws)+field('Financial verification',last.finance?.status)+field('Published financial records',last.finance?.publishedCount)+
+ field('Congressional verification',last.congress?.status)+field('Legislative catalog',last.legislation?.status)+field('Legislative measures',last.legislation?.count)+field('Official CRS summaries',last.legislation?.summaries)+field('Law citations',last.legislation?.laws)+field('Withheld legislative records',last.legislation?.withheld)+field('Financial verification',last.finance?.status)+field('Published financial records',last.finance?.publishedCount)+
  field('Unmatched / withheld records',last.finance?.withheld?.length)+'</div><h3>Source availability and validation</h3>'+
  Object.entries(h.sources||{}).map(([k,v])=>field(k,v)).join('')+'<h3>Unresolved items</h3>'+ (h.unresolved||[]).map(x=>'<p>'+esc(x)+'</p>').join('')+
  '<h3>Unmatched finance records</h3>'+ (last.finance?.withheld||[]).map(x=>field(x.member+' · '+x.seat,x.reason)).join('')+
