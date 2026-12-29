@@ -1,0 +1,42 @@
+name: Personal finance development review
+on:
+  push:
+    branches: [v2-personal-financial-transparency]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.ref == 'refs/heads/v2-personal-financial-transparency'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate existing and personal disclosure data
+        run: |
+          node web-tests/verify.cjs
+          node web-tests/transfer.cjs
+          node web-tests/personal.cjs
+          python3 tools/test-refresh.py
+          python3 tools/test-legislation.py
+          python3 tools/test-policy.py
+          python3 tools/test-personal.py
+      - name: Browser QA
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium webkit
+          node web-tests/liberty-browser.cjs
+          PF_SCREENSHOT=personal-review.png node web-tests/personal-browser.cjs
+      - name: Create independently runnable review bundle
+        run: |
+          node repack.cjs
+          mkdir -p review
+          cp -a docs review/docs
+          printf 'Development preview only. Run python3 -m http.server 8000 from this directory and open http://localhost:8000/docs/\n' > review/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: personal-finance-review
+          path: |
+            review
+            personal-review.png
+            review-screenshots
