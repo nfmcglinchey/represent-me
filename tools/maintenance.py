@@ -58,9 +58,10 @@ def main():
     personal=read_json(DOC/'personal.json')
     extraction=source_step('extract-personal.py','personal-reviewed.json',lambda:None)
     reviewed=read_json(DOC/'personal-reviewed.json')
-    available={k:{f['id']:f for y in personal['years'].values() for f in y['members'].get(k,[])} for k in reviewed['records']}
-    valid={k:[r for r in rs if r['id'] in available[k] and not any(f['type']=='A' and f['year']==r['year'] for f in available[k].values())] for k,rs in reviewed['records'].items()}
-    coverage={'annualProfiles':sum(any(r.get('reportType')!='P' for r in rs) for rs in valid.values()),'boundedProfiles':sum(any(r.get('assetsComplete') and r.get('liabilitiesComplete') for r in rs) for rs in valid.values()),'historicalProfiles':sum(len({r['year'] for r in rs if r.get('reportType')!='P'})>1 for rs in valid.values()),'transactionProfiles':sum(any(r.get('reportType')=='P' for r in rs) for rs in valid.values()),'lastAttempt':reviewed.get('attempted'),'lastDocumentVerification':max((r['reviewed'] for rs in valid.values() for r in rs),default=None),'parseFailures':len(reviewed.get('failedIds',[])),'errors':reviewed.get('lastErrors',[]),'status':extraction['status']}
+    from personal_health import coverage as personal_coverage
+    coverage=personal_coverage(personal,reviewed)
+    coverage['status']='partial; exceptions or pending records remain' if coverage['parseFailures'] or coverage['pendingDocuments'] or coverage['amendmentsAwaitingReconciliation'] else extraction['status']
+    if extraction['status']!='verified':coverage['status']=extraction['status']
     personal['house']['documentCoverage']=coverage
     if personal_step['status']!='verified': personal['house']['status']='failed; retained last valid filing index'
     legislation=source_step('refresh-legislation.py','legislation.json',lambda:None)

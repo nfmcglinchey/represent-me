@@ -72,7 +72,11 @@ def main():
     old=json.loads(output.read_text()) if output.exists() else {'schema':1,'years':{}}
     years=old['years']; today=dt.date.today().year
     local={int(k):pathlib.Path(v) for k,v in (arg.split('=',1) for arg in a.local)}
-    wanted=sorted(local) if local else a.year or (list(range(2008,today+1)) if a.backfill else [today-1,today])
+    # Check current indexes twice daily and rotate one missing historical year.
+    # Failure backoff prevents an unavailable archive blocking the rest.
+    backlog=old.get('indexBackfill',{})
+    due=[y for y in range(today-2,2007,-1) if str(y) not in years and backlog.get(str(y),{}).get('retryAfter','')<=day()]
+    wanted=sorted(local) if local else a.year or (list(range(2008,today+1)) if a.backfill else [today-1,today]+due[:1])
     errors=[]
     for year in wanted:
         try:
@@ -83,8 +87,10 @@ def main():
             if str(year) in years:
                 new['historicalMembers']={**years[str(year)].get('historicalMembers',{}),**{k:v for k,v in years[str(year)]['members'].items() if k not in new['members']}}
             years[str(year)]=new
+            backlog.pop(str(year),None)
         except (OSError,ValueError,KeyError,zipfile.BadZipFile,ET.ParseError,subprocess.SubprocessError) as e:
             errors.append({'year':year,'reason':type(e).__name__})
+            backlog[str(year)]={'retryAfter':(dt.date.today()+dt.timedelta(days=7)).isoformat(),'reason':type(e).__name__}
     # Remove obsolete profile keys on current roster changes; never reassign old filings by seat.
     allowed={key(m) for m in roster}
     for y in years.values():
@@ -94,7 +100,7 @@ def main():
     covered={k for y in years.values() for k in y['members']}
     annual={k for y in years.values() for k,v in y['members'].items() if any(f['type']=='O' for f in v)}
     house=sum('d'in m for m in roster); senate=len(roster)-house
-    report={'schema':1,'years':years,'attempted':day(),'house':{'status':'partial; index only, reviewed values separate' if not errors else 'partial; one or more indexes unavailable; retained last valid','covered':len(covered),'annualIndexed':len(annual),'total':house,'errors':errors},'senate':{'status':'not automated; official acknowledgment required; no authorized bulk interface verified','covered':0,'total':senate,'source':SENATE}}
+    report={'schema':1,'years':years,'indexBackfill':backlog,'attempted':day(),'house':{'status':'partial; index only, reviewed values separate' if not errors else 'partial; one or more indexes unavailable; retained last valid','covered':len(covered),'annualIndexed':len(annual),'total':house,'errors':errors},'senate':{'status':'not automated; official acknowledgment required; no authorized bulk interface verified','covered':0,'total':senate,'source':SENATE}}
     temp=output.with_suffix('.tmp');temp.write_text(json.dumps(report,ensure_ascii=False,separators=(',',':'))+'\n');temp.replace(output)
     print(json.dumps({k:report[k] for k in ('house','senate')}))
 if __name__=='__main__': main()

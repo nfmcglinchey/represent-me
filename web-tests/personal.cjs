@@ -28,3 +28,8 @@ run('var g=repsUS.find(m=>m.n==="Gillen, Laura"),gr=pfReport(g,pfFilings(g),2025
 assert.equal(run('pfRange(pfNet(pfTotal(gr.assets),pfTotal(gr.liabilities)))'),'-$27,989 – $1,194,995');
 assert.equal(run('gr.transactions.length'),5);
 console.log('Second reviewed annual report and annual transactions passed');
+
+assert.deepEqual(JSON.parse(run('JSON.stringify(pfTotal([],true))')),[0,0]);
+assert.equal(run('pfTotal([])'),null);
+assert(run('pfHistory(m,f,[2025,2023]).includes("2024")'));
+console.log('Historical chart, missing year, explicit none and unknown passed');
