@@ -114,3 +114,15 @@ assert minimize({'owner':'DC','name':'Private child name','kind':'Stock','range'
 assert '[address withheld]' in minimize({'name':'Rental 123 Maple Road','kind':'Property'},'assets')['name']
 assert minimize({'name':'caregiver','kind':'disabled son'},'income')['kind']=='Private detail withheld'
 print('Senate nationwide index, coverage, inflation arithmetic and publication privacy passed')
+
+from personal_manual import merge_scans
+import copy
+seed=json.loads((p/'tools/personal-imports/house-scans.json').read_text())
+a={'records':{},'queue':{}}
+merge_scans(data,a,reviewed['identities'],seed)
+merge_scans(data,a,reviewed['identities'],seed)
+rr=a['records']['WI|Moore, Gwen'][0]
+assert len(a['records']['WI|Moore, Gwen'])==1 and rr['income'][0]['range']==[18907,18907] and rr['liabilities'][0]['range']==[50001,100000] and not rr['assetsComplete']
+bad=copy.deepcopy(seed);bad['WI|Moore, Gwen'][0]['bioguide']='WRONG'
+assert not merge_scans(data,{'records':{}},reviewed['identities'],bad)['records']
+print('Actual five-page scan, indefinite value, verified liability checkbox, idempotent import and identity quarantine passed')

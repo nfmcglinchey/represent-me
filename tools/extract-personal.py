@@ -74,6 +74,8 @@ def main():
     if a.backfill:a.annual_limit=180;a.ptr_limit=30;a.scan_limit=12;a.budget=850
     data=json.loads((DOC/'personal.json').read_text()); target=DOC/'personal-reviewed.json'
     previous=json.loads(target.read_text()); ids=identities(); records=previous['records']; errors=[]; attempts=0
+    from personal_manual import merge_scans
+    merge_scans(data,previous,ids)
     existing={r['id'] for rs in records.values() for r in rs}; queue=previous.get('queue',{})
     now=dt.datetime.now(dt.timezone.utc); today=now.date().isoformat(); deadline=time.monotonic()+a.budget
     jobs=[]; amendments=[]
