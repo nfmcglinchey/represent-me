@@ -92,3 +92,7 @@ const expr=JSON.stringify(officialRoll);
 a(run('(()=>{const r='+expr+',key=rmVoteKey(r),scores=rmOfficialScores([r],{[key]:"Yes"});return scores.length===2&&scores.find(s=>s.id==="A1").matched===1&&scores.find(s=>s.id==="B2").matched===0&&rmVoteKey({...r,question:"On amendment"})!==key})()'));
 a(run('(()=>{const r='+expr+';return rmOfficialScores([r],{}).length===0&&!rmCanVote({...r,totals:null})})()'));
 console.log('Official roll comparisons use exact questions, stable IDs and exclude absent votes')
+
+// Personal disclosures never substitute campaign totals or missing values for wealth.
+a(run('allSeats.every(m=>m.n==="Vacant"?personalFinanceUS(m)==="":personalFinanceUS(m).includes("Not yet verified")&&personalFinanceUS(m).includes(sen(m)?"efdsearch.senate.gov":"disclosures-clerk.house.gov"))'))
+console.log('Personal disclosure links and unverified wealth states passed')
