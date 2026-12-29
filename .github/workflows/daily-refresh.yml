@@ -19,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   gate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     outputs:
       run: ${{ steps.clock.outputs.run }}
@@ -58,6 +59,7 @@ jobs:
           done
       - name: Retrieve, validate, retry and record actual outcomes
         run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 tools/maintenance.py
           node repack.cjs
           node web-tests/verify.cjs
@@ -74,10 +76,11 @@ jobs:
           mkdir -p /tmp/old-represent-me
           git archive "${{ github.event.before }}" docs | tar -x -C /tmp/old-represent-me
           OLD_DOCS=/tmp/old-represent-me/docs node web-tests/liberty-browser.cjs
+          node web-tests/personal-browser.cjs
       - name: Commit validated data and maintenance history
         run: |
           git diff --check
-          git add docs/edition.json docs/fec.js docs/sw.js docs/health.json docs/legislation.json docs/policy.json
+          git add docs/edition.json docs/fec.js docs/sw.js docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json
           if [[ -d docs/legislation ]]; then git add docs/legislation; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
@@ -90,7 +93,7 @@ jobs:
           path: docs
       - name: Record deployed health digest
         run: |
-          sha256sum docs/health.json docs/legislation.json docs/policy.json > health.sha256
+          sha256sum docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json > health.sha256
           if [[ -d docs/legislation ]]; then
             find docs/legislation -name index.json -print0 | sort -z | xargs -0 -r sha256sum >> health.sha256
           fi
