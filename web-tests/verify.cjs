@@ -41,7 +41,18 @@ for(const [k,r] of Object.entries(run('ledger'))){
  }
  a(run('Object.keys(ledger['+k+'].votes).every(key=>allSeats.some(m=>memberKey(m)===key && (sen(m)?"Senate":"House")===ledger['+k+'].chamber) || (key==="CO|Boebert, Lauren" && ledger['+k+'].chamber==="House"))'))
 }
+run('decide(orderUS[0],null)')
+a(run('ballotItemsUS(0).includes(orderUS[0])&&!ballotItemsUS(2).includes(orderUS[0])'))
+run('decide(orderUS[0],"Yes");home()')
+a(run('!ballotItemsUS(0).includes(orderUS[0])&&ballotItemsUS(2).includes(orderUS[0])'))
+a(!e.desk.innerHTML.includes('data-ballot='+run('orderUS[0]')+'>'))
+run('decide(orderUS[0],"No");home(2)')
+a(run('mine(issues[orderUS[0]])==="No"&&ballotItemsUS(2).includes(orderUS[0])'))
+run('decide(orderUS[0],null);home()')
+a(run('ballotItemsUS(0).includes(orderUS[0])&&!ballotItemsUS(2).includes(orderUS[0])'))
 run('historic().forEach(j=>decide(j,"No"));home();orderUS.forEach(j=>decide(j,"No"))')
+a(run('ballotItemsUS(0).length===0&&historic().every(j=>ballotItemsUS(2).includes(j))'))
+run('home()');a(e.desk.innerHTML.includes('all caught up'))
 a(run('allSeats.every(m=>scoreUS(m)[0]===orderUS.filter(i=>voteUS(m,issues[i])==="No").length)'))
 run('orderUS.forEach(j=>decide(j,"Yes"))')
 for(let i=0;i<441;i++){

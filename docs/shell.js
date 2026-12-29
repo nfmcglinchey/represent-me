@@ -97,7 +97,7 @@ home=function(f=0){
 };
 detail=function(j){
  if(!$('voteArea')){
-   if(current==='Vote'&&desk.querySelector('.ballots')){
+   if((current==='Vote'||current==='Saved')&&desk.querySelector('.ballots')){
      ballotScroll=window.scrollY;const f=filterTab;back=()=>{home(f);scrollTo(0,ballotScroll)};
    }else if(current==='Today') back=today;
    else if(current==='Congress'&&desk.dataset.person) {

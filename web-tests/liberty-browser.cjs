@@ -14,6 +14,13 @@ for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){const brow
   await p.screenshot({path:path.join(out,name+'-bills.png')});
   await p.locator('#loc').click();await p.locator('#regionPick').selectOption('KY');await p.locator('#seatPick').selectOption('KY-06');await p.locator('#savePlace').click();assert.equal(await p.evaluate(()=>localStorage.getItem('rmDistrict119')),'KY-06');
   await p.locator('.libertyLead button').click();await p.locator('#voteArea').getByRole('button',{name:'Yes',exact:true}).click();
+  await p.locator('#voteArea').getByText('You voted yes').waitFor();
+  const voted=await p.evaluate(()=>active);
+  await p.locator('#tabVote').click();assert.equal(await p.locator('[data-ballot="'+voted+'"]').count(),0);
+  await p.locator('#tabSaved').click();await p.locator('[data-ballot="'+voted+'"] button').click();
+  await p.getByRole('button',{name:'Change to No',exact:true}).click();await p.locator('#voteArea').getByText('You voted no').waitFor();
+  await p.getByRole('button',{name:'Clear vote',exact:true}).click();assert.equal(await p.locator('[data-ballot="'+voted+'"]').count(),1);
+  await p.locator('[data-ballot="'+voted+'"] button').click();await p.locator('#voteArea').getByRole('button',{name:'Yes',exact:true}).click();
   await p.locator('#voteArea').getByText('You voted yes').waitFor();const saved=await p.evaluate(()=>JSON.stringify([localStorage.getItem('rcChoices3'),localStorage.getItem('rmDistrict119')]));
   await p.screenshot({path:path.join(out,name+'-vote.png')});await p.reload();await p.locator('#tabSaved').click();assert(await p.locator('#desk .ballots .panel').count()>0);
   await p.locator('#tabCongress').click();await p.locator('#desk').getByText(/Andy Barr/).first().waitFor();await p.screenshot({path:path.join(out,name+'-reps.png')});
