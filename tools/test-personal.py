@@ -44,3 +44,35 @@ assert reviewed['records']['NH|Pappas, Chris'][0]['assets'][0]['range']==[15001,
 assert not reviewed['records']['NH|Pappas, Chris'][0]['assetsComplete']
 assert reviewed['records']['MO|Alford, Mark'][0]['transactions'][0]['kind']=='Sale'
 print('Range parsing, real annual partial extraction and actual PTR classification passed')
+
+# Layout regression: multi-line holding, negative-capable liability and explicit
+# none are distinguished from missing schedules. Synthetic text is never published.
+sample="""S A: A
+Asset                                      Owner Value of Asset      Income Type(s) Income
+
+Portfolio ⇒                                SP    $100,001 -          Interest       $201 - $1,000
+Wrapped fund [MF]                                $250,000
+
+S B: T
+None disclosed.
+
+S C: E
+None disclosed.
+
+S D: L
+None disclosed.
+"""
+parsed,status=extract['parse'](sample,False,extract['amount'],extract['date'],extract['clean'])
+assert status['A']['complete'] and parsed['A'][0]['range']==[100001,250000]
+assert 'Wrapped fund' in parsed['A'][0]['name'] and parsed['A'][0]['owner']=='SP'
+assert status['D']['explicitNone'] and status['D']['complete']
+_,missing=extract['parse'](sample.split('S D:')[0],False,extract['amount'],extract['date'],extract['clean'])
+assert not missing['D']['complete']
+_,ambiguous=extract['parse'](sample.replace('$250,000','Unknown'),False,extract['amount'],extract['date'],extract['clean'])
+assert not ambiguous['A']['complete']
+assert extract['amount']('$100 - $500 unexplained') is None
+from personal_health import coverage,bounded
+assert not bounded({'assetsComplete':True,'assets':[{'range':[100,None]}]},'assets','A')
+assert bounded({'assetsComplete':True,'assets':[],'schedules':{'A':{'explicitNone':True}}},'assets','A')
+assert coverage(data,reviewed)['boundedProfiles']<=coverage(data,reviewed)['annualProfiles']
+print('Column wrap, explicit none versus missing, unresolved range and coverage tests passed')

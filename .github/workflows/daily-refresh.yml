@@ -59,7 +59,7 @@ jobs:
           done
       - name: Retrieve, validate, retry and record actual outcomes
         run: |
-          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          (command -v pdftotext && command -v tesseract) || (sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 tools/maintenance.py
           node repack.cjs
           node web-tests/verify.cjs

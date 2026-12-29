@@ -1,13 +1,13 @@
 name: Personal finance development review
 on:
   push:
-    branches: [personal-finance-verified]
+    branches: [personal-finance-verified, personal-finance-repair]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   review:
-    if: github.ref == 'refs/heads/personal-finance-verified'
+    if: github.ref == 'refs/heads/personal-finance-verified' || github.ref == 'refs/heads/personal-finance-repair'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
