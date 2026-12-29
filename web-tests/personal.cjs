@@ -50,5 +50,21 @@ run('var b=sensUS.find(m=>m.n==="Baldwin, Tammy"),br=pfReport(b,pfFilings(b),202
 assert.equal(run('br.assets.length'),4);
 assert.equal(run('br.assetsComplete'),false);
 run('pfRender(b,allSeats.indexOf(b),"Income",2025)');
-assert(elements.desk.innerHTML.includes('$5,947.16'));
+function incomeSections(html){
+ const anchor='<h3>Reported investment income by holding</h3>',outside='<h3>Reported outside income and sources</h3>';
+ assert(html.indexOf(outside)>=0&&html.indexOf(anchor)>html.indexOf(outside));
+ return [html.slice(html.indexOf(outside),html.indexOf(anchor)),html.slice(html.indexOf(anchor),html.indexOf('<details class="panel">'))];
+}
+let [outside,investment]=incomeSections(elements.desk.innerHTML);
+assert(outside.includes('Wisconsin Retirement System')&&outside.includes('$5,947.16'));
+assert(!investment.includes('$5,947.16')&&investment.includes('Summit Credit Union'));
+run('pfRender(sp,allSeats.indexOf(sp),"Income",2025)');
+[outside,investment]=incomeSections(elements.desk.innerHTML);
+assert(outside.includes('Skyhorse Publishing')&&outside.includes('X Corp'));
+assert(!investment.includes('X Corp')&&investment.includes('German American Bank'));
+run('var p=repsUS.find(m=>m.n==="Pappas, Chris");pfRender(p,allSeats.indexOf(p),"Income",2025)');
+[outside,investment]=incomeSections(elements.desk.innerHTML);
+assert(outside.includes('Uber Technologies')&&outside.includes('Not verified'));
+assert(!investment.includes('<strong>Uber Technologies</strong>')&&!investment.includes('Spouse Salary')&&investment.includes('Bank of America Checking'));
+console.log('Outside income and source-only spouse rows are separated from investment income');
 console.log('BLS adjusted bounds, unknown-year amendments and real Senate pension income passed');

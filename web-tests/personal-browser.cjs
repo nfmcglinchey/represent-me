@@ -16,7 +16,7 @@ for(const [name,engine] of process.env.LOCAL_CHROMIUM?[['chromium',chromium]]:[[
  const find=async name=>{await page.locator('#tabMore').click();await page.getByRole('button',{name:'Find a member',exact:true}).click();await page.getByRole('textbox',{name:'Search members'}).fill(name);await page.getByRole('button',{name,exact:true}).click();await page.getByRole('button',{name:'Personal finances →'}).click();await page.getByRole('heading',{name:'Personal finances',exact:true}).waitFor();};
  await find('Andy Barr');await page.getByText('$956,059 – $2,767,000',{exact:true}).waitFor();
  assert(await page.getByText('-$43,941 – $2,266,999',{exact:true}).isVisible());
- for(const tab of ['Assets','Income','Liabilities','Trades','History']){await page.getByRole('button',{name:tab,exact:true}).click();await page.getByRole('heading',{name:{Assets:'Reported holdings',Income:'Outside earned income',Liabilities:'Reported liabilities',Trades:'Annual report transactions',History:'All indexed filings'}[tab],exact:true}).waitFor();}
+ for(const tab of ['Assets','Income','Liabilities','Trades','History']){await page.getByRole('button',{name:tab,exact:true}).click();await page.getByRole('heading',{name:{Assets:'Reported holdings',Income:'Reported outside income and sources',Liabilities:'Reported liabilities',Trades:'Annual report transactions',History:'All indexed filings'}[tab],exact:true}).waitFor();}
  assert(await page.locator('[role=img][aria-label^=Range]').count()>0);
  await page.getByRole('button',{name:'Overview',exact:true}).click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  if(process.env.PF_SCREENSHOT){await page.screenshot({path:process.env.PF_SCREENSHOT,fullPage:true})}
