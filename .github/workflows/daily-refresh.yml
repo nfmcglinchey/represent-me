@@ -88,7 +88,7 @@ jobs:
       - name: Commit validated data and maintenance history
         run: |
           git diff --check
-          git add docs/edition.json docs/fec.js docs/sw.js docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json
+          git add docs/edition.json docs/fec.js docs/sw.js docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json docs/personal-audit.json
           if [[ -d docs/legislation ]]; then git add docs/legislation; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
@@ -101,7 +101,7 @@ jobs:
           path: docs
       - name: Record deployed health digest
         run: |
-          sha256sum docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json docs/senate-personal.json > health.sha256
+          sha256sum docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json docs/senate-personal.json docs/personal-audit.json > health.sha256
           if [[ -d docs/legislation ]]; then
             find docs/legislation -name index.json -print0 | sort -z | xargs -0 -r sha256sum >> health.sha256
           fi

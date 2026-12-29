@@ -18,7 +18,7 @@ def next_slot():
 def execute(args,timeout=600):
     return subprocess.run(args,check=True,timeout=timeout)
 def run_tests():
-    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py'],[sys.executable,'tools/test-personal.py'],['node','web-tests/personal.cjs']]:
+    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py'],[sys.executable,'tools/test-personal.py'],[sys.executable,'tools/test-personal-audit.py'],['node','web-tests/personal.cjs']]:
         execute(cmd)
 def source_step(script, filename, validate):
     target=DOC/filename
@@ -67,6 +67,10 @@ def main():
     senate=read_json(DOC/'senate-personal.json')
     from personal_health import senate_coverage
     indexed, senate_details=senate_coverage(senate,reviewed['identities'],personal['senate']['total'])
+    from personal_audit import refresh as audit_refresh
+    audit=audit_refresh()
+    coverage.update(audit['coverage']['house'])
+    senate_details.update(audit['coverage']['senate'])
     personal['senate'].update(status=senate['status'],covered=indexed,documentCoverage=senate_details)
     if personal_step['status']!='verified': personal['house']['status']='failed; retained last valid filing index'
     legislation=source_step('refresh-legislation.py','legislation.json',lambda:None)
@@ -88,7 +92,7 @@ def main():
     history=([run]+previous.get('history',[]))[:30]
     # Use content hashes for every published feed, not the static editorial date.
     digest=hashlib.sha256()
-    files=[DOC/n for n in ('edition.json','fec.js','legislation.json','policy.json','personal.json','personal-reviewed.json','senate-personal.json')]+sorted((DOC/'legislation').rglob('*.json'))
+    files=[DOC/n for n in ('edition.json','fec.js','legislation.json','policy.json','personal.json','personal-reviewed.json','senate-personal.json','personal-audit.json')]+sorted((DOC/'legislation').rglob('*.json'))
     for file in files:
         digest.update(str(file).encode())
         digest.update(hashlib.sha256(file.read_bytes()).digest())

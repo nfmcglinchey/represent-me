@@ -1,13 +1,13 @@
 name: Personal finance development review
 on:
   push:
-    branches: [personal-finance-verified, personal-finance-repair, financial-transparency-expansion, financial-coverage-completion]
+    branches: [personal-finance-verified, personal-finance-repair, financial-transparency-expansion, financial-coverage-completion, financial-accuracy-phase1]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   review:
-    if: github.ref == 'refs/heads/personal-finance-verified' || github.ref == 'refs/heads/personal-finance-repair' || github.ref == 'refs/heads/financial-transparency-expansion' || github.ref == 'refs/heads/financial-coverage-completion'
+    if: github.ref == 'refs/heads/personal-finance-verified' || github.ref == 'refs/heads/personal-finance-repair' || github.ref == 'refs/heads/financial-transparency-expansion' || github.ref == 'refs/heads/financial-coverage-completion' || github.ref == 'refs/heads/financial-accuracy-phase1'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -21,6 +21,7 @@ jobs:
           python3 tools/test-legislation.py
           python3 tools/test-policy.py
           python3 tools/test-personal.py
+          python3 tools/test-personal-audit.py
       - name: Browser QA
         run: |
           npm install --no-save --package-lock=false playwright@1.57.0
