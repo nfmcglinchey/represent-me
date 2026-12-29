@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 let elements={};let c=vm.createContext({console,Intl,Number,localStorage:{getItem(){},setItem(){}},window:{scrollTo(){}},document:{addEventListener(){},getElementById:id=>elements[id]??={value:'',innerHTML:'',querySelectorAll(){return[]},querySelector(){return{}},showModal(){},close(){},scrollIntoView(){}}},setInterval(){},fetch:async()=>{throw Error('offline')}});
 for(let [,k] of fs.readFileSync('docs/index.html','utf8').matchAll(/<script src="?([a-z]+\.js)/g))vm.runInContext(fs.readFileSync('docs/'+k,'utf8'),c,{filename:k});
 let run=s=>vm.runInContext(s,c);
-run('pfData='+fs.readFileSync('docs/personal.json','utf8')+';pfReviewed='+fs.readFileSync('docs/personal-reviewed.json','utf8')+';pfSenate='+fs.readFileSync('docs/senate-personal.json','utf8'));
+run('pfData='+fs.readFileSync('docs/personal.json','utf8')+';pfAudit='+fs.readFileSync('docs/personal-audit.json','utf8'));
 assert.equal(run('pfMoney(174000)'),'$174,000');
 assert.equal(run('pfRange(pfNet([100,200],[50,150]))'),'-$50 – $150');
 assert.equal(run('pfNet([100,null],[50,150])'),null);

@@ -75,5 +75,5 @@ assert len(income_codes)==len(assets)
 for asset,code in zip(assets,income_codes):
     asset['investmentIncome']={'n':'None disclosed','t':'Tax-deferred'}.get(code) or {'i':[1,200],'d':[201,1000],'j':[1001,2500],'k':[2501,5000],'l':[5001,15000]}.get(code)
 data={'schema':1,'reviewed':'2026-12-29','source':source,'records':{'KY|Barr, Andy':[{'id':'10074914','year':2025,'filed':'2026-08-10','source':source,'reviewed':'2026-12-29','assetsComplete':True,'liabilitiesComplete':True,'assets':assets,'liabilities':[{'name':'Mortgage on personal residence','kind':'Mortgage','owner':'JT','range':[500001,1000000],'page':6}],'outsideIncome':{'status':'None disclosed in Schedule C (earned income); investment income is separate','page':6},'transactions':[{'name':'American Funds College 529 (family education account)','owner':'Not designated','kind':'Purchase','date':'2025-12-08','range':[1001,15000],'page':5}]}]}}
-(P/'docs/personal-reviewed.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
+(P/'tools/personal-staging/personal-reviewed.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(assets),sum(a['range'][0] for a in assets),sum(a['range'][1] for a in assets))
