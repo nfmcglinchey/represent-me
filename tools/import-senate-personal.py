@@ -27,6 +27,6 @@ if __name__=='__main__':
     import argparse
     ap=argparse.ArgumentParser();ap.add_argument('index',type=pathlib.Path);ap.add_argument('reviewed');a=ap.parse_args()
     datetime.strptime(a.reviewed,'%Y-%m-%d')
-    target=ROOT/'docs/senate-personal.json'
-    data=import_index(load(target),load(ROOT/'docs/personal-reviewed.json')['identities'],a.index.read_text().splitlines(),a.reviewed)
+    target=ROOT/'tools/personal-staging/senate-personal.json'
+    data=import_index(load(target),load(ROOT/'tools/personal-staging/personal-reviewed.json')['identities'],a.index.read_text().splitlines(),a.reviewed)
     target.write_text(json.dumps(data,separators=(',',':'))+'\n')

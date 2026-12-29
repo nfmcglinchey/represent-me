@@ -4,7 +4,8 @@ from pathlib import Path
 from personal_audit import build,digest,ROOT
 from personal_math import total,bounds,inflation,MAX
 read=lambda p:json.loads((ROOT/p).read_text())
-i,h,s,p=(read(x) for x in ('docs/personal.json','docs/personal-reviewed.json','docs/senate-personal.json','tools/personal-imports/phase1-pins.json'))
+i,h,s,p=(read(x) for x in ('docs/personal.json','tools/personal-staging/personal-reviewed.json','tools/personal-staging/senate-personal.json','tools/personal-imports/phase1-pins.json'))
+assert not (ROOT/'docs/personal-reviewed.json').exists() and not (ROOT/'docs/senate-personal.json').exists()
 a=build(i,h,s,p)
 assert a==read('docs/personal-audit.json')
 for chamber in ('house','senate'):

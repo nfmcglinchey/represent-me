@@ -27,7 +27,7 @@ keys={m['key'](r) for r in roster}
 actual={k for y in data['years'].values() for k in y['members']}
 assert actual<=keys and data['house']['covered']==len(actual)
 assert data['senate']['covered']==0
-reviewed=json.loads((p/'docs/personal-reviewed.json').read_text())
+reviewed=json.loads((p/'tools/personal-staging/personal-reviewed.json').read_text())
 for k,records in reviewed['records'].items():
  for r in records:
   assert any(f['id']==r['id'] and f['url']==r['source'] for f in (data['years'][str(r['year'])]['members'].get(k) or data['years'][str(r['year'])].get('historicalMembers',{}).get(k,[])))
@@ -89,7 +89,7 @@ assert bounds([100,200],[50,None])==[None,150]
 assert bounds([100,None],[50,None]) is None
 assert total([],False) is None and total([],True)==[0,0]
 assert midpoint([-50,150])==50 and midpoint([None,150]) is None
-senate=json.loads((p/'docs/senate-personal.json').read_text())
+senate=json.loads((p/'tools/personal-staging/senate-personal.json').read_text())
 sr=senate['records']['KY|Paul, Rand'][0]
 assert sr['bioguide']=='P000603' and sr['source']==senate['members']['KY|Paul, Rand'][0]['url']
 assert sr['year']==2025 and sr['filed']=='2026-08-13'

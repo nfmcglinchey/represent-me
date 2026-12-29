@@ -72,7 +72,7 @@ def extract(text,f,identity):
 def main():
     cli=argparse.ArgumentParser();cli.add_argument('--annual-limit',type=int,default=30);cli.add_argument('--ptr-limit',type=int,default=12);cli.add_argument('--scan-limit',type=int,default=2);cli.add_argument('--budget',type=int,default=450);cli.add_argument('--backfill',action='store_true');a=cli.parse_args()
     if a.backfill:a.annual_limit=180;a.ptr_limit=30;a.scan_limit=12;a.budget=850
-    data=json.loads((DOC/'personal.json').read_text()); target=DOC/'personal-reviewed.json'
+    data=json.loads((DOC/'personal.json').read_text()); target=DOC.parent/'tools/personal-staging/personal-reviewed.json'
     previous=json.loads(target.read_text()); ids=identities(); records=previous['records']; errors=[]; attempts=0
     from personal_manual import merge_scans
     merge_scans(data,previous,ids)

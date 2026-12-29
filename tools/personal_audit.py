@@ -1,5 +1,5 @@
 """Fail-closed publication manifest. Extraction alone is not independent review."""
-import hashlib,json,re,datetime
+import hashlib,json,re,datetime,copy
 from pathlib import Path
 from personal_math import total,bounds
 ROOT=Path(__file__).resolve().parents[1]
@@ -31,7 +31,7 @@ def audit_record(r,identity,files,house,pins,conflicts):
     # Exact pinned record includes manual resolution of duplicate-looking redacted
     # holdings. Unpinned rows, even superficially clean, cannot publish.
     pin=pins.get(r['id'])
-    if not pin or pin.get('digest')!=digest(r):reasons.append('not-independently-reviewed')
+    if not pin or digest(r) not in (pin.get('digest'),pin.get('correctedDigest')):reasons.append('not-independently-reviewed')
     return sorted(set(reasons))
 def build(index,house,senate,pins):
     allfiles={}
@@ -42,7 +42,7 @@ def build(index,house,senate,pins):
         for k,rs in store['records'].items():
             for r in rs:idsets.setdefault(r['id'],set()).add(r.get('bioguide'))
     conflicts={i for i,s in idsets.items() if len(s)>1}
-    result={'schema':1,'records':{},'statuses':{},'coverage':{},'exceptions':{}}
+    result={'schema':1,'records':{},'statuses':{},'coverage':{},'exceptions':{},'identities':house['identities'],'senateMembers':senate['members'],'collectedAnnualRecords':sum(r.get('reportType','O')!='P' for store in (house,senate) for rs in store['records'].values() for r in rs)}
     for chamber,store,files_by_key,is_house in [('house',house,allfiles,True),('senate',senate,senate['members'],False)]:
         ids={k:v for k,v in house['identities'].items() if v['chamber'].lower()==chamber}
         c={k:0 for k in ('notCollectedProfiles','collectedProfiles','verifiedProfiles','unavailableProfiles','quarantinedRecords','annualProfiles','boundedProfiles','historicalProfiles','transactionProfiles')}
@@ -50,7 +50,16 @@ def build(index,house,senate,pins):
         for k,identity in ids.items():
             files=files_by_key.get(k,[])
             records=store['records'].get(k,[]); verified=[]
-            for r in records:
+            for raw in records:
+                r=raw
+                pin=pins.get(raw['id'],{})
+                correction=pin.get('correction')
+                if correction and digest(raw)==pin.get('digest'):
+                    r=copy.deepcopy(raw)
+                    hits=[row for row in r[correction['field']] if row['name']==correction['name']]
+                    if len(hits)==1:
+                        hits[0].update({key:correction[key] for key in ('range','investmentIncome','page')})
+                    if digest(r)!=pin.get('correctedDigest'):raise ValueError('Review correction digest mismatch')
                 reasons=audit_record(r,identity,files,is_house,pins,conflicts)
                 if reasons:
                     c['quarantinedRecords']+=1
@@ -78,7 +87,7 @@ def build(index,house,senate,pins):
     return result
 def refresh():
     read=lambda x:json.loads((ROOT/x).read_text())
-    audit=build(read('docs/personal.json'),read('docs/personal-reviewed.json'),read('docs/senate-personal.json'),read('tools/personal-imports/phase1-pins.json'))
+    audit=build(read('docs/personal.json'),read('tools/personal-staging/personal-reviewed.json'),read('tools/personal-staging/senate-personal.json'),read('tools/personal-imports/phase1-pins.json'))
     (ROOT/'docs/personal-audit.json').write_text(json.dumps(audit,separators=(',',':'),ensure_ascii=True)+'\n')
     return audit
 if __name__=='__main__':print(json.dumps(refresh()['coverage'],indent=2))

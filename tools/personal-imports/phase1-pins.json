@@ -9,7 +9,19 @@
   },
   "10081390": {
     "digest": "729c6c6d2a5c4c9fb551e0b3d5824180279a2010807a8f3272d0e89c74cddbec",
-    "reviewBasis": "Prior manual official filing review; exact snapshot; independent rebenchmark ongoing"
+    "reviewBasis": "Prior manual official filing review; exact snapshot; independent rebenchmark ongoing",
+    "correctedDigest": "ebe1e32d716f41f34fe607ab3e828cc0a7bbca48208e6f12358aad2984c8189c",
+    "correction": {
+      "field": "assets",
+      "name": "Charles Schwab Bank [IH]",
+      "range": [
+        1001,
+        15000
+      ],
+      "investmentIncome": "Tax-Deferred",
+      "page": 1,
+      "reason": "Official amended PDF page break splits holding label from value; value on page 1, label on page 2"
+    }
   },
   "9116164": {
     "digest": "aad0d75a8839f112c056807c10fda851cf210b5815a454c667c63db4b32746ff",
