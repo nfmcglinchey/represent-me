@@ -23,3 +23,8 @@ for(const s of ['Overview','Assets','Income','Liabilities','Trades','History']){
 run('pfRender(sensUS[0],allSeats.indexOf(sensUS[0]),"Overview",null)');
 assert(elements.desk.innerHTML.includes('Insufficient reviewed disclosure data'));
 console.log('Personal wealth ranges, open-ended values, role pay, source validation, amendment withholding, all six sections and missing-state passed.');
+
+run('var g=repsUS.find(m=>m.n==="Gillen, Laura"),gr=pfReport(g,pfFilings(g),2025)');
+assert.equal(run('pfRange(pfNet(pfTotal(gr.assets),pfTotal(gr.liabilities)))'),'-$27,989 – $1,194,995');
+assert.equal(run('gr.transactions.length'),5);
+console.log('Second reviewed annual report and annual transactions passed');
