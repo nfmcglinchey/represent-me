@@ -94,5 +94,6 @@ a(run('(()=>{const r='+expr+';return rmOfficialScores([r],{}).length===0&&!rmCan
 console.log('Official roll comparisons use exact questions, stable IDs and exclude absent votes')
 
 // Personal disclosures never substitute campaign totals or missing values for wealth.
-a(run('allSeats.every(m=>m.n==="Vacant"?personalFinanceUS(m)==="":personalFinanceUS(m).includes("Not yet verified")&&personalFinanceUS(m).includes(sen(m)?"efdsearch.senate.gov":"disclosures-clerk.house.gov"))'))
+for(let i=0;i<541;i++){run('member('+i+',true)');a(e.desk.innerHTML.includes('Personal finances →')===run('allSeats['+i+'].n!=="Vacant"'))}
+a(run('pfNet(null,[0,0])===null && pfOfficialURL(PF_SENATE) && pfOfficialURL(PF_HOUSE)'))
 console.log('Personal disclosure links and unverified wealth states passed')

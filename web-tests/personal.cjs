@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+let elements={};let c=vm.createContext({console,Intl,Number,localStorage:{getItem(){},setItem(){}},window:{scrollTo(){}},document:{addEventListener(){},getElementById:id=>elements[id]??={value:'',innerHTML:'',querySelectorAll(){return[]},querySelector(){return{}},showModal(){},close(){},scrollIntoView(){}}},setInterval(){},fetch:async()=>{throw Error('offline')}});
+for(let [,k] of fs.readFileSync('docs/index.html','utf8').matchAll(/<script src="?([a-z]+\.js)/g))vm.runInContext(fs.readFileSync('docs/'+k,'utf8'),c,{filename:k});
+let run=s=>vm.runInContext(s,c);
+run('pfData='+fs.readFileSync('docs/personal.json','utf8')+';pfReviewed='+fs.readFileSync('docs/personal-reviewed.json','utf8'));
+assert.equal(run('pfMoney(174000)'),'$174,000');
+assert.equal(run('pfRange(pfNet([100,200],[50,150]))'),'-$50 – $150');
+assert.equal(run('pfNet([100,null],[50,150])'),null);
+assert.equal(run('pfTotal([{range:[50,10]}])'),null);
+assert.equal(run('pfOfficialURL("https://evil.example/")'),false);
+assert.equal(run('pfOfficialURL("https://disclosures-clerk.house.gov.evil.example/")'),false);
+assert(run('pfSalary(repsUS.find(m=>m.n==="Johnson, Mike")).includes("$223,500")'));
+assert(run('pfSalary(sensUS.find(m=>m.n==="Thune, John")).includes("$193,400")'));
+run('var m=repsUS.find(m=>m.n==="Barr, Andy"),f=pfFilings(m),r=pfReport(m,f,2025)');
+assert.equal(run('r.assets.length'),59);
+assert.equal(run('pfRange(pfTotal(r.assets))'),'$956,059 – $2,767,000');
+assert.equal(run('pfRange(pfNet(pfTotal(r.assets),pfTotal(r.liabilities)))'),'-$43,941 – $2,266,999');
+assert.equal(run('pfReport(m,[...f,{year:2025,type:"A",id:"999999",filed:"2026-12-29"}],2025)'),null);
+for(const s of ['Overview','Assets','Income','Liabilities','Trades','History']){
+ run('pfRender(m,allSeats.indexOf(m),'+JSON.stringify(s)+',2025)');
+ assert(elements.desk.innerHTML.includes('Personal finances')&&!elements.desk.innerHTML.includes('NaN'),s);
+}
+run('pfRender(sensUS[0],allSeats.indexOf(sensUS[0]),"Overview",null)');
+assert(elements.desk.innerHTML.includes('Insufficient reviewed disclosure data'));
+console.log('Personal wealth ranges, open-ended values, role pay, source validation, amendment withholding, all six sections and missing-state passed.');
+
+run('var g=repsUS.find(m=>m.n==="Gillen, Laura"),gr=pfReport(g,pfFilings(g),2025)');
+assert.equal(run('pfRange(pfNet(pfTotal(gr.assets),pfTotal(gr.liabilities)))'),'-$27,989 – $1,194,995');
+assert.equal(run('gr.transactions.length'),5);
+console.log('Second reviewed annual report and annual transactions passed');

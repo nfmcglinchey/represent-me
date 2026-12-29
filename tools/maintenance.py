@@ -18,7 +18,7 @@ def next_slot():
 def execute(args):
     return subprocess.run(args,check=True,timeout=600)
 def run_tests():
-    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py']]:
+    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py'],[sys.executable,'tools/test-personal.py'],['node','web-tests/personal.cjs']]:
         execute(cmd)
 def source_step(script, filename, validate):
     target=DOC/filename
@@ -54,6 +54,15 @@ def main():
             if details['withheld']: finance['status']='partial; unconfirmed records withheld or retained with prior date'
         elif finance['status']=='verified':
             finance['status']='partial; missing detailed verification report'
+    personal_step=source_step('refresh-personal.py','personal.json',lambda:None)
+    personal=read_json(DOC/'personal.json')
+    extraction=source_step('extract-personal.py','personal-reviewed.json',lambda:None)
+    reviewed=read_json(DOC/'personal-reviewed.json')
+    available={k:{f['id']:f for y in personal['years'].values() for f in y['members'].get(k,[])} for k in reviewed['records']}
+    valid={k:[r for r in rs if r['id'] in available[k] and not any(f['type']=='A' and f['year']==r['year'] for f in available[k].values())] for k,rs in reviewed['records'].items()}
+    coverage={'annualProfiles':sum(any(r.get('reportType')!='P' for r in rs) for rs in valid.values()),'boundedProfiles':sum(any(r.get('assetsComplete') and r.get('liabilitiesComplete') for r in rs) for rs in valid.values()),'historicalProfiles':sum(len({r['year'] for r in rs if r.get('reportType')!='P'})>1 for rs in valid.values()),'transactionProfiles':sum(any(r.get('reportType')=='P' for r in rs) for rs in valid.values()),'lastAttempt':reviewed.get('attempted'),'lastDocumentVerification':max((r['reviewed'] for rs in valid.values() for r in rs),default=None),'parseFailures':len(reviewed.get('failedIds',[])),'errors':reviewed.get('lastErrors',[]),'status':extraction['status']}
+    personal['house']['documentCoverage']=coverage
+    if personal_step['status']!='verified': personal['house']['status']='failed; retained last valid filing index'
     legislation=source_step('refresh-legislation.py','legislation.json',lambda:None)
     if legislation['status']=='verified':
         meta=read_json(DOC/'legislation.json');legislation.update(meta['terms'][str(meta['current'])])
@@ -69,11 +78,11 @@ def main():
     success=official['status']=='verified' and finance['status']=='verified' and legislation['status']=='verified' and policy['status']=='verified'
     run={'attempted':started,'completed':now(),'runId':os.environ['GITHUB_RUN_ID'],
          'runAttempt':os.environ.get('GITHUB_RUN_ATTEMPT','1'),'congress':official,'finance':finance,
-         'legislation':legislation,'policy':policy,'tests':'passed','result':'verified supported feeds' if success else 'partial or failed'}
+         'legislation':legislation,'policy':policy,'personal':{'house':personal['house'],'senate':personal['senate']},'tests':'passed','result':'verified existing feeds; personal disclosures incomplete' if success else 'partial or failed'}
     history=([run]+previous.get('history',[]))[:30]
     # Use content hashes for every published feed, not the static editorial date.
     digest=hashlib.sha256()
-    files=[DOC/n for n in ('edition.json','fec.js','legislation.json','policy.json')]+sorted((DOC/'legislation').rglob('*.json'))
+    files=[DOC/n for n in ('edition.json','fec.js','legislation.json','policy.json','personal.json','personal-reviewed.json')]+sorted((DOC/'legislation').rglob('*.json'))
     for file in files:
         digest.update(str(file).encode())
         digest.update(hashlib.sha256(file.read_bytes()).digest())
@@ -83,8 +92,9 @@ def main():
         'nextScheduledUpdate':next_slot(),'appVersion':'Liberty 2.0 / maintenance 3','dataRevision':revision,'congressionalRevision':edition['revision'],
         'financialRevision':hashlib.sha256((DOC/'fec.js').read_bytes()).hexdigest()[:16],
         'sources':{'House Clerk':official['status'],'Senate':official['status'],'FEC':finance['status'],
-                   'Congress.gov (LOC bulk via GovInfo)':legislation['status'],'GovInfo (bill status)':legislation['status'],'Federal Register metadata':policy['status']},
+                   'Congress.gov (LOC bulk via GovInfo)':legislation['status'],'GovInfo (bill status)':legislation['status'],'Federal Register metadata':policy['status'],'House personal disclosures':personal['house']['status'],'Senate personal disclosures':personal['senate']['status']},
         'history':history,'unresolved':['Direct Congress.gov API is not configured; LOC data is retrieved through GovInfo. Regulatory metadata is not proof of policy implementation; law-level implementation and GAO oversight automation remain incomplete.',
+             'Personal disclosures are incomplete: the House filing index does not verify holdings; Senate automated access is not verified. Partial text PDF extraction is bounded; scanned records and ambiguous amendment groups are withheld.',
              'Reviewed ballot scores and official roll-call comparison scores remain separate; historical roll-call backfill is bounded and incomplete.'],
         'supportedFeedSuccess':success}
     if not success: health['unresolved'].append('One or more supported feeds were incomplete; see run details and retained dates.')
