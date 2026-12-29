@@ -103,7 +103,8 @@ def parse(text,ptr,amount,date,clean):
                     typ,when,notice,val=match.groups()
                     prefix=first[:match.start()]; owner=prefix[max(0,h[0]-2):h[1]-2].strip() or 'Not designated'
                     if owner not in OWNER:raise ValueError()
-                    name=' '.join([prefix[h[1]-2:].strip()]+[x[h[1]-2:h[2]-2].strip() for x in lines[1:]])
+                    name=' '.join([prefix[h[1]-2:].strip()]+[x[h[1]-2:h[2]-2].strip() for x in lines[1:] if not META.match(x)])
+                    val=' '.join([val]+[x[max(0,h[5]-2):].strip() for x in lines[1:] if x[max(0,h[5]-2):].strip()])
                     value=amount(val)
                     if not name or not value:raise ValueError()
                     output.append(dict(name='Dependent transaction' if owner=='DC' else clean(name),owner=owner,kind={'P':'Purchase','S':'Sale','E':'Exchange'}[typ[0]],date=date(when),notified=date(notice),range=value,page=page,correction='Amendment relationship not verified'))

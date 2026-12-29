@@ -59,7 +59,7 @@ def verify_header(text,f,identity):
         return norm(' '.join(plain.split()[-len(surname.split()):]))==norm(surname) and (norm(plain.split()[0])==norm(given.split()[0]) or norm(given.split()[0]) in {norm(q) for q in re.findall(r'"([^"]+)"',plain)})
     if not re.search(r'Filing ID #'+re.escape(f['id'])+r'\b',text) or field(text,'Status')!='Member' or field(text,'State/District')!=identity['seat'] or not names_match():
         raise ValueError('document identity mismatch')
-    if f['type']=='O' and (field(text,'Filing Type')!='Annual Report' or field(text,'Filing Year')!=str(f['year']) or date(field(text,'Filing Date'))!=f['filed']):raise ValueError('report period or filing date mismatch')
+    if f['type'] in ('O','A') and (field(text,'Filing Type')!=('Annual Report' if f['type']=='O' else 'Amendment Report') or field(text,'Filing Year')!=str(f['year']) or date(field(text,'Filing Date'))!=f['filed']):raise ValueError('report period or filing date mismatch')
 def extract(text,f,identity):
     verify_header(text,f,identity)
     sections,status=parse(text,f['type']=='P',amount,date,clean)
@@ -67,29 +67,34 @@ def extract(text,f,identity):
     if f['type']=='P':
         if not sections['P']:raise ValueError('no supported transaction rows')
         return dict(base,method='deterministic PTR extraction; see schedule status',transactions=sections['P'],reportType='P',assets=[],liabilities=[])
-    if f['type']!='O' or not (sections['A'] or status['A']['explicitNone']):raise ValueError('unsupported or no confidently extracted rows')
-    return dict(base,method='deterministic electronic PDF extraction; disclosed schedules only',assetsComplete=status['A']['complete'],liabilitiesComplete=status['D']['complete'],assets=sections['A'],liabilities=sections['D'],outsideIncome={'status':'Schedule C: '+('no reported items' if status['C']['explicitNone'] else 'extracted rows; check original filing'),'page':next((r['page'] for r in sections['C']),1)},income=sections['C'],transactions=sections['B'])
+    if f['type'] not in ('O','A') or not (sections['A'] or status['A']['explicitNone']):raise ValueError('unsupported or no confidently extracted rows')
+    return dict(base,reportType=f['type'],method='deterministic electronic PDF extraction; disclosed schedules only',assetsComplete=status['A']['complete'],liabilitiesComplete=status['D']['complete'],assets=sections['A'],liabilities=sections['D'],outsideIncome={'status':'Schedule C: '+('no reported items' if status['C']['explicitNone'] else 'extracted rows; check original filing'),'page':next((r['page'] for r in sections['C']),1)},income=sections['C'],transactions=sections['B'])
 def main():
-    cli=argparse.ArgumentParser();cli.add_argument('--annual-limit',type=int,default=30);cli.add_argument('--ptr-limit',type=int,default=12);cli.add_argument('--scan-limit',type=int,default=2);a=cli.parse_args()
+    cli=argparse.ArgumentParser();cli.add_argument('--annual-limit',type=int,default=30);cli.add_argument('--ptr-limit',type=int,default=12);cli.add_argument('--scan-limit',type=int,default=2);cli.add_argument('--budget',type=int,default=450);cli.add_argument('--backfill',action='store_true');a=cli.parse_args()
+    if a.backfill:a.annual_limit=180;a.ptr_limit=30;a.scan_limit=12;a.budget=850
     data=json.loads((DOC/'personal.json').read_text()); target=DOC/'personal-reviewed.json'
     previous=json.loads(target.read_text()); ids=identities(); records=previous['records']; errors=[]; attempts=0
     existing={r['id'] for rs in records.values() for r in rs}; queue=previous.get('queue',{})
-    now=dt.datetime.now(dt.timezone.utc); today=now.date().isoformat(); deadline=time.monotonic()+450
+    now=dt.datetime.now(dt.timezone.utc); today=now.date().isoformat(); deadline=time.monotonic()+a.budget
     jobs=[]; amendments=[]
     for y in data['years'].values():
         for key,fs in y['members'].items():
             if key not in ids:continue
             for f in fs:
-                if f['type']=='A':amendments.append(f['id']);continue
+                if f['type']=='A':
+                    if not any(r['id']==f['id'] and r.get('reconciles') for r in records.get(key,[])):amendments.append(f['id'])
+                    continue
                 if f['type'] not in ('O','P') or f['id'] in existing:continue
                 q=queue.setdefault(f['id'],{'state':'pending','attempts':0})
+                if q.get('reason') in ('document identity mismatch','no supported transaction rows') and q.get('parserRevision')!=3:
+                    q.pop('retryAfter',None);q['parserRevision']=3
                 if q['state'] in ('manual-review','ambiguous') or q.get('retryAfter','')>today:continue
                 jobs.append((key,f))
     # Breadth first: unrepresented members, oldest attempt, then latest report;
     # scanned legacy IDs are handled in a separate small queue.
     def priority(item):
         key,f=item
-        represented=any(r.get('reportType','O')==f['type'] for r in records.get(key,[]))
+        represented=any(r.get('reportType','O')==f['type'] and r['year']>=f['year'] for r in records.get(key,[]))
         return (represented,queue[f['id']]['attempts'], -f['year'],-int(f['id']))
     jobs.sort(key=priority)
     electronic=[x for x in jobs if int(x[1]['id'])>=10000000]
@@ -100,7 +105,11 @@ def main():
     # Reserve some slots for dated historical continuity even while new
     # members are still waiting for their first annual report.
     historical=[x for x in annuals if any(r.get('reportType')!='P' and r['year']>x[1]['year'] for r in records.get(x[0],[]))]
-    reserved=historical[:a.annual_limit//5]
+    first=[]; seen_members=set()
+    for item in annuals:
+        if item[0] not in seen_members:first.append(item);seen_members.add(item[0])
+    reserved=historical[:a.annual_limit//5] if not a.backfill else []
+    annuals=first+[x for x in annuals if x not in first]
     selected=reserved+[x for x in annuals if x not in reserved][:a.annual_limit-len(reserved)]+[x for x in electronic if x[1]['type']=='P'][:a.ptr_limit]+scans[:a.scan_limit]
     for key,f in selected:
         if time.monotonic()>deadline:break
@@ -121,6 +130,14 @@ def main():
                         subprocess.run(['pdftoppm','-f','1','-l','1','-r','160','-png','-singlefile',str(pdf),str(image)],check=True,timeout=15)
                         ocr=subprocess.check_output(['tesseract',str(image)+'.png','stdout'],stderr=subprocess.DEVNULL,timeout=25).decode()
                         q['ocrTextDetected']=len(ocr.strip())>80
+                        # Render additional pages for review triage, never publish unchecked OCR.
+                        count=0
+                        for page in range(2,7):
+                            if time.monotonic()>deadline:break
+                            subprocess.run(['pdftoppm','-f',str(page),'-l',str(page),'-r','180','-png','-singlefile',str(pdf),str(image)],check=True,timeout=15,stderr=subprocess.DEVNULL)
+                            more=subprocess.check_output(['tesseract',str(image)+'.png','stdout'],stderr=subprocess.DEVNULL,timeout=25).decode()
+                            count+=bool(more.strip())
+                        q['ocrAdditionalPagesDetected']=count
                     except (OSError,subprocess.SubprocessError,UnicodeError):q['ocrTextDetected']=False
                     errors.append({'id':f['id'],'reason':q['reason']});continue
                 r=extract(txt,f,ids[key]);r['sha256']=digest
