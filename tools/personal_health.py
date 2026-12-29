@@ -11,7 +11,7 @@ def coverage(personal,reviewed):
     for k,rs in reviewed['records'].items():
         if k not in available:continue
         fs=available[k]
-        valid[k]=[r for r in rs if r['id'] in fs and r.get('bioguide')==reviewed.get('identities',{}).get(k,{}).get('id') and not any(f['year']==r['year'] and f['id']!=r['id'] and (f['type']=='A' or r.get('reportType')!='P' and f['type']=='O' and f['filed']>=r['filed']) for f in fs.values())]
+        valid[k]=[r for r in rs if r['id'] in fs and r.get('bioguide')==reviewed.get('identities',{}).get(k,{}).get('id') and not any(f['year']==r['year'] and f['id']!=r['id'] and f['id'] not in r.get('reconciles',[]) and (f['type']=='A' or r.get('reportType')!='P' and f['type']=='O' and f['filed']>=r['filed']) for f in fs.values())]
     annual=sum(any(r.get('reportType')!='P' for r in rs) for rs in valid.values())
     finite=sum(any(bounded(r,'assets','A') and bounded(r,'liabilities','D') for r in rs) for rs in valid.values())
     queue=reviewed.get('queue',{})

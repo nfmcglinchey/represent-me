@@ -30,7 +30,7 @@ assert data['senate']['covered']==0
 reviewed=json.loads((p/'docs/personal-reviewed.json').read_text())
 for k,records in reviewed['records'].items():
  for r in records:
-  assert any(f['id']==r['id'] and f['url']==r['source'] for f in data['years'][str(r['year'])]['members'][k])
+  assert any(f['id']==r['id'] and f['url']==r['source'] for f in (data['years'][str(r['year'])]['members'].get(k) or data['years'][str(r['year'])].get('historicalMembers',{}).get(k,[])))
   assert all(a['range'] is None or a['range'][1] is None or a['range'][0]<=a['range'][1] for a in r['assets']+r['liabilities'])
   assert r.get('bioguide')==reviewed['identities'][k]['id']
 print('Personal filing index, identity mismatch, duplicate handling, source provenance and published coverage passed')
@@ -76,3 +76,26 @@ assert not bounded({'assetsComplete':True,'assets':[{'range':[100,None]}]},'asse
 assert bounded({'assetsComplete':True,'assets':[],'schedules':{'A':{'explicitNone':True}}},'assets','A')
 assert coverage(data,reviewed)['boundedProfiles']<=coverage(data,reviewed)['annualProfiles']
 print('Column wrap, explicit none versus missing, unresolved range and coverage tests passed')
+
+# Independent endpoint enumeration over signed, open and finite cases.
+from personal_math import total,bounds,midpoint
+from itertools import product
+for a0,a1,l0,l1 in product(range(5),repeat=4):
+ if a1<a0 or l1<l0:continue
+ values=[a-l for a in range(a0,a1+1) for l in range(l0,l1+1)]
+ assert bounds([a0,a1],[l0,l1])==[min(values),max(values)]
+assert bounds([100,None],[50,150])==[-50,None]
+assert bounds([100,200],[50,None])==[None,150]
+assert bounds([100,None],[50,None]) is None
+assert total([],False) is None and total([],True)==[0,0]
+assert midpoint([-50,150])==50 and midpoint([None,150]) is None
+senate=json.loads((p/'docs/senate-personal.json').read_text())
+sr=senate['records']['KY|Paul, Rand'][0]
+assert sr['bioguide']=='P000603' and sr['source']==senate['members']['KY|Paul, Rand'][0]['url']
+assert sr['year']==2025 and sr['filed']=='2026-08-13'
+assert len(sr['assets'])==50 and sum(r['container'] for r in sr['assets'])==3
+assert len(sr['transactions'])==30 and sr['liabilities'][0]['range']==[50001,100000]
+assert len([r for r in sr['income'] if r['owner']=='SP'])==2 and not sr['assetsComplete']
+assert len({r['rowId'] for r in sr['assets']})==50
+assert all(r['range'] is None or r['range'][1] is None or r['range'][0]<=r['range'][1] for r in sr['assets']+sr['income']+sr['transactions'])
+print('Independent exhaustive finite range benchmark, open bounds and official Senate filing integrity passed')

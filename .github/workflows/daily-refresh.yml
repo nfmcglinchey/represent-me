@@ -3,7 +3,13 @@ on:
   schedule:
     - cron: '0 0,12 * * *'
     - cron: '0 1,13 * * *'
+    - cron: '25 4 * * *'
   workflow_dispatch:
+    inputs:
+      personal_backfill:
+        description: Run expanded House filing backfill
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths:
@@ -30,7 +36,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           offset=$(TZ=America/New_York date +%z)
-          if [[ "$EVENT" != schedule || ( "$offset" == "-0400" && "$SCHEDULE" == "0 0,12 * * *" ) || ( "$offset" == "-0500" && "$SCHEDULE" == "0 1,13 * * *" ) ]]; then
+          if [[ "$EVENT" != schedule || "$SCHEDULE" == "25 4 * * *" || ( "$offset" == "-0400" && "$SCHEDULE" == "0 0,12 * * *" ) || ( "$offset" == "-0500" && "$SCHEDULE" == "0 1,13 * * *" ) ]]; then
             echo run=true >> "$GITHUB_OUTPUT"
           else
             echo run=false >> "$GITHUB_OUTPUT"
@@ -58,6 +64,8 @@ jobs:
             if [[ -n "$date" ]]; then echo "LAST_DEPLOYMENT=$date" >> "$GITHUB_ENV"; break; fi
           done
       - name: Retrieve, validate, retry and record actual outcomes
+        env:
+          RM_PERSONAL_BACKFILL: ${{ github.event_name == 'push' || github.event.schedule == '25 4 * * *' || inputs.personal_backfill == true }}
         run: |
           (command -v pdftotext && command -v tesseract) || (sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr)
           python3 tools/maintenance.py
@@ -93,7 +101,7 @@ jobs:
           path: docs
       - name: Record deployed health digest
         run: |
-          sha256sum docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json > health.sha256
+          sha256sum docs/health.json docs/legislation.json docs/policy.json docs/personal.json docs/personal-reviewed.json docs/senate-personal.json > health.sha256
           if [[ -d docs/legislation ]]; then
             find docs/legislation -name index.json -print0 | sort -z | xargs -0 -r sha256sum >> health.sha256
           fi

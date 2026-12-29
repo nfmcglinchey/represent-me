@@ -15,8 +15,8 @@ def next_slot():
         for hour in (8,20):
             slot=dt.datetime.combine(d,dt.time(hour),t.tzinfo)
             if slot>t: return slot.isoformat()
-def execute(args):
-    return subprocess.run(args,check=True,timeout=600)
+def execute(args,timeout=600):
+    return subprocess.run(args,check=True,timeout=timeout)
 def run_tests():
     for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py'],[sys.executable,'tools/test-personal.py'],['node','web-tests/personal.cjs']]:
         execute(cmd)
@@ -25,7 +25,8 @@ def source_step(script, filename, validate):
     old=target.read_bytes()
     for attempt in range(1,4):
         try:
-            execute([sys.executable,'tools/'+script])
+            backfill=script=='extract-personal.py' and os.environ.get('RM_PERSONAL_BACKFILL')=='true'
+            execute([sys.executable,'tools/'+script]+(['--backfill'] if backfill else []),timeout=1000 if backfill else 600)
             validate()
             return {'status':'verified','attempts':attempt,'completed':now()}
         except (subprocess.CalledProcessError,subprocess.TimeoutExpired,ValueError,OSError) as e:
@@ -63,6 +64,8 @@ def main():
     coverage['status']='partial; exceptions or pending records remain' if coverage['parseFailures'] or coverage['pendingDocuments'] or coverage['amendmentsAwaitingReconciliation'] else extraction['status']
     if extraction['status']!='verified':coverage['status']=extraction['status']
     personal['house']['documentCoverage']=coverage
+    senate=read_json(DOC/'senate-personal.json')
+    personal['senate'].update(status=senate['status'],covered=len(senate['members']),documentCoverage={'annualProfiles':len(senate['records']),'boundedProfiles':sum(any(r.get('assetsComplete') and r.get('liabilitiesComplete') for r in rs) for rs in senate['records'].values()),'transactionProfiles':sum(any(r.get('transactions') for r in rs) for rs in senate['records'].values()),'lastDocumentVerification':max((r['reviewed'] for rs in senate['records'].values() for r in rs),default=None),'historicalProfiles':sum(len({r['year'] for r in rs})>1 for rs in senate['records'].values()),'lastAttempt':senate['attempted']})
     if personal_step['status']!='verified': personal['house']['status']='failed; retained last valid filing index'
     legislation=source_step('refresh-legislation.py','legislation.json',lambda:None)
     if legislation['status']=='verified':
@@ -83,7 +86,7 @@ def main():
     history=([run]+previous.get('history',[]))[:30]
     # Use content hashes for every published feed, not the static editorial date.
     digest=hashlib.sha256()
-    files=[DOC/n for n in ('edition.json','fec.js','legislation.json','policy.json','personal.json','personal-reviewed.json')]+sorted((DOC/'legislation').rglob('*.json'))
+    files=[DOC/n for n in ('edition.json','fec.js','legislation.json','policy.json','personal.json','personal-reviewed.json','senate-personal.json')]+sorted((DOC/'legislation').rglob('*.json'))
     for file in files:
         digest.update(str(file).encode())
         digest.update(hashlib.sha256(file.read_bytes()).digest())
