@@ -12,3 +12,8 @@ def bounds(a,l):
     return [low,high] if low is not None or high is not None else None
 def midpoint(r):
     return (r[0]+r[1])/2 if r and None not in r else None
+
+def inflation(r,year_index,base_index=321943):
+    """Integer CPI index ratios, rounding outward, including negative wealth."""
+    if not isinstance(r,list) or len(r)!=2 or any(type(v) is not int for v in r) or r[0]>r[1] or type(year_index) is not int or year_index<=0:return None
+    return [r[0]*base_index//year_index,-((-r[1]*base_index)//year_index)]

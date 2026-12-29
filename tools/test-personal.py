@@ -99,3 +99,18 @@ assert len([r for r in sr['income'] if r['owner']=='SP'])==2 and not sr['assetsC
 assert len({r['rowId'] for r in sr['assets']})==50
 assert all(r['range'] is None or r['range'][1] is None or r['range'][0]<=r['range'][1] for r in sr['assets']+sr['income']+sr['transactions'])
 print('Independent exhaustive finite range benchmark, open bounds and official Senate filing integrity passed')
+
+from personal_math import inflation
+from personal_health import senate_coverage
+from personal_privacy import minimize
+assert inflation([-100,100],313689)==[-103,103]
+assert inflation([-100,-50],313689)==[-103,-51]
+assert inflation([100,200],321943)==[100,200]
+assert inflation([None,200],321943) is None
+count,sc=senate_coverage(senate,reviewed['identities'],data['senate']['total'])
+assert count>=90 and sc['annualProfiles']==3 and sc['boundedProfiles']==0
+assert sc['pendingDocuments']>90 and sc['amendmentsAwaitingReconciliation']>0
+assert minimize({'owner':'DC','name':'Private child name','kind':'Stock','range':[1,10]},'assets')['name']=='Dependent holding'
+assert '[address withheld]' in minimize({'name':'Rental 123 Maple Road','kind':'Property'},'assets')['name']
+assert minimize({'name':'caregiver','kind':'disabled son'},'income')['kind']=='Private detail withheld'
+print('Senate nationwide index, coverage, inflation arithmetic and publication privacy passed')

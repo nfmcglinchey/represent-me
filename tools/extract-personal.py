@@ -148,6 +148,8 @@ def main():
             errors.append({'id':f['id'],'reason':q['reason']})
         finally:time.sleep(0.8)
     previous.update(identities={**previous.get('identities',{}),**ids},queue=queue,amendmentsPending=sorted(set(amendments)),failedIds=sorted({k for k,v in queue.items() if v['state'] in ('retry','manual-review','ambiguous')}| (set(previous.get('failedIds',[]))-existing-{k for k,v in queue.items() if v['state']=='verified'})),attempted=now.isoformat(),lastErrors=errors,attempts=attempts)
+    from personal_privacy import minimize_store
+    minimize_store(previous)
     temp=target.with_suffix('.tmp');temp.write_text(json.dumps(previous,separators=(',',':'),ensure_ascii=False)+'\n');temp.replace(target)
     print('Personal document extraction:',attempts,'attempted;',len(existing),'source records;',len(errors),'exceptions')
 if __name__=='__main__':main()
