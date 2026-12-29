@@ -74,6 +74,8 @@ def main():
     if a.backfill:a.annual_limit=180;a.ptr_limit=30;a.scan_limit=12;a.budget=850
     data=json.loads((DOC/'personal.json').read_text()); target=DOC/'personal-reviewed.json'
     previous=json.loads(target.read_text()); ids=identities(); records=previous['records']; errors=[]; attempts=0
+    from personal_manual import merge_scans
+    merge_scans(data,previous,ids)
     existing={r['id'] for rs in records.values() for r in rs}; queue=previous.get('queue',{})
     now=dt.datetime.now(dt.timezone.utc); today=now.date().isoformat(); deadline=time.monotonic()+a.budget
     jobs=[]; amendments=[]
@@ -148,6 +150,8 @@ def main():
             errors.append({'id':f['id'],'reason':q['reason']})
         finally:time.sleep(0.8)
     previous.update(identities={**previous.get('identities',{}),**ids},queue=queue,amendmentsPending=sorted(set(amendments)),failedIds=sorted({k for k,v in queue.items() if v['state'] in ('retry','manual-review','ambiguous')}| (set(previous.get('failedIds',[]))-existing-{k for k,v in queue.items() if v['state']=='verified'})),attempted=now.isoformat(),lastErrors=errors,attempts=attempts)
+    from personal_privacy import minimize_store
+    minimize_store(previous)
     temp=target.with_suffix('.tmp');temp.write_text(json.dumps(previous,separators=(',',':'),ensure_ascii=False)+'\n');temp.replace(target)
     print('Personal document extraction:',attempts,'attempted;',len(existing),'source records;',len(errors),'exceptions')
 if __name__=='__main__':main()

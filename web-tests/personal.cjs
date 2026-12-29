@@ -41,3 +41,14 @@ assert.equal(run('sr.assets.length'),50);
 run('pfRender(sp,allSeats.indexOf(sp),"Family & Employment",2025)');
 assert(elements.desk.innerHTML.includes('X Corp')&&elements.desk.innerHTML.includes('Skyhorse Publishing')&&!elements.desk.innerHTML.includes('NaN'));
 console.log('Senate real source, one-sided ranges and family income rendering passed');
+
+assert.deepEqual(JSON.parse(run('JSON.stringify(pfInflation([-100,100],2024))')),[-103,103]);
+assert.equal(run('pfInflation([100,null],2024)'),null);
+assert.equal(run('pfInflation([100,200],2026)'),null);
+assert.equal(run('pfReport(sp,[...sf,{year:null,type:"A",id:"pending",filed:"2026-12-29"}],2025)'),null);
+run('var b=sensUS.find(m=>m.n==="Baldwin, Tammy"),br=pfReport(b,pfFilings(b),2025)');
+assert.equal(run('br.assets.length'),4);
+assert.equal(run('br.assetsComplete'),false);
+run('pfRender(b,allSeats.indexOf(b),"Income",2025)');
+assert(elements.desk.innerHTML.includes('$5,947.16'));
+console.log('BLS adjusted bounds, unknown-year amendments and real Senate pension income passed');

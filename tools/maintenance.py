@@ -65,7 +65,9 @@ def main():
     if extraction['status']!='verified':coverage['status']=extraction['status']
     personal['house']['documentCoverage']=coverage
     senate=read_json(DOC/'senate-personal.json')
-    personal['senate'].update(status=senate['status'],covered=len(senate['members']),documentCoverage={'annualProfiles':len(senate['records']),'boundedProfiles':sum(any(r.get('assetsComplete') and r.get('liabilitiesComplete') for r in rs) for rs in senate['records'].values()),'transactionProfiles':sum(any(r.get('transactions') for r in rs) for rs in senate['records'].values()),'lastDocumentVerification':max((r['reviewed'] for rs in senate['records'].values() for r in rs),default=None),'historicalProfiles':sum(len({r['year'] for r in rs})>1 for rs in senate['records'].values()),'lastAttempt':senate['attempted']})
+    from personal_health import senate_coverage
+    indexed, senate_details=senate_coverage(senate,reviewed['identities'],personal['senate']['total'])
+    personal['senate'].update(status=senate['status'],covered=indexed,documentCoverage=senate_details)
     if personal_step['status']!='verified': personal['house']['status']='failed; retained last valid filing index'
     legislation=source_step('refresh-legislation.py','legislation.json',lambda:None)
     if legislation['status']=='verified':
