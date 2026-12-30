@@ -18,7 +18,7 @@ def next_slot():
 def execute(args,timeout=600):
     return subprocess.run(args,check=True,timeout=timeout)
 def run_tests():
-    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py'],[sys.executable,'tools/test-personal.py'],[sys.executable,'tools/test-personal-audit.py'],['node','web-tests/personal.cjs']]:
+    for cmd in [['node','web-tests/verify.cjs'],['node','web-tests/transfer.cjs'],[sys.executable,'tools/test-refresh.py'],[sys.executable,'tools/test-legislation.py'],[sys.executable,'tools/test-policy.py'],[sys.executable,'tools/test-personal.py'],[sys.executable,'tools/test-personal-audit.py'],[sys.executable,'tools/test-house-phase2.py'],['node','web-tests/personal.cjs']]:
         execute(cmd)
 def source_step(script, filename, validate):
     target=DOC/filename if '/' not in filename else DOC.parent/filename
@@ -70,6 +70,7 @@ def main():
     from personal_audit import refresh as audit_refresh
     audit=audit_refresh()
     coverage.update(audit['coverage']['house'])
+    coverage['inventory']={k:v for k,v in audit['houseInventory'].items() if k!='profiles'}
     senate_details.update(audit['coverage']['senate'])
     personal['senate'].update(status=senate['status'],covered=indexed,documentCoverage=senate_details)
     if personal_step['status']!='verified': personal['house']['status']='failed; retained last valid filing index'

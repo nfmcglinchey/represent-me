@@ -38,5 +38,9 @@
   "8eed05ea-ec2d-4ef5-b458-d410fd76b40e": {
     "digest": "06858f74c0441f9050a3eb21384704e417875ba1a5c66ec4067cc0f924184782",
     "reviewBasis": "Prior manual official filing review; exact snapshot; independent rebenchmark ongoing"
+  },
+  "9116197": {
+    "digest": "5c9c00fb6a372b1dc0d28994f3cda3f5b58f3df395e6a66b51334081a3a4266d",
+    "reviewBasis": "Phase 2 independent visual source review: four rows, one ambiguous row withheld; exact document SHA-256 and filing stamp"
   }
 }
