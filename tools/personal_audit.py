@@ -34,6 +34,12 @@ def audit_record(r,identity,files,house,pins,conflicts):
     if not pin or digest(r) not in (pin.get('digest'),pin.get('correctedDigest')):reasons.append('not-independently-reviewed')
     return sorted(set(reasons))
 def build(index,house,senate,pins):
+    # Import exact source-reviewed scan seeds into the audit without changing raw staging.
+    from personal_manual import merge_scans
+    house={**house,'records':{k:list(v) for k,v in house['records'].items()},'queue':{k:dict(v) for k,v in house.get('queue',{}).items()}}
+    from house_staging import merge_candidates
+    merge_candidates(index,house,pins)
+    merge_scans(index,house,house['identities'])
     allfiles={}
     for y in index['years'].values():
         for k,fs in y['members'].items():allfiles.setdefault(k,[]).extend(fs)
@@ -44,7 +50,7 @@ def build(index,house,senate,pins):
     conflicts={i for i,s in idsets.items() if len(s)>1}
     result={'schema':1,'records':{},'statuses':{},'coverage':{},'exceptions':{},'identities':house['identities'],'senateMembers':senate['members'],'collectedAnnualRecords':sum(r.get('reportType','O')!='P' for store in (house,senate) for rs in store['records'].values() for r in rs)}
     for chamber,store,files_by_key,is_house in [('house',house,allfiles,True),('senate',senate,senate['members'],False)]:
-        ids={k:v for k,v in house['identities'].items() if v['chamber'].lower()==chamber}
+        ids={k:v for k,v in house['identities'].items() if v['chamber'].lower()==chamber and (not is_house or k in index['house'].get('rosterKeys',house['identities']))}
         c={k:0 for k in ('notCollectedProfiles','collectedProfiles','verifiedProfiles','unavailableProfiles','quarantinedRecords','annualProfiles','boundedProfiles','historicalProfiles','transactionProfiles')}
         years=set(); dates=[]
         for k,identity in ids.items():
@@ -84,6 +90,9 @@ def build(index,house,senate,pins):
         c['lastDocumentVerification']=max(dates,default=None)
         c['partialOrUnavailable']=len(ids)-c['boundedProfiles']
         result['coverage'][chamber]=c
+    from house_inventory import inventory
+    inv=inventory(index,house,result['records'],index['house'].get('rosterKeys'))
+    result['houseInventory']={k:v for k,v in inv.items() if k!='filings'}
     return result
 def refresh():
     read=lambda x:json.loads((ROOT/x).read_text())

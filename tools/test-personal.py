@@ -123,6 +123,6 @@ merge_scans(data,a,reviewed['identities'],seed)
 merge_scans(data,a,reviewed['identities'],seed)
 rr=a['records']['WI|Moore, Gwen'][0]
 assert len(a['records']['WI|Moore, Gwen'])==1 and rr['income'][0]['range']==[18907,18907] and rr['liabilities'][0]['range']==[50001,100000] and not rr['assetsComplete']
-bad=copy.deepcopy(seed);bad['WI|Moore, Gwen'][0]['bioguide']='WRONG'
+bad={'WI|Moore, Gwen':copy.deepcopy(seed['WI|Moore, Gwen'])};bad['WI|Moore, Gwen'][0]['bioguide']='WRONG'
 assert not merge_scans(data,{'records':{}},reviewed['identities'],bad)['records']
 print('Actual five-page scan, indefinite value, verified liability checkbox, idempotent import and identity quarantine passed')

@@ -52,20 +52,32 @@ def parse(text,ptr,amount,date,clean):
     result={};status={}
     for mode,items in raw.items():
         output=[];unknown=0;none=0
+        assembled=[]
         for page,h,lines in items:
             if h is None:
+                assembled.append((page,page,[],lines));continue
+            cuts=[max(0,x-2) for x in h[1:]]
+            cells=[' '.join(s for s in (line[a:b].strip() for line in lines) if s) for a,b in zip([0]+cuts,cuts+[None])]
+            if mode=='A' and assembled and cells[0] and not any(cells[1:4]) and re.search(r'\[[A-Z0-9]{2,4}\]',cells[0]):
+                prev,end,previous,oldlines=assembled[-1]
+                if previous and page==end+1 and not re.search(r'\[[A-Z0-9]{2,4}\]',previous[0]) and previous[2]:
+                    previous[0]+=' '+cells[0]
+                    if cells[4]:previous[4]+=' '+cells[4]
+                    assembled[-1]=(prev,page,previous,oldlines)
+                    continue
+            assembled.append((page,page,cells,lines))
+        for page,end_page,cells,lines in assembled:
+            if not cells:
                 none+=1;continue
             # The PDF's columns drift by a couple of characters. Boundaries start
             # two spaces before the heading; wrapped content joins inside its column.
-            cuts=[max(0,x-2) for x in h[1:]]
-            cells=[' '.join(s for s in (line[a:b].strip() for line in lines) if s) for a,b in zip([0]+cuts,cuts+[None])]
             first=lines[0]
             try:
                 if mode=='A':
                     name,owner,val,typ,inc=cells
                     # Ignore the separate transaction flag to the right of income.
                     inc=re.sub(r'\s+[Xx]$','',inc)
-                    code=re.search(r'\[([A-Z]{2,4})\]',name)
+                    code=re.search(r'\[([A-Z0-9]{2,4})\]',name)
                     if not code:raise ValueError()
                     owner=owner or 'Not designated'
                     if owner not in OWNER:raise ValueError()
@@ -73,13 +85,13 @@ def parse(text,ptr,amount,date,clean):
                     # inside the value boundary. Accept only a recognized
                     # reconstructed income label, not arbitrary trailing text.
                     if amount(val) is None:
-                        split=re.fullmatch(r'(.*?)\s+([A-Za-z]+)',val)
-                        if split and (split[2]+typ).lower() in {'dividends','interest','rent','distribution','tax-deferred','none','capital gains','royalties','llc income'}:
+                        split=re.fullmatch(r'(.*?)\s+([A-Za-z, -]+)',val)
+                        if split and (split[2]+typ).split('$')[0].lower().replace(' ','').rstrip(',') in {'dividends','interest','rent','distribution','tax-deferred','none','capitalgains','royalties','llcincome','dividends,interest'}:
                             val,typ=split[1],split[2]+typ
                     value=amount(val)
                     kind=KINDS.get(code[1],code[1])
                     if value is None:unknown+=1
-                    output.append(dict(name='Dependent holding ('+kind+')' if owner=='DC' else clean(name),owner=owner,kind=kind,range=value,investmentIncome=amount(inc) if amount(inc) is not None else ('Not quantified' if inc else typ or 'Not quantified'),page=page))
+                    output.append(dict(name='Dependent holding ('+kind+')' if owner=='DC' else clean(name),owner=owner,kind=kind,range=value,investmentIncome=amount(inc) if amount(inc) is not None else ('Not quantified' if inc else typ or 'Not quantified'),page=page,**({'pageEnd':end_page} if end_page!=page else {}),**({'rangeNote':val} if value is None and val in ('None','Exempt','Undetermined','Unascertainable') else {})))
                 elif mode=='D':
                     owner,name,incurred,kind,val=cells;owner=owner or 'Not designated'
                     if owner not in OWNER or not name or not incurred or not kind:raise ValueError()
@@ -98,6 +110,8 @@ def parse(text,ptr,amount,date,clean):
                 elif mode=='P':
                     # ID, owner, and asset precede type/date/notice/value. Preserve
                     # the entire asset label rather than the first line alone.
+                    h=next((hdr for pg,hdr,ls in items if pg==page and ls==lines),None)
+                    if h is None:raise ValueError()
                     match=re.search(r'\s+([PSE](?:\s*\((?:partial|full)\))?)\s+(\d{2}/\d{2}/\d{4})\s+(\d{2}/\d{2}/\d{4})\s+(\$.*)$',first)
                     if not match or abs(match.start(1)-h[2])>16:raise ValueError()
                     typ,when,notice,val=match.groups()
@@ -108,6 +122,7 @@ def parse(text,ptr,amount,date,clean):
                     value=amount(val)
                     if not name or not value:raise ValueError()
                     output.append(dict(name='Dependent transaction' if owner=='DC' else clean(name),owner=owner,kind={'P':'Purchase','S':'Sale','E':'Exchange'}[typ[0]],date=date(when),notified=date(notice),range=value,page=page,correction='Amendment relationship not verified'))
+                if output:output[-1]['schedule']=mode;output[-1]['rowLocator']=f'{mode}:p{page}:block{len(output)}'
             except (ValueError,IndexError):unknown+=1
         # Identical rows can be legitimate (e.g. same debt amount). Do not silently
         # deduplicate or aggregate when the reported identity is ambiguous.

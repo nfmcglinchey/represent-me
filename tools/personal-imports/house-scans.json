@@ -1,1 +1,182 @@
-{"WI|Moore, Gwen":[{"id":"9116164","bioguide":"M001160","year":2025,"filed":"2026-05-12","source":"https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/9116164.pdf","reviewed":"2026-12-29","reportType":"O","sha256":"cb0785cccb5331cb9aee2ae634e507c4859e8aa1170d6e293288ac1844883924","method":"Official scanned PDF, visually checked all five pages against member name, WI-04 and annual period; handwriting and checkbox categories verified","assets":[{"name":"State of Wisconsin legislative pension","kind":"Retirement plan","owner":"Not designated","range":null,"rangeNote":"Indefinite as reported","investmentIncome":[15001,50000],"page":2}],"liabilities":[{"name":"Congressional Federal Credit Union","kind":"Mortgage","owner":"Not designated","range":[50001,100000],"page":4}],"income":[{"name":"State of Wisconsin","kind":"Legislative pension","owner":"SELF","range":[18907,18907],"page":3}],"transactions":[],"positions":[],"agreements":[{"name":"State of Wisconsin Retirement Plan","kind":"Retirement agreement","owner":"SELF","range":null,"page":5}],"assetsComplete":false,"liabilitiesComplete":true,"outsideIncome":{"status":"Schedule C reviewed; the same pension may be listed in Schedule A; do not add both income figures","page":3},"schedules":{"A":{"complete":false,"explicitNone":false},"B":{"complete":true,"explicitNone":true},"C":{"complete":true,"explicitNone":false},"D":{"complete":true,"explicitNone":false},"E":{"complete":true,"explicitNone":true},"F":{"complete":true,"explicitNone":false}}}]}
+{
+  "WI|Moore, Gwen": [
+    {
+      "id": "9116164",
+      "bioguide": "M001160",
+      "year": 2025,
+      "filed": "2026-05-12",
+      "source": "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/9116164.pdf",
+      "reviewed": "2026-12-29",
+      "reportType": "O",
+      "sha256": "cb0785cccb5331cb9aee2ae634e507c4859e8aa1170d6e293288ac1844883924",
+      "method": "Official scanned PDF, visually checked all five pages against member name, WI-04 and annual period; handwriting and checkbox categories verified",
+      "assets": [
+        {
+          "name": "State of Wisconsin legislative pension",
+          "kind": "Retirement plan",
+          "owner": "Not designated",
+          "range": null,
+          "rangeNote": "Indefinite as reported",
+          "investmentIncome": [
+            15001,
+            50000
+          ],
+          "page": 2
+        }
+      ],
+      "liabilities": [
+        {
+          "name": "Congressional Federal Credit Union",
+          "kind": "Mortgage",
+          "owner": "Not designated",
+          "range": [
+            50001,
+            100000
+          ],
+          "page": 4
+        }
+      ],
+      "income": [
+        {
+          "name": "State of Wisconsin",
+          "kind": "Legislative pension",
+          "owner": "SELF",
+          "range": [
+            18907,
+            18907
+          ],
+          "page": 3
+        }
+      ],
+      "transactions": [],
+      "positions": [],
+      "agreements": [
+        {
+          "name": "State of Wisconsin Retirement Plan",
+          "kind": "Retirement agreement",
+          "owner": "SELF",
+          "range": null,
+          "page": 5
+        }
+      ],
+      "assetsComplete": false,
+      "liabilitiesComplete": true,
+      "outsideIncome": {
+        "status": "Schedule C reviewed; the same pension may be listed in Schedule A; do not add both income figures",
+        "page": 3
+      },
+      "schedules": {
+        "A": {
+          "complete": false,
+          "explicitNone": false
+        },
+        "B": {
+          "complete": true,
+          "explicitNone": true
+        },
+        "C": {
+          "complete": true,
+          "explicitNone": false
+        },
+        "D": {
+          "complete": true,
+          "explicitNone": false
+        },
+        "E": {
+          "complete": true,
+          "explicitNone": true
+        },
+        "F": {
+          "complete": true,
+          "explicitNone": false
+        }
+      }
+    }
+  ],
+  "TX|Self, Keith": [
+    {
+      "id": "9116197",
+      "bioguide": "S001224",
+      "year": 2026,
+      "filed": "2026-06-30",
+      "reportType": "P",
+      "source": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/9116197.pdf",
+      "sha256": "e89ec2f7ff2bd362f273002d70184a21a7da1da382b41e756fed163377802a71",
+      "reviewed": "2026-12-29",
+      "method": "Manual visual review of both official pages; initial report, TX-03, official filing stamp. Four legible rows; one transaction date unclear and withheld. Filing year is not transaction year.",
+      "assets": [],
+      "liabilities": [],
+      "transactions": [
+        {
+          "name": "AT&T Inc",
+          "kind": "Sale",
+          "owner": "SP",
+          "date": "2025-01-10",
+          "notified": "2025-01-10",
+          "range": [
+            1001,
+            15000
+          ],
+          "page": 1,
+          "schedule": "P",
+          "rowLocator": "P:p1:row1",
+          "correction": "Initial report; subsequent amendment relationship not established"
+        },
+        {
+          "name": "Genuine Parts Co",
+          "kind": "Purchase",
+          "owner": "SP",
+          "date": "2025-01-10",
+          "notified": "2025-01-10",
+          "range": [
+            1001,
+            15000
+          ],
+          "page": 1,
+          "schedule": "P",
+          "rowLocator": "P:p1:row2",
+          "correction": "Initial report; subsequent amendment relationship not established"
+        },
+        {
+          "name": "NVIDIA Corp",
+          "kind": "Purchase",
+          "owner": "SP",
+          "date": "2025-01-10",
+          "notified": "2025-01-10",
+          "range": [
+            1001,
+            15000
+          ],
+          "page": 1,
+          "schedule": "P",
+          "rowLocator": "P:p1:row4",
+          "correction": "Initial report; subsequent amendment relationship not established"
+        },
+        {
+          "name": "PepsiCo Inc",
+          "kind": "Purchase",
+          "owner": "SP",
+          "date": "2025-01-10",
+          "notified": "2025-01-10",
+          "range": [
+            1001,
+            15000
+          ],
+          "page": 2,
+          "schedule": "P",
+          "rowLocator": "P:p2:row1",
+          "correction": "Initial report; subsequent amendment relationship not established"
+        }
+      ],
+      "schedules": {
+        "P": {
+          "complete": false,
+          "explicitNone": false,
+          "rows": 4,
+          "unresolved": 1,
+          "duplicateRisks": 0
+        }
+      }
+    }
+  ]
+}

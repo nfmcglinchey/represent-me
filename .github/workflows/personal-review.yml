@@ -1,13 +1,13 @@
 name: Personal finance development review
 on:
   push:
-    branches: [personal-finance-verified, personal-finance-repair, financial-transparency-expansion, financial-coverage-completion, financial-accuracy-phase1]
+    branches: [personal-finance-verified, personal-finance-repair, financial-transparency-expansion, financial-coverage-completion, financial-accuracy-phase1, house-coverage-phase2]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   review:
-    if: github.ref == 'refs/heads/personal-finance-verified' || github.ref == 'refs/heads/personal-finance-repair' || github.ref == 'refs/heads/financial-transparency-expansion' || github.ref == 'refs/heads/financial-coverage-completion' || github.ref == 'refs/heads/financial-accuracy-phase1'
+    if: github.ref == 'refs/heads/personal-finance-verified' || github.ref == 'refs/heads/personal-finance-repair' || github.ref == 'refs/heads/financial-transparency-expansion' || github.ref == 'refs/heads/financial-coverage-completion' || github.ref == 'refs/heads/financial-accuracy-phase1' || github.ref == 'refs/heads/house-coverage-phase2'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -22,6 +22,17 @@ jobs:
           python3 tools/test-policy.py
           python3 tools/test-personal.py
           python3 tools/test-personal-audit.py
+          python3 tools/test-house-phase2.py
+      - name: Independent official House PDF benchmarks
+        if: github.ref == 'refs/heads/house-coverage-phase2'
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          mkdir -p /tmp/house-benchmark
+          for id in 10074914 10077133 10078029 10081390 10077615; do
+            curl -fsSL --proto '=https' --max-time 30 --max-filesize 12000000 -o "/tmp/house-benchmark/$id.pdf" "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/2025/$id.pdf"
+            sleep 1
+          done
+          python3 tools/benchmark-personal-pdfs.py /tmp/house-benchmark
       - name: Browser QA
         run: |
           npm install --no-save --package-lock=false playwright@1.57.0
